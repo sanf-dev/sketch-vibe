@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:id="@+id/linear1"
+        android:layout_width="100dp"
+        android:layout_height="wrap_content"
+        android:minHeight="150dp">
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardview_holder"
+            android:background="#dddddd"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="2dp"/>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear2"
+            android:background="#dddddd"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="4dp"/>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/linear3"
+            android:background="#dddddd"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="8dp"/>
+    </LinearLayout>
+</LinearLayout>

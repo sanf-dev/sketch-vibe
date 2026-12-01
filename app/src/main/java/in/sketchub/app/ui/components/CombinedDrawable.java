@@ -1,0 +1,186 @@
+package in.sketchub.app.ui.components;
+
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import androidx.annotation.NonNull;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class CombinedDrawable extends Drawable implements Drawable.Callback {
+    private int backHeight;
+    private int backWidth;
+    private final Drawable background;
+    private boolean fullSize;
+    private final Drawable icon;
+    private int iconHeight;
+    private int iconWidth;
+    private int left;
+    private int offsetX;
+    private int offsetY;
+    private int top;
+
+    @Override // android.graphics.drawable.Drawable
+    protected boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    public CombinedDrawable(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.background = drawable;
+        this.icon = drawable2;
+        this.left = i;
+        this.top = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
+    }
+
+    public CombinedDrawable(Drawable drawable, Drawable drawable2) {
+        this.background = drawable;
+        this.icon = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
+    }
+
+    public void setIconSize(int i, int i2) {
+        this.iconWidth = i;
+        this.iconHeight = i2;
+    }
+
+    public void setCustomSize(int i, int i2) {
+        this.backWidth = i;
+        this.backHeight = i2;
+    }
+
+    public void setIconOffset(int i, int i2) {
+        this.offsetX = i;
+        this.offsetY = i2;
+    }
+
+    public Drawable getIcon() {
+        return this.icon;
+    }
+
+    public Drawable getBackground() {
+        return this.background;
+    }
+
+    public void setFullsize(boolean z) {
+        this.fullSize = z;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.icon.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public boolean isStateful() {
+        return this.icon.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public boolean setState(int[] iArr) {
+        this.icon.setState(iArr);
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int[] getState() {
+        return this.icon.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void jumpToCurrentState() {
+        this.icon.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public Drawable.ConstantState getConstantState() {
+        return this.icon.getConstantState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        this.background.setBounds(getBounds());
+        this.background.draw(canvas);
+        if (this.icon != null) {
+            if (this.fullSize) {
+                Rect bounds = getBounds();
+                int i = this.left;
+                if (i != 0) {
+                    Drawable drawable = this.icon;
+                    int i2 = bounds.left + i;
+                    int i3 = bounds.top;
+                    int i4 = this.top;
+                    drawable.setBounds(i2, i3 + i4, bounds.right - i, bounds.bottom - i4);
+                } else {
+                    this.icon.setBounds(bounds);
+                }
+            } else if (this.iconWidth != 0) {
+                int iCenterX = (getBounds().centerX() - (this.iconWidth / 2)) + this.left + this.offsetX;
+                int iCenterY = getBounds().centerY();
+                int i5 = this.iconHeight;
+                int i6 = (iCenterY - (i5 / 2)) + this.top + this.offsetY;
+                this.icon.setBounds(iCenterX, i6, this.iconWidth + iCenterX, i5 + i6);
+            } else {
+                int iCenterX2 = (getBounds().centerX() - (this.icon.getIntrinsicWidth() / 2)) + this.left;
+                int iCenterY2 = (getBounds().centerY() - (this.icon.getIntrinsicHeight() / 2)) + this.top;
+                Drawable drawable2 = this.icon;
+                drawable2.setBounds(iCenterX2, iCenterY2, drawable2.getIntrinsicWidth() + iCenterX2, this.icon.getIntrinsicHeight() + iCenterY2);
+            }
+            this.icon.draw(canvas);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setAlpha(int i) {
+        this.icon.setAlpha(i);
+        this.background.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicWidth() {
+        int i = this.backWidth;
+        return i != 0 ? i : this.background.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getIntrinsicHeight() {
+        int i = this.backHeight;
+        return i != 0 ? i : this.background.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getMinimumWidth() {
+        int i = this.backWidth;
+        return i != 0 ? i : this.background.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getMinimumHeight() {
+        int i = this.backHeight;
+        return i != 0 ? i : this.background.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getOpacity() {
+        return this.icon.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public void invalidateDrawable(@NonNull Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public void scheduleDrawable(@NonNull Drawable drawable, @NonNull Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public void unscheduleDrawable(@NonNull Drawable drawable, @NonNull Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+}
