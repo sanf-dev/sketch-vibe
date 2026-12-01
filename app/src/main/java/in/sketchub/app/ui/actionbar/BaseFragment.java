@@ -27,17 +27,17 @@ import java.util.ArrayList;
 /* JADX INFO: loaded from: classes2.dex */
 public class BaseFragment {
     public static int lastClassGuid = 1;
-    protected ActionBar actionBar;
+    public ActionBar actionBar;
     protected Bundle arguments;
     protected int classGuid;
     private boolean finishing;
-    protected View fragmentView;
+    public View fragmentView;
     protected boolean inBubbleMode;
     protected boolean inPreviewMode;
     private boolean isFinished;
     protected ActionBarLayout parentLayout;
     protected Dialog visibleDialog;
-    protected int currentAccount = 0;
+    public int currentAccount = 0;
     protected boolean hasOwnBackground = false;
     protected boolean isPaused = true;
 
@@ -518,7 +518,7 @@ public class BaseFragment {
                 this.visibleDialog.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: in.sketchub.app.ui.actionbar.BaseFragment$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnDismissListener
                     public final void onDismiss(DialogInterface dialogInterface) {
-                        this.f$0.lambda$showDialog$0(onDismissListener, dialogInterface);
+                        lambda$showDialog$0(onDismissListener, dialogInterface);
                     }
                 });
                 this.visibleDialog.show();

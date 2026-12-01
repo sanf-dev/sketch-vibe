@@ -98,11 +98,6 @@
     </attr>
     <attr name="applyMotionScene" format="boolean">
     </attr>
-    <attr name="arcMode">
-        <enum name="startVertical" value="0" />
-        <enum name="startHorizontal" value="1" />
-        <enum name="flip" value="2" />
-    </attr>
     <attr name="arrowHeadLength" format="dimension">
     </attr>
     <attr name="arrowShaftLength" format="dimension">
@@ -153,14 +148,6 @@
     </attr>
     <attr name="barrierAllowsGoneWidgets" format="boolean">
     </attr>
-    <attr name="barrierDirection">
-        <enum name="left" value="0" />
-        <enum name="right" value="1" />
-        <enum name="top" value="2" />
-        <enum name="bottom" value="3" />
-        <enum name="start" value="5" />
-        <enum name="end" value="6" />
-    </attr>
     <attr name="barrierMargin" format="dimension">
     </attr>
     <attr name="behavior_autoHide" format="boolean">
@@ -196,11 +183,6 @@
     <attr name="bottomSheetStyle" format="reference">
     </attr>
     <attr name="boxBackgroundColor" format="color">
-    </attr>
-    <attr name="boxBackgroundMode">
-        <enum name="none" value="0" />
-        <enum name="filled" value="1" />
-        <enum name="outline" value="2" />
     </attr>
     <attr name="boxCollapsedPaddingTop" format="dimension">
     </attr>
@@ -520,18 +502,6 @@
     </attr>
     <attr name="coordinatorLayoutStyle" format="reference">
     </attr>
-    <attr name="cornerFamilyBottomLeft">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
-    <attr name="cornerFamilyBottomRight">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
-    <attr name="cornerFamilyTopRight">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
     <attr name="cornerRadius" format="dimension">
     </attr>
     <attr name="cornerSize" format="dimension|fraction">
@@ -559,10 +529,6 @@
     <attr name="crossfade" format="float">
     </attr>
     <attr name="currentState" format="reference">
-    </attr>
-    <attr name="curveFit">
-        <enum name="spline" value="0" />
-        <enum name="linear" value="1" />
     </attr>
     <attr name="customBoolean" format="boolean">
     </attr>
@@ -624,25 +590,9 @@
     </attr>
     <attr name="dividerVertical" format="reference">
     </attr>
-    <attr name="dragDirection">
-        <enum name="dragUp" value="0" />
-        <enum name="dragDown" value="1" />
-        <enum name="dragLeft" value="2" />
-        <enum name="dragRight" value="3" />
-        <enum name="dragStart" value="4" />
-        <enum name="dragEnd" value="5" />
-    </attr>
     <attr name="dragScale" format="float">
     </attr>
     <attr name="dragThreshold" format="float">
-    </attr>
-    <attr name="drawPath">
-        <enum name="none" value="0" />
-        <enum name="path" value="1" />
-        <enum name="pathRelative" value="2" />
-        <enum name="deltaRelative" value="3" />
-        <enum name="asConfigured" value="4" />
-        <enum name="rectangles" value="5" />
     </attr>
     <attr name="drawableBottomCompat" format="reference">
     </attr>
@@ -706,21 +656,7 @@
     </attr>
     <attr name="endIconDrawable" format="reference">
     </attr>
-    <attr name="endIconMode">
-        <enum name="custom" value="-1" />
-        <enum name="none" value="0" />
-        <enum name="password_toggle" value="1" />
-        <enum name="clear_text" value="2" />
-        <enum name="dropdown_menu" value="3" />
-    </attr>
     <attr name="endIconTint" format="color">
-    </attr>
-    <attr name="endIconTintMode">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
     </attr>
     <attr name="enforceMaterialTheme" format="boolean">
     </attr>
@@ -816,69 +752,23 @@
     </attr>
     <attr name="flow_firstHorizontalBias" format="float">
     </attr>
-    <attr name="flow_firstHorizontalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
-    </attr>
     <attr name="flow_firstVerticalBias" format="float">
-    </attr>
-    <attr name="flow_firstVerticalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
-    </attr>
-    <attr name="flow_horizontalAlign" format="float">
-        <enum name="start" value="0" />
-        <enum name="end" value="1" />
-        <enum name="center" value="2" />
     </attr>
     <attr name="flow_horizontalBias" format="float">
     </attr>
     <attr name="flow_horizontalGap" format="dimension">
     </attr>
-    <attr name="flow_horizontalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
-    </attr>
     <attr name="flow_lastHorizontalBias" format="float">
     </attr>
-    <attr name="flow_lastHorizontalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
-    </attr>
     <attr name="flow_lastVerticalBias" format="float">
-    </attr>
-    <attr name="flow_lastVerticalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
     </attr>
     <attr name="flow_maxElementsWrap" format="integer">
     </attr>
     <attr name="flow_padding" format="dimension">
     </attr>
-    <attr name="flow_verticalAlign">
-        <enum name="top" value="0" />
-        <enum name="bottom" value="1" />
-        <enum name="center" value="2" />
-        <enum name="baseline" value="3" />
-    </attr>
     <attr name="flow_verticalBias" format="float">
     </attr>
     <attr name="flow_verticalGap" format="dimension">
-    </attr>
-    <attr name="flow_verticalStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
-    </attr>
-    <attr name="flow_wrapMode">
-        <enum name="none" value="0" />
-        <enum name="chain" value="1" />
-        <enum name="aligned" value="2" />
     </attr>
     <attr name="font" format="reference">
     </attr>
@@ -963,14 +853,6 @@
     <attr name="iconStartPadding" format="dimension">
     </attr>
     <attr name="iconTint" format="color">
-    </attr>
-    <attr name="iconTintMode">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-        <enum name="add" value="16" />
     </attr>
     <attr name="iconifiedByDefault" format="boolean">
     </attr>
@@ -1068,10 +950,6 @@
     </attr>
     <attr name="layoutDescription" format="reference">
     </attr>
-    <attr name="layoutDuringTransition">
-        <enum name="ignoreRequest" value="0" />
-        <enum name="honorRequest" value="1" />
-    </attr>
     <attr name="layoutManager" format="string">
     </attr>
     <attr name="layout_anchor" format="reference">
@@ -1086,16 +964,7 @@
     </attr>
     <attr name="layout_constraintBaseline_creator" format="integer">
     </attr>
-    <attr name="layout_constraintBaseline_toBaselineOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
     <attr name="layout_constraintBottom_creator" format="integer">
-    </attr>
-    <attr name="layout_constraintBottom_toBottomOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintBottom_toTopOf" format="reference">
-        <enum name="parent" value="0" />
     </attr>
     <attr name="layout_constraintCircle" format="reference">
     </attr>
@@ -1105,103 +974,31 @@
     </attr>
     <attr name="layout_constraintDimensionRatio" format="string">
     </attr>
-    <attr name="layout_constraintEnd_toEndOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintEnd_toStartOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
     <attr name="layout_constraintGuide_begin" format="dimension">
     </attr>
     <attr name="layout_constraintGuide_end" format="dimension">
     </attr>
     <attr name="layout_constraintGuide_percent" format="float">
     </attr>
-    <attr name="layout_constraintHeight_default">
-        <enum name="spread" value="0" />
-        <enum name="wrap" value="1" />
-        <enum name="percent" value="2" />
-    </attr>
-    <attr name="layout_constraintHeight_max" format="dimension">
-        <enum name="wrap" value="-2" />
-    </attr>
-    <attr name="layout_constraintHeight_min" format="dimension">
-        <enum name="wrap" value="-2" />
-    </attr>
     <attr name="layout_constraintHeight_percent" format="float">
     </attr>
     <attr name="layout_constraintHorizontal_bias" format="float">
-    </attr>
-    <attr name="layout_constraintHorizontal_chainStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
     </attr>
     <attr name="layout_constraintHorizontal_weight" format="float">
     </attr>
     <attr name="layout_constraintLeft_creator" format="integer">
     </attr>
-    <attr name="layout_constraintLeft_toLeftOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintLeft_toRightOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
     <attr name="layout_constraintRight_creator" format="integer">
-    </attr>
-    <attr name="layout_constraintRight_toLeftOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintRight_toRightOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintStart_toEndOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintStart_toStartOf" format="reference">
-        <enum name="parent" value="0" />
     </attr>
     <attr name="layout_constraintTag" format="string">
     </attr>
     <attr name="layout_constraintTop_creator" format="integer">
     </attr>
-    <attr name="layout_constraintTop_toBottomOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
-    <attr name="layout_constraintTop_toTopOf" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
     <attr name="layout_constraintVertical_bias" format="float">
-    </attr>
-    <attr name="layout_constraintVertical_chainStyle">
-        <enum name="spread" value="0" />
-        <enum name="spread_inside" value="1" />
-        <enum name="packed" value="2" />
     </attr>
     <attr name="layout_constraintVertical_weight" format="float">
     </attr>
-    <attr name="layout_constraintWidth_default">
-        <enum name="spread" value="0" />
-        <enum name="wrap" value="1" />
-        <enum name="percent" value="2" />
-    </attr>
-    <attr name="layout_constraintWidth_max" format="dimension">
-        <enum name="wrap" value="-2" />
-    </attr>
-    <attr name="layout_constraintWidth_min" format="dimension">
-        <enum name="wrap" value="-2" />
-    </attr>
     <attr name="layout_constraintWidth_percent" format="float">
-    </attr>
-    <attr name="layout_dodgeInsetEdges">
-        <flag name="none" value="0x0" />
-        <flag name="top" value="0x30" />
-        <flag name="bottom" value="0x50" />
-        <flag name="left" value="0x3" />
-        <flag name="right" value="0x5" />
-        <flag name="start" value="0x800003" />
-        <flag name="end" value="0x800005" />
-        <flag name="all" value="0x77" />
     </attr>
     <attr name="layout_editor_absoluteX" format="dimension">
     </attr>
@@ -1220,18 +1017,6 @@
     <attr name="layout_goneMarginTop" format="dimension">
     </attr>
     <attr name="layout_keyline" format="integer">
-    </attr>
-    <attr name="layout_optimizationLevel">
-        <flag name="none" value="0" />
-        <flag name="standard" value="7" />
-        <flag name="direct" value="1" />
-        <flag name="barrier" value="2" />
-        <flag name="chains" value="4" />
-        <flag name="dimensions" value="8" />
-        <flag name="ratio" value="16" />
-        <flag name="groups" value="32" />
-        <flag name="graph" value="64" />
-        <flag name="graph_wrap" value="128" />
     </attr>
     <attr name="layout_scrollInterpolator" format="reference">
     </attr>
@@ -1465,10 +1250,6 @@
     </attr>
     <attr name="motionEasingStandard" format="string">
     </attr>
-    <attr name="motionPath" format="string">
-        <enum name="linear" value="0" />
-        <enum name="arc" value="1" />
-    </attr>
     <attr name="motionPathRotate" format="float">
     </attr>
     <attr name="motionProgress" format="float">
@@ -1545,19 +1326,6 @@
     </attr>
     <attr name="passwordToggleTint" format="color">
     </attr>
-    <attr name="passwordToggleTintMode">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-    </attr>
-    <attr name="pathMotionArc">
-        <enum name="none" value="0" />
-        <enum name="startVertical" value="1" />
-        <enum name="startHorizontal" value="2" />
-        <enum name="flip" value="3" />
-    </attr>
     <attr name="path_percent" format="float">
     </attr>
     <attr name="percentHeight" format="float">
@@ -1570,19 +1338,11 @@
     </attr>
     <attr name="perpendicularPath_percent" format="float">
     </attr>
-    <attr name="pivotAnchor" format="reference">
-        <enum name="parent" value="0" />
-    </attr>
     <attr name="placeholderText" format="string">
     </attr>
     <attr name="placeholderTextAppearance" format="reference">
     </attr>
     <attr name="placeholderTextColor" format="color">
-    </attr>
-    <attr name="placeholder_emptyVisibility">
-        <enum name="visible" value="0" />
-        <enum name="invisible" value="4" />
-        <enum name="gone" value="8" />
     </attr>
     <attr name="popupMenuBackground" format="reference">
     </attr>
@@ -1706,22 +1466,11 @@
     </attr>
     <attr name="shimmer_repeat_delay" format="integer">
     </attr>
-    <attr name="shimmer_shape">
-        <enum name="linear" value="0" />
-        <enum name="radial" value="1" />
-    </attr>
     <attr name="shimmer_tilt" format="float">
     </attr>
     <attr name="shimmer_width_ratio" format="float">
     </attr>
     <attr name="shortcutMatchRequired" format="boolean">
-    </attr>
-    <attr name="showAsAction">
-        <flag name="never" value="0" />
-        <flag name="ifRoom" value="1" />
-        <flag name="always" value="2" />
-        <flag name="withText" value="4" />
-        <flag name="collapseActionView" value="8" />
     </attr>
     <attr name="showDelay" format="integer">
     </attr>
@@ -1839,20 +1588,7 @@
     </attr>
     <attr name="tabContentStart" format="dimension">
     </attr>
-    <attr name="tabGravity">
-        <enum name="fill" value="0" />
-        <enum name="center" value="1" />
-        <enum name="start" value="2" />
-    </attr>
     <attr name="tabIconTint" format="color">
-    </attr>
-    <attr name="tabIconTintMode">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-        <enum name="add" value="16" />
     </attr>
     <attr name="tabIndicator" format="reference">
     </attr>
@@ -1869,11 +1605,6 @@
     <attr name="tabMaxWidth" format="dimension">
     </attr>
     <attr name="tabMinWidth" format="dimension">
-    </attr>
-    <attr name="tabMode">
-        <enum name="scrollable" value="0" />
-        <enum name="fixed" value="1" />
-        <enum name="auto" value="2" />
     </attr>
     <attr name="tabPadding" format="dimension">
     </attr>
@@ -2047,10 +1778,6 @@
     </attr>
     <attr name="titleCentered" format="boolean">
     </attr>
-    <attr name="titleCollapseMode">
-        <enum name="scale" value="0" />
-        <enum name="fade" value="1" />
-    </attr>
     <attr name="titleEnabled" format="boolean">
     </attr>
     <attr name="titleMargin" format="dimension">
@@ -2093,15 +1820,6 @@
     </attr>
     <attr name="touchAnchorId" format="reference">
     </attr>
-    <attr name="touchAnchorSide">
-        <enum name="top" value="0" />
-        <enum name="left" value="1" />
-        <enum name="right" value="2" />
-        <enum name="bottom" value="3" />
-        <enum name="middle" value="4" />
-        <enum name="start" value="5" />
-        <enum name="end" value="6" />
-    </attr>
     <attr name="touchRegionId" format="reference">
     </attr>
     <attr name="track" format="reference">
@@ -2121,16 +1839,6 @@
     <attr name="trackTint" format="color">
     </attr>
     <attr name="transitionDisable" format="boolean">
-    </attr>
-    <attr name="transitionEasing" format="string">
-        <enum name="standard" value="0" />
-        <enum name="accelerate" value="1" />
-        <enum name="decelerate" value="2" />
-        <enum name="linear" value="3" />
-    </attr>
-    <attr name="transitionFlags">
-        <flag name="none" value="0" />
-        <flag name="beginOnFirstDraw" value="1" />
     </attr>
     <attr name="transitionPathRotate" format="float">
     </attr>
@@ -2156,10 +1864,6 @@
     </attr>
     <attr name="viewInflaterClass" format="string">
     </attr>
-    <attr name="visibilityMode">
-        <enum name="normal" value="0" />
-        <enum name="ignore" value="1" />
-    </attr>
     <attr name="voiceIcon" format="reference">
     </attr>
     <attr name="warmth" format="float">
@@ -2169,19 +1873,6 @@
     <attr name="waveOffset" format="float|dimension">
     </attr>
     <attr name="wavePeriod" format="float">
-    </attr>
-    <attr name="waveShape">
-        <enum name="sin" value="0" />
-        <enum name="square" value="1" />
-        <enum name="triangle" value="2" />
-        <enum name="sawtooth" value="3" />
-        <enum name="reverseSawtooth" value="4" />
-        <enum name="cos" value="5" />
-        <enum name="bounce" value="6" />
-    </attr>
-    <attr name="waveVariesBy">
-        <enum name="position" value="0" />
-        <enum name="path" value="1" />
     </attr>
     <attr name="windowActionBar" format="boolean">
     </attr>

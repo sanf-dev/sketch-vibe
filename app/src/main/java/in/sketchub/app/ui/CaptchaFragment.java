@@ -85,7 +85,7 @@ public class CaptchaFragment extends BaseFragment {
         materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.CaptchaFragment$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         linearLayout2.addView(materialButton, LayoutHelper.createLinear(-2, -2, 17, 0, 8, 0, 16));

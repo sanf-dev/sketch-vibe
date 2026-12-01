@@ -80,7 +80,7 @@ public class DispatchQueuePool {
         dispatchQueueRemove.postRunnable(new Runnable() { // from class: in.sketchub.app.utils.DispatchQueuePool$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$execute$1(runnable, dispatchQueueRemove);
+                lambda$execute$1(runnable, dispatchQueueRemove);
             }
         });
     }
@@ -91,7 +91,7 @@ public class DispatchQueuePool {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.utils.DispatchQueuePool$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$execute$0(dispatchQueue);
+                lambda$execute$0(dispatchQueue);
             }
         });
     }

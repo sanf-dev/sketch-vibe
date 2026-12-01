@@ -286,8 +286,8 @@ public class ActionBarPopupWindow extends PopupWindow {
             Property property = View.TRANSLATION_Y;
             float[] fArr = new float[1];
             fArr[0] = AndroidUtilities.dp(actionBarPopupWindowLayout.showedFromBotton ? 5.0f : -5.0f);
-            animatorArr[0] = ObjectAnimator.ofFloat(actionBarPopupWindowLayout, (Property<ActionBarPopupWindowLayout, Float>) property, fArr);
-            animatorArr[1] = ObjectAnimator.ofFloat(actionBarPopupWindowLayout, (Property<ActionBarPopupWindowLayout, Float>) View.ALPHA, 0.0f);
+            animatorArr[0] = ObjectAnimator.ofFloat(actionBarPopupWindowLayout, property, fArr);
+            animatorArr[1] = ObjectAnimator.ofFloat(actionBarPopupWindowLayout, View.ALPHA, 0.0f);
             animatorSet3.playTogether(animatorArr);
             this.windowAnimatorSet.setDuration(this.dismissAnimationDuration);
             this.windowAnimatorSet.addListener(new Animator.AnimatorListener() { // from class: in.sketchub.app.ui.components.ActionBarPopupWindow.3
@@ -407,12 +407,12 @@ public class ActionBarPopupWindow extends PopupWindow {
             if (this.animationEnabled) {
                 final AnimatorSet animatorSet = new AnimatorSet();
                 Animator[] animatorArr = new Animator[2];
-                animatorArr[0] = ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                animatorArr[0] = ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f);
                 Property property = View.TRANSLATION_Y;
                 float[] fArr = new float[2];
                 fArr[0] = AndroidUtilities.dp(this.showedFromBotton ? 6.0f : -6.0f);
                 fArr[1] = 0.0f;
-                animatorArr[1] = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr);
+                animatorArr[1] = ObjectAnimator.ofFloat(view, property, fArr);
                 animatorSet.playTogether(animatorArr);
                 animatorSet.setDuration(180L);
                 animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ActionBarPopupWindow.ActionBarPopupWindowLayout.1

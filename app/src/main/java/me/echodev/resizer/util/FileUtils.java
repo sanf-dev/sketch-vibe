@@ -24,25 +24,16 @@ public class FileUtils {
         return str + File.separator + str3;
     }
 
-    public static void writeBitmapToFile(Bitmap bitmap, Bitmap.CompressFormat compressFormat, int i, String str) throws Throwable {
+    public static void writeBitmapToFile(Bitmap bitmap, Bitmap.CompressFormat compressFormat, int i, String str) throws java.io.IOException {
         FileOutputStream fileOutputStream = null;
         try {
-            FileOutputStream fileOutputStream2 = new FileOutputStream(str);
-            try {
-                bitmap.compress(compressFormat, i, fileOutputStream2);
-                fileOutputStream2.flush();
-                fileOutputStream2.close();
-            } catch (Throwable th) {
-                th = th;
-                fileOutputStream = fileOutputStream2;
-                if (fileOutputStream != null) {
-                    fileOutputStream.flush();
-                    fileOutputStream.close();
-                }
-                throw th;
+            fileOutputStream = new FileOutputStream(str);
+            bitmap.compress(compressFormat, i, fileOutputStream);
+            fileOutputStream.flush();
+        } finally {
+            if (fileOutputStream != null) {
+                fileOutputStream.close();
             }
-        } catch (Throwable th2) {
-            th = th2;
         }
     }
 }

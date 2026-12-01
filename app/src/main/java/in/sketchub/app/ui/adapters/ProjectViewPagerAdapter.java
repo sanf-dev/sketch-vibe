@@ -2,7 +2,7 @@ package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 import com.bumptech.glide.Glide;
 import in.sketchub.app.ui.actionbar.Theme;
@@ -26,12 +26,12 @@ public class ProjectViewPagerAdapter extends RecyclerListView.SelectionAdapter {
         this.data = arrayList;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return new RecyclerListView.Holder(new ProjectViewPagerCell(viewGroup.getContext()));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         Project project = this.data.get(i);
         ProjectViewPagerCell projectViewPagerCell = (ProjectViewPagerCell) viewHolder.itemView;
@@ -42,7 +42,7 @@ public class ProjectViewPagerAdapter extends RecyclerListView.SelectionAdapter {
         Glide.with(this.context).load(project.screenshot1).placeholder(new ColorDrawable(Theme.getColor(Theme.key_windowBackgroundWhitePlacholder))).into(projectViewPagerCell.getBanner());
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.data.size();
     }

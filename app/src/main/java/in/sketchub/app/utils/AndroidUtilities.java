@@ -32,8 +32,8 @@ import android.os.PowerManager;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.provider.Settings;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.Editable;
 import android.text.Layout;
 import android.text.Spannable;
@@ -585,9 +585,6 @@ public class AndroidUtilities {
     }
 
     public static double[] rgbToHsv(int i, int i2, int i3) {
-        double d;
-        double d2;
-        double d3;
         double d4 = ((double) i) / 255.0d;
         double d5 = ((double) i2) / 255.0d;
         double d6 = ((double) i3) / 255.0d;
@@ -597,20 +594,15 @@ public class AndroidUtilities {
         double d8 = 0.0d;
         double d9 = dMax == 0.0d ? 0.0d : d7 / dMax;
         if (dMax != dMin) {
-            if (d4 <= d5 || d4 <= d6) {
-                if (d5 > d6) {
-                    d3 = 2.0d + ((d6 - d4) / d7);
-                } else {
-                    d = (d4 - d5) / d7;
-                    d2 = 4.0d;
-                }
-                d8 = d3 / 6.0d;
+            double hue;
+            if (d4 > d5 && d4 > d6) {
+                hue = ((d5 - d6) / d7) + (d5 < d6 ? 6 : 0);
+            } else if (d5 > d6) {
+                hue = 2.0d + ((d6 - d4) / d7);
             } else {
-                d = (d5 - d6) / d7;
-                d2 = d5 < d6 ? 6 : 0;
+                hue = 4.0d + ((d4 - d5) / d7);
             }
-            d3 = d + d2;
-            d8 = d3 / 6.0d;
+            d8 = hue / 6.0d;
         }
         return new double[]{d8, d9, dMax};
     }
@@ -722,10 +714,9 @@ public class AndroidUtilities {
     }
 
     private static boolean isInternalUri(Uri uri, int i) {
-        String str;
-        String str2;
+        String path;
         if (uri != null) {
-            String path = uri.getPath();
+            path = uri.getPath();
             if (path == null) {
                 return false;
             }
@@ -733,59 +724,58 @@ public class AndroidUtilities {
                 return false;
             }
             int i2 = 0;
-            String str3 = path;
-            while (str3.length() <= 4096) {
+            while (true) {
+                if (path.length() > 4096) {
+                    return true;
+                }
+                String str4;
                 try {
-                    String str4 = Utilities.readlink(str3);
-                    str = str3;
-                    if (str4 != null) {
-                        boolean zEquals = str4.equals(str3);
-                        str = str3;
-                        if (!zEquals) {
-                            i2++;
-                            if (i2 >= 10) {
-                                return true;
-                            }
-                            str3 = str4;
-                        }
-                    }
+                    str4 = Utilities.readlink(path);
                 } catch (Throwable unused) {
                     return true;
                 }
-            }
-            return true;
-        }
-        int i3 = 0;
-        String str5 = "";
-        while (str5.length() <= 4096) {
-            try {
-                String str6 = Utilities.readlinkFd(i);
-                str = str5;
-                if (str6 != null) {
-                    boolean zEquals2 = str6.equals(str5);
-                    str = str5;
-                    if (!zEquals2) {
-                        i3++;
-                        if (i3 >= 10) {
-                            return true;
-                        }
-                        str5 = str6;
-                    }
+                if (str4 == null || str4.equals(path)) {
+                    break;
                 }
-            } catch (Throwable unused2) {
-                return true;
+                path = str4;
+                i2++;
+                if (i2 >= 10) {
+                    return true;
+                }
+            }
+        } else {
+            path = "";
+            int i3 = 0;
+            while (true) {
+                if (path.length() > 4096) {
+                    return true;
+                }
+                String str6;
+                try {
+                    str6 = Utilities.readlinkFd(i);
+                } catch (Throwable unused2) {
+                    return true;
+                }
+                if (str6 == null || str6.equals(path)) {
+                    break;
+                }
+                path = str6;
+                i3++;
+                if (i3 >= 10) {
+                    return true;
+                }
             }
         }
-        return true;
+        String str2;
         try {
-            String canonicalPath = new File(str).getCanonicalPath();
-            str2 = str;
+            String canonicalPath = new File(path).getCanonicalPath();
+            str2 = path;
             if (canonicalPath != null) {
                 str2 = canonicalPath;
             }
         } catch (Exception unused3) {
-            str.replace("/./", "/");
-            str2 = str;
+            path.replace("/./", "/");
+            str2 = path;
         }
         if (str2.endsWith(".attheme")) {
             return false;
@@ -2040,7 +2030,7 @@ public class AndroidUtilities {
                 }
             }
         } catch (Exception e2) {
-            e = e2;
+            FileLog.e(e2);
             z = false;
             z2 = false;
         }

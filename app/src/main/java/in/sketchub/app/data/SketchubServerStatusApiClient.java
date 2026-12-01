@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class SketchubServerStatusApiClient {
-    private static final String BASE_URL = "https://sketchub.in";
+    private static final String BASE_URL = "http://192.168.43.231:8000";
 
     public static Retrofit getClient() {
         HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();

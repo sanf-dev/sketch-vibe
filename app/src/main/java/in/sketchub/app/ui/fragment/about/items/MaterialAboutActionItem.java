@@ -250,7 +250,7 @@ public class MaterialAboutActionItem extends MaterialAboutItem {
 
     @Override // in.sketchub.app.ui.fragment.about.items.MaterialAboutItem
     /* JADX INFO: renamed from: clone */
-    public MaterialAboutItem mo161clone() {
+    public MaterialAboutItem clone() {
         return new MaterialAboutActionItem(this);
     }
 

@@ -15,7 +15,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -304,7 +304,7 @@ public class ViewActivity extends BaseFragment {
         linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         TextView textView2 = (TextView) this.mid_sec.findViewById(R.id.textview_more);
@@ -366,7 +366,7 @@ public class ViewActivity extends BaseFragment {
         this.linear_comments.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$createView$1(view2);
+                lambda$createView$1(view2);
             }
         });
         TextView textView3 = (TextView) this.mid_sec.findViewById(R.id.textview_comments);
@@ -420,7 +420,7 @@ public class ViewActivity extends BaseFragment {
             map.put("sha256", Utilities.sha256());
             map.put("project_id", "" + ViewActivity.this.currentProject.getId());
             map.put("uid", "" + userConfig.getId());
-            SketchubNet.getInstance(context).post("https://sketchub.in/api/v2/admin/verify_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.1
+            SketchubNet.getInstance(context).post("http://192.168.43.231:8000/api/v2/admin/verify_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.1
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -460,7 +460,7 @@ public class ViewActivity extends BaseFragment {
             map.put("sha256", Utilities.sha256());
             map.put("project_id", "" + ViewActivity.this.currentProject.getId());
             map.put("uid", "" + userConfig.getId());
-            SketchubNet.getInstance(context).post("https://sketchub.in/api/v2/admin/editorchoice_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.2
+            SketchubNet.getInstance(context).post("http://192.168.43.231:8000/api/v2/admin/editorchoice_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.2
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -555,7 +555,7 @@ public class ViewActivity extends BaseFragment {
                 builder.setPositiveButton("PROCEED", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$2$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$0(context, dialogInterface, i2);
+                        lambda$onItemClick$0(context, dialogInterface, i2);
                     }
                 });
                 ViewActivity.this.showDialog(builder.create());
@@ -570,7 +570,7 @@ public class ViewActivity extends BaseFragment {
                     map.put("password", ViewActivity.this.getUserConfig().getPassword());
                     map.put("sha256", Utilities.sha256());
                     map.put("project_id", String.valueOf(ViewActivity.this.currentProject.getId()));
-                    ViewActivity.this.getConnectionsManager().post("https://sketchub.in/api/v2/like_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.3
+                    ViewActivity.this.getConnectionsManager().post("http://192.168.43.231:8000/api/v2/like_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewActivity.2.3
                         @Override // in.sketchub.app.net.SketchubNet.RequestListener
                         public /* synthetic */ void onResponse(byte[] bArr) {
                             SketchubNet.RequestListener.CC.$default$onResponse((SketchubNet.RequestListener) this, bArr);
@@ -611,7 +611,7 @@ public class ViewActivity extends BaseFragment {
             builder2.setPositiveButton("PROCEED", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$2$$ExternalSyntheticLambda1
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i2) {
-                    this.f$0.lambda$onItemClick$1(context2, dialogInterface, i2);
+                    lambda$onItemClick$1(context2, dialogInterface, i2);
                 }
             });
             ViewActivity.this.showDialog(builder2.create());
@@ -638,7 +638,7 @@ public class ViewActivity extends BaseFragment {
         ThemeDescription.ThemeDescriptionDelegate themeDescriptionDelegate = new ThemeDescription.ThemeDescriptionDelegate() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda8
             @Override // in.sketchub.app.ui.actionbar.ThemeDescription.ThemeDescriptionDelegate
             public final void didSetColor() {
-                this.f$0.lambda$getThemeDescriptions$2();
+                lambda$getThemeDescriptions$2();
             }
         };
         ArrayList<ThemeDescription> arrayList = new ArrayList<>();
@@ -760,7 +760,7 @@ public class ViewActivity extends BaseFragment {
             id = this.currentProjectId;
         }
         map.put("project_id", String.valueOf(id));
-        SketchubNet.getInstance(this.context).post("https://sketchub.in/api/v2//view_project.php", map, this.listener, TAG);
+        SketchubNet.getInstance(this.context).post("http://192.168.43.231:8000/api/v2//view_project.php", map, this.listener, TAG);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -827,7 +827,7 @@ public class ViewActivity extends BaseFragment {
             this.recycler_screenshots.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda10
                 @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
                 public final void onItemClick(View view2, int i2) {
-                    this.f$0.lambda$bind$6(view2, i2);
+                    lambda$bind$6(view2, i2);
                 }
             });
         }
@@ -835,13 +835,13 @@ public class ViewActivity extends BaseFragment {
         this.topView.getTextViewUser().setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$bind$7(project, view2);
+                lambda$bind$7(project, view2);
             }
         });
         this.topView.getChipsView().setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda9
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view2, int i2) {
-                this.f$0.lambda$bind$8(view2, i2);
+                lambda$bind$8(view2, i2);
             }
         });
         if (this.currentProject.getUid() == getUserConfig().getId()) {
@@ -850,7 +850,7 @@ public class ViewActivity extends BaseFragment {
         this.editButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$bind$10(project, view2);
+                lambda$bind$10(project, view2);
             }
         });
     }
@@ -865,7 +865,7 @@ public class ViewActivity extends BaseFragment {
         }).withStartPosition(i).withImageChangeListener(new OnImageChangeListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda5
             @Override // com.stfalcon.imageviewer.listeners.OnImageChangeListener
             public final void onImageChange(int i2) {
-                this.f$0.lambda$bind$5(i2);
+                lambda$bind$5(i2);
             }
         }).allowZooming(true).allowSwipeToDismiss(true).withTransitionFrom(((ProjectScreenshotCell) view).image).show();
     }
@@ -883,7 +883,7 @@ public class ViewActivity extends BaseFragment {
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda11
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$bind$4(i);
+                    lambda$bind$4(i);
                 }
             });
         }
@@ -952,7 +952,7 @@ public class ViewActivity extends BaseFragment {
         uploadActivityNewInstance.setDelegate(new UploadActivity.EditProjectDelegate() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda7
             @Override // in.sketchub.app.ui.UploadActivity.EditProjectDelegate
             public final void onProjectUpdated(Project project2) {
-                this.f$0.lambda$bind$9(project2);
+                lambda$bind$9(project2);
             }
         });
         presentFragment(uploadActivityNewInstance);
@@ -989,7 +989,7 @@ public class ViewActivity extends BaseFragment {
                 builder.setPositiveButton("TRY AGAIN", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i3) {
-                        this.f$0.lambda$onActivityResultFragment$11(dialogInterface, i3);
+                        lambda$onActivityResultFragment$11(dialogInterface, i3);
                     }
                 });
                 AlertDialog alertDialogCreate = builder.create();
@@ -1072,14 +1072,14 @@ public class ViewActivity extends BaseFragment {
             actionBarMenuItem.animate().scaleYBy(0.29f).scaleXBy(0.29f).setDuration(180L).setInterpolator(new FastOutSlowInInterpolator()).withEndAction(new Runnable() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda12
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$toggleLike$12(actionBarMenuItem);
+                    lambda$toggleLike$12(actionBarMenuItem);
                 }
             });
         } else {
             actionBarMenuItem.animate().scaleYBy(0.29f).scaleXBy(0.29f).setDuration(180L).setInterpolator(new FastOutSlowInInterpolator()).withEndAction(new Runnable() { // from class: in.sketchub.app.ui.ViewActivity$$ExternalSyntheticLambda13
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$toggleLike$13(actionBarMenuItem);
+                    lambda$toggleLike$13(actionBarMenuItem);
                 }
             });
         }

@@ -43,7 +43,7 @@ public class MyApplication extends Application {
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: in.sketchub.app.MyApplication$$ExternalSyntheticLambda4
             @Override // java.lang.Thread.UncaughtExceptionHandler
             public final void uncaughtException(Thread thread, Throwable th) {
-                this.f$0.lambda$onCreate$0(thread, th);
+                lambda$onCreate$0(thread, th);
             }
         });
         super.onCreate();
@@ -104,7 +104,7 @@ public class MyApplication extends Application {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.MyApplication$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$initPlayServices$4();
+                lambda$initPlayServices$4();
             }
         }, 1000L);
     }

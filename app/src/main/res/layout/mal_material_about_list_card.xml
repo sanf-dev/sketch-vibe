@@ -34,7 +34,7 @@
             android:layout_marginEnd="@dimen/mal_baseline"
             app:fontPath="opensans_bold.ttf"
             app:themeKey="windowBackgroundWhiteBlackText"/>
-        <android.recyclerview.widget.RecyclerView
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/mal_card_recyclerview"
             android:paddingTop="@dimen/mal_baseline_half"
             android:paddingBottom="@dimen/mal_baseline_half"

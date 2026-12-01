@@ -103,7 +103,7 @@ public final class FloatingActionMode extends ActionMode {
         popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: in.sketchub.app.ui.actionbar.FloatingActionMode$$ExternalSyntheticLambda1
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return this.f$0.lambda$new$0(menuItem);
+                return lambda$new$0(menuItem);
             }
         });
         this.mContentRect = new Rect();
@@ -141,7 +141,7 @@ public final class FloatingActionMode extends ActionMode {
         FloatingToolbar onMenuItemClickListener = floatingToolbar.setMenu(this.mMenu).setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() { // from class: in.sketchub.app.ui.actionbar.FloatingActionMode$$ExternalSyntheticLambda0
             @Override // android.view.MenuItem.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return this.f$0.lambda$setFloatingToolbar$1(menuItem);
+                return lambda$setFloatingToolbar$1(menuItem);
             }
         });
         this.mFloatingToolbar = onMenuItemClickListener;

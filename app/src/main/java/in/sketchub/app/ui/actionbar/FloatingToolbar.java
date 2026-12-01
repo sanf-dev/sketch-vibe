@@ -137,14 +137,14 @@ public final class FloatingToolbar {
     /* JADX INFO: Access modifiers changed from: private */
     public static AnimatorSet createEnterAnimation(View view) {
         AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f).setDuration(150L));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f).setDuration(150L));
         return animatorSet;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static AnimatorSet createExitAnimation(View view, int i, Animator.AnimatorListener animatorListener) {
         AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 1.0f, 0.0f).setDuration(100L));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(view, View.ALPHA, 1.0f, 0.0f).setDuration(100L));
         animatorSet.setStartDelay(i);
         animatorSet.addListener(animatorListener);
         return animatorSet;
@@ -1073,7 +1073,7 @@ public final class FloatingToolbar {
             imageButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.FloatingToolbar$FloatingToolbarPopup$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$createOverflowButton$0(imageButton, view);
+                    lambda$createOverflowButton$0(imageButton, view);
                 }
             });
             return imageButton;
@@ -1106,7 +1106,7 @@ public final class FloatingToolbar {
             overflowPanel.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: in.sketchub.app.ui.actionbar.FloatingToolbar$FloatingToolbarPopup$$ExternalSyntheticLambda1
                 @Override // android.widget.AdapterView.OnItemClickListener
                 public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-                    this.f$0.lambda$createOverflowPanel$1(overflowPanel, adapterView, view, i, j);
+                    lambda$createOverflowPanel$1(overflowPanel, adapterView, view, i, j);
                 }
             });
             return overflowPanel;
@@ -1147,7 +1147,7 @@ public final class FloatingToolbar {
                 FloatingToolbarPopup.this.mContentContainer.post(new Runnable() { // from class: in.sketchub.app.ui.actionbar.FloatingToolbar$FloatingToolbarPopup$13$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$onAnimationEnd$0();
+                        lambda$onAnimationEnd$0();
                     }
                 });
             }

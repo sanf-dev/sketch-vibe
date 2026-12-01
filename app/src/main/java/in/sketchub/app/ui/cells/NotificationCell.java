@@ -70,7 +70,7 @@ public class NotificationCell extends FrameLayout {
         this.image.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.cells.NotificationCell$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$bind$1(map, view);
+                lambda$bind$1(map, view);
             }
         });
     }

@@ -85,59 +85,31 @@ public class SketchwareUtil {
     /* JADX INFO: Access modifiers changed from: private */
     public static void copyFile(FileInputStream fileInputStream, FileOutputStream fileOutputStream) {
         try {
-            try {
+            byte[] bArr = new byte[8];
+            while (true) {
+                int i = fileInputStream.read(bArr);
+                if (i <= 0) {
+                    break;
+                }
+                fileOutputStream.write(bArr, 0, i);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fileInputStream != null) {
                 try {
-                    byte[] bArr = new byte[8];
-                    while (true) {
-                        int i = fileInputStream.read(bArr);
-                        if (i > 0) {
-                            fileOutputStream.write(bArr, 0, i);
-                        } else {
-                            try {
-                                break;
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                    }
                     fileInputStream.close();
-                    if (fileOutputStream != null) {
-                        fileOutputStream.close();
-                    }
-                } catch (Throwable th) {
-                    if (fileInputStream != null) {
-                        try {
-                            fileInputStream.close();
-                        } catch (IOException e2) {
-                            e2.printStackTrace();
-                        }
-                    }
-                    if (fileOutputStream != null) {
-                        try {
-                            fileOutputStream.close();
-                            throw th;
-                        } catch (IOException e3) {
-                            e3.printStackTrace();
-                            throw th;
-                        }
-                    }
-                    throw th;
-                }
-            } catch (IOException e4) {
-                e4.printStackTrace();
-                if (fileInputStream != null) {
-                    try {
-                        fileInputStream.close();
-                    } catch (IOException e5) {
-                        e5.printStackTrace();
-                    }
-                }
-                if (fileOutputStream != null) {
-                    fileOutputStream.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
                 }
             }
-        } catch (IOException e6) {
-            e6.printStackTrace();
+            if (fileOutputStream != null) {
+                try {
+                    fileOutputStream.close();
+                } catch (IOException e3) {
+                    e3.printStackTrace();
+                }
+            }
         }
     }
 
@@ -257,7 +229,7 @@ public class SketchwareUtil {
                 FileLog.e(e.toString());
             }
         } catch (FileNotFoundException e2) {
-            e = e2;
+            FileLog.e(e2.toString());
             fileInputStream = null;
         }
         if (fileInputStream == null || fileOutputStream == null) {
@@ -558,7 +530,7 @@ public class SketchwareUtil {
                     FileLog.e(e.toString());
                 }
             } catch (FileNotFoundException e2) {
-                e = e2;
+                FileLog.e(e2.toString());
                 fileInputStream = null;
             }
             if (fileInputStream == null || fileOutputStream == null) {
@@ -683,7 +655,7 @@ public class SketchwareUtil {
             return null;
         }
 
-        private String doExportCompat() throws Throwable {
+        private String doExportCompat() {
             Context context = this.mContext.get();
             if (context == null) {
                 return "Error: context is null";

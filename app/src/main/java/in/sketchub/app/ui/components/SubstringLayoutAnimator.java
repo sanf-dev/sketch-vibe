@@ -81,7 +81,7 @@ public class SubstringLayoutAnimator {
         valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.components.SubstringLayoutAnimator$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                this.f$0.lambda$create$0(valueAnimator2);
+                lambda$create$0(valueAnimator2);
             }
         });
         this.valueAnimator.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.SubstringLayoutAnimator.1

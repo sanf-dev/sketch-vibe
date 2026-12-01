@@ -6,9 +6,9 @@ import android.content.res.Configuration;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.recyclerview.widget.GridLayoutManager;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
@@ -205,7 +205,7 @@ public class ProjectsActivity extends BaseFragment {
             GridLayoutManager gridLayoutManager = new GridLayoutManager(context, AndroidUtilities.getRowCount());
             this.layoutManager = gridLayoutManager;
             gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() { // from class: in.sketchub.app.ui.ProjectsActivity.2
-                @Override // android.recyclerview.widget.GridLayoutManager.SpanSizeLookup
+                @Override // androidx.recyclerview.widget.GridLayoutManager.SpanSizeLookup
                 public int getSpanSize(int i) {
                     int itemViewType = ProjectsActivity.this.adapter.getItemViewType(i);
                     if (itemViewType == 0) {
@@ -223,7 +223,7 @@ public class ProjectsActivity extends BaseFragment {
         }
         this.listView.setAdapter(this.adapter);
         this.listView.addItemDecoration(new HomepageMainActivity.ItemDecor() { // from class: in.sketchub.app.ui.ProjectsActivity.3
-            @Override // in.sketchub.app.ui.HomepageMainActivity.ItemDecor, android.recyclerview.widget.RecyclerView.ItemDecoration
+            @Override // in.sketchub.app.ui.HomepageMainActivity.ItemDecor, androidx.recyclerview.widget.RecyclerView.ItemDecoration
             public void getItemOffsets(Rect rect, @NonNull View view, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
                 int childAdapterPosition;
                 super.getItemOffsets(rect, view, recyclerView, state);
@@ -237,7 +237,7 @@ public class ProjectsActivity extends BaseFragment {
             this.fragmentView.post(new Runnable() { // from class: in.sketchub.app.ui.ProjectsActivity$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$createView$0();
+                    lambda$createView$0();
                 }
             });
         }
@@ -249,7 +249,7 @@ public class ProjectsActivity extends BaseFragment {
             appBarLayout.setVisibility(0);
         }
         this.listView.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.sketchub.app.ui.ProjectsActivity.4
-            @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(@NonNull RecyclerView recyclerView, int i, int i2) {
                 int iFindLastVisibleItemPosition;
                 super.onScrolled(recyclerView, i, i2);
@@ -287,7 +287,7 @@ public class ProjectsActivity extends BaseFragment {
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.ProjectsActivity$$ExternalSyntheticLambda0
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$1(view, i);
+                lambda$createView$1(view, i);
             }
         });
         this.listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() { // from class: in.sketchub.app.ui.ProjectsActivity.5
@@ -345,7 +345,7 @@ public class ProjectsActivity extends BaseFragment {
             map.put("project_type", str2);
         }
         map.put("page_number", String.valueOf(i));
-        SketchubNet.getInstance(getParentActivity()).post("https://sketchub.in/api/v3/get_project_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProjectsActivity.6
+        SketchubNet.getInstance(getParentActivity()).post("http://192.168.43.231:8000/api/v3/get_project_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProjectsActivity.6
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str3) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str3);

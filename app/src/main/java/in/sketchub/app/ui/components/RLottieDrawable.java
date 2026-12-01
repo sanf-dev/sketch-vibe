@@ -131,7 +131,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
                     Runnable runnable = new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$3$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$run$0();
+                            lambda$run$0();
                         }
                     };
                     rLottieDrawable2.cacheGenerateTask = runnable;
@@ -826,61 +826,53 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
     }
 
     public static String readRes(File file, int i) {
-        InputStream inputStreamOpenRawResource;
         ThreadLocal<byte[]> threadLocal = readBufferLocal;
         byte[] bArr = threadLocal.get();
         if (bArr == null) {
             bArr = new byte[65536];
             threadLocal.set(bArr);
         }
+        InputStream inputStream = null;
         try {
             if (file != null) {
-                inputStreamOpenRawResource = new FileInputStream(file);
+                inputStream = new FileInputStream(file);
             } else {
-                inputStreamOpenRawResource = MyApplication.applicationContext.getResources().openRawResource(i);
+                inputStream = MyApplication.applicationContext.getResources().openRawResource(i);
             }
-            try {
-                ThreadLocal<byte[]> threadLocal2 = bufferLocal;
-                byte[] bArr2 = threadLocal2.get();
-                if (bArr2 == null) {
-                    bArr2 = new byte[4096];
-                    threadLocal2.set(bArr2);
-                }
-                int i2 = 0;
-                while (true) {
-                    int i3 = inputStreamOpenRawResource.read(bArr2, 0, bArr2.length);
-                    if (i3 >= 0) {
-                        int i4 = i2 + i3;
-                        if (bArr.length < i4) {
-                            byte[] bArr3 = new byte[bArr.length * 2];
-                            System.arraycopy(bArr, 0, bArr3, 0, i2);
-                            readBufferLocal.set(bArr3);
-                            bArr = bArr3;
-                        }
-                        if (i3 > 0) {
-                            System.arraycopy(bArr2, 0, bArr, i2, i3);
-                            i2 = i4;
-                        }
-                    } else {
-                        try {
-                            break;
-                        } catch (Throwable unused) {
-                        }
-                    }
-                }
-                inputStreamOpenRawResource.close();
-                return new String(bArr, 0, i2);
-            } catch (Throwable unused2) {
-                if (inputStreamOpenRawResource != null) {
-                    try {
-                        inputStreamOpenRawResource.close();
-                    } catch (Throwable unused3) {
-                    }
-                }
-                return null;
+            ThreadLocal<byte[]> threadLocal2 = bufferLocal;
+            byte[] bArr2 = threadLocal2.get();
+            if (bArr2 == null) {
+                bArr2 = new byte[4096];
+                threadLocal2.set(bArr2);
             }
-        } catch (Throwable unused4) {
-            inputStreamOpenRawResource = null;
+            int i2 = 0;
+            while (true) {
+                int i3 = inputStream.read(bArr2, 0, bArr2.length);
+                if (i3 < 0) {
+                    break;
+                }
+                int i4 = i2 + i3;
+                if (bArr.length < i4) {
+                    byte[] bArr3 = new byte[bArr.length * 2];
+                    System.arraycopy(bArr, 0, bArr3, 0, i2);
+                    readBufferLocal.set(bArr3);
+                    bArr = bArr3;
+                }
+                if (i3 > 0) {
+                    System.arraycopy(bArr2, 0, bArr, i2, i3);
+                    i2 = i4;
+                }
+            }
+            return new String(bArr, 0, i2);
+        } catch (Throwable unused) {
+            return null;
+        } finally {
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (Throwable unused2) {
+                }
+            }
         }
     }
 
@@ -953,7 +945,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
             Utilities.globalQueue.postRunnable(new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$setBaseDice$1(res);
+                    lambda$setBaseDice$1(res);
                 }
             });
         }
@@ -966,7 +958,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$setBaseDice$0();
+                lambda$setBaseDice$0();
             }
         });
     }
@@ -1001,7 +993,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
             Utilities.globalQueue.postRunnable(new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$setDiceNumber$4(res);
+                    lambda$setDiceNumber$4(res);
                 }
             });
         }
@@ -1014,7 +1006,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$setDiceNumber$2();
+                    lambda$setDiceNumber$2();
                 }
             });
             return;
@@ -1024,7 +1016,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.RLottieDrawable$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$setDiceNumber$3(iArr);
+                lambda$setDiceNumber$3(iArr);
             }
         });
     }

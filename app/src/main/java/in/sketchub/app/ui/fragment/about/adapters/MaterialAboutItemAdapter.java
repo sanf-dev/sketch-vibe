@@ -1,9 +1,9 @@
 package in.sketchub.app.ui.fragment.about.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.AsyncListDiffer;
-import android.recyclerview.widget.DiffUtil;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.AsyncListDiffer;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,12 +20,12 @@ import java.util.UUID;
 /* JADX INFO: loaded from: classes2.dex */
 public class MaterialAboutItemAdapter extends RecyclerView.Adapter<MaterialAboutItemViewHolder> {
     public static final DiffUtil.ItemCallback<MaterialAboutItem> DIFF_CALLBACK = new DiffUtil.ItemCallback<MaterialAboutItem>() { // from class: in.sketchub.app.ui.fragment.about.adapters.MaterialAboutItemAdapter.1
-        @Override // android.recyclerview.widget.DiffUtil.ItemCallback
+        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
         public boolean areItemsTheSame(MaterialAboutItem materialAboutItem, MaterialAboutItem materialAboutItem2) {
             return materialAboutItem.getId().equals(materialAboutItem2.getId());
         }
 
-        @Override // android.recyclerview.widget.DiffUtil.ItemCallback
+        @Override // androidx.recyclerview.widget.DiffUtil.ItemCallback
         public boolean areContentsTheSame(MaterialAboutItem materialAboutItem, MaterialAboutItem materialAboutItem2) {
             return materialAboutItem.getDetailString().equals(materialAboutItem2.getDetailString());
         }
@@ -44,7 +44,7 @@ public class MaterialAboutItemAdapter extends RecyclerView.Adapter<MaterialAbout
         this.viewTypeManager = viewTypeManager;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public MaterialAboutItemViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         this.context = viewGroup.getContext();
@@ -56,22 +56,22 @@ public class MaterialAboutItemAdapter extends RecyclerView.Adapter<MaterialAbout
         return this.viewTypeManager.getViewHolder(i, viewInflate);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(MaterialAboutItemViewHolder materialAboutItemViewHolder, int i) {
         this.viewTypeManager.setupItem(getItemViewType(i), materialAboutItemViewHolder, this.differ.getCurrentList().get(i), this.context);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public long getItemId(int i) {
         return UUID.fromString(this.differ.getCurrentList().get(i).getId()).getMostSignificantBits() & Long.MAX_VALUE;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.differ.getCurrentList().size();
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return this.differ.getCurrentList().get(i).getType();
     }
@@ -84,7 +84,7 @@ public class MaterialAboutItemAdapter extends RecyclerView.Adapter<MaterialAbout
         ArrayList arrayList2 = new ArrayList();
         Iterator<MaterialAboutItem> it = arrayList.iterator();
         while (it.hasNext()) {
-            arrayList2.add(it.next().mo161clone());
+            arrayList2.add(it.next().clone());
         }
         this.differ.submitList(arrayList2);
     }

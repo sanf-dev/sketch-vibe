@@ -105,7 +105,6 @@ public class DocumentsContractApi19 {
         } finally {
             closeQuietly(cursorQuery);
         }
-        closeQuietly(cursorQuery);
     }
 
     private static int queryForInt(Context context, Uri uri, String str, int i) {
@@ -123,7 +122,6 @@ public class DocumentsContractApi19 {
         } finally {
             closeQuietly(cursorQuery);
         }
-        closeQuietly(cursorQuery);
     }
 
     public static void closeQuietly(AutoCloseable autoCloseable) {

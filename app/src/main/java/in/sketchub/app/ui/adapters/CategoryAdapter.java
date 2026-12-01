@@ -3,9 +3,9 @@ package in.sketchub.app.ui.adapters;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Rect;
-import android.recyclerview.widget.GridLayoutManager;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,7 +47,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHolder> {
     private final ArrayList<Category> data;
     private final BaseFragment parentActivity;
     private RecyclerView parentRecycler;
@@ -57,7 +57,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
         this.parentActivity = baseFragment;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         FrameLayout categoryContainer;
@@ -70,7 +70,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
         return new ViewHolder(categoryContainer);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         if (viewHolder.getItemViewType() == 7) {
             final FrameLayout frameLayout = (FrameLayout) viewHolder.itemView;
@@ -78,7 +78,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
                 new AdLoader.Builder(frameLayout.getContext(), "ca-app-pub-6152085670540811/7455208528").forNativeAd(new NativeAd.OnNativeAdLoadedListener() { // from class: in.sketchub.app.ui.adapters.CategoryAdapter$$ExternalSyntheticLambda0
                     @Override // com.google.android.gms.ads.nativead.NativeAd.OnNativeAdLoadedListener
                     public final void onNativeAdLoaded(NativeAd nativeAd) {
-                        this.f$0.lambda$onBindViewHolder$0(frameLayout, nativeAd);
+                        lambda$onBindViewHolder$0(frameLayout, nativeAd);
                     }
                 }).build().loadAd(new AdRequest.Builder().build());
                 return;
@@ -142,12 +142,12 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
         frameLayout.addView(nativeAdView);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return this.data.get(i).content_type;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         ArrayList<Category> arrayList = this.data;
         if (arrayList == null || arrayList.isEmpty()) {
@@ -156,7 +156,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
         return this.data.size();
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onAttachedToRecyclerView(RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
         this.parentRecycler = recyclerView;
@@ -186,8 +186,8 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
         private final ShimmerFrameLayout shimmerLayout;
 
         public CategoryContainer(Context context, final int i) {
-            RecyclerView.LayoutManager linearLayoutManager;
             super(context);
+            RecyclerView.LayoutManager linearLayoutManager;
             View viewInflate = LayoutInflater.from(context).inflate(R.layout.category_container, (ViewGroup) this, false);
             addView(viewInflate, LayoutHelper.createFrame(-1, -2.0f));
             this.category_content = (LinearLayout) viewInflate.findViewById(R.id.category_content);
@@ -237,7 +237,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
                 this.listView.setAdapter(new ProjectViewPagerAdapter(this.project_data, context));
             }
             this.listView.addItemDecoration(new HomepageMainActivity.ItemDecor() { // from class: in.sketchub.app.ui.adapters.CategoryAdapter.CategoryContainer.1
-                @Override // in.sketchub.app.ui.HomepageMainActivity.ItemDecor, android.recyclerview.widget.RecyclerView.ItemDecoration
+                @Override // in.sketchub.app.ui.HomepageMainActivity.ItemDecor, androidx.recyclerview.widget.RecyclerView.ItemDecoration
                 public void getItemOffsets(Rect rect, @NonNull View view, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
                     super.getItemOffsets(rect, view, recyclerView, state);
                     if (i == 6 && recyclerView.getChildAdapterPosition(view) == 0) {
@@ -248,7 +248,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
             this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.adapters.CategoryAdapter$CategoryContainer$$ExternalSyntheticLambda1
                 @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
                 public final void onItemClick(View view, int i3) {
-                    this.f$0.lambda$new$0(view, i3);
+                    lambda$new$0(view, i3);
                 }
             });
             this.listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() { // from class: in.sketchub.app.ui.adapters.CategoryAdapter.CategoryContainer.2
@@ -294,7 +294,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<ViewHolder> {
                 this.linear_more.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.adapters.CategoryAdapter$CategoryContainer$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        this.f$0.lambda$init$1(category, view);
+                        lambda$init$1(category, view);
                     }
                 });
             }

@@ -13,7 +13,7 @@ import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -290,7 +290,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         this.icon.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda8
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         if (getArguments().getString("icon") != null) {
@@ -380,7 +380,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         this.recycler_screenshots.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda13
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$1(view, i);
+                lambda$createView$1(view, i);
             }
         });
         MaterialCardView materialCardView3 = (MaterialCardView) this.inflatedView.findViewById(R.id.cardview_choose);
@@ -452,19 +452,19 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         linearLayout.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda11
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$3(context, arrayList2, view);
+                lambda$createView$3(context, arrayList2, view);
             }
         });
         linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda10
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$5(context, linearLayout3, view);
+                lambda$createView$5(context, linearLayout3, view);
             }
         });
         linearLayout3.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$6(view);
+                lambda$createView$6(view);
             }
         });
         LinearLayout linearLayout4 = (LinearLayout) this.inflatedView.findViewById(R.id.content);
@@ -477,7 +477,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         this.public_cell.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda7
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$7(view);
+                lambda$createView$7(view);
             }
         });
         if (!getArguments().getBoolean("public", true)) {
@@ -491,7 +491,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         this.allow_comment_cell.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$8(view);
+                lambda$createView$8(view);
             }
         });
         linearLayout4.addView(this.allow_comment_cell);
@@ -547,7 +547,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         builder.setItems(charSequenceArr, uriArr, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda5
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
-                this.f$0.lambda$createView$2(charSequenceArr, dialogInterface, i2);
+                lambda$createView$2(charSequenceArr, dialogInterface, i2);
             }
         });
         showDialog(builder.create());
@@ -573,7 +573,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         builder.setItems(charSequenceArr, uriArr, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
-                this.f$0.lambda$createView$4(linearLayout, dialogInterface, i2);
+                lambda$createView$4(linearLayout, dialogInterface, i2);
             }
         });
         showDialog(builder.create());
@@ -684,7 +684,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
             builder.setPositiveButton("CONTINUE", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda0
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.lambda$checkFields$9(dialogInterface, i);
+                    lambda$checkFields$9(dialogInterface, i);
                 }
             });
             builder.setNegativeButton("CANCEL", null);
@@ -722,9 +722,9 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         map.put("allow_html", "1");
         if (getArguments().getBoolean("edit_mode", false)) {
             map.put("project_id", getArguments().getString("project_id"));
-            str = "https://sketchub.in/api/v2/edit_project.php";
+            str = "http://192.168.43.231:8000/api/v2/edit_project.php";
         } else {
-            str = "https://sketchub.in/api/v2/upload_project.php";
+            str = "http://192.168.43.231:8000/api/v2/upload_project.php";
         }
         getConnectionsManager().post(str, map, new AnonymousClass4(), TAG + System.currentTimeMillis());
     }
@@ -756,7 +756,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
                     exhaustedSlotsActivity.setDelegate(new ExhaustedSlotsActivity.RewardDelegate() { // from class: in.sketchub.app.ui.UploadActivity$4$$ExternalSyntheticLambda0
                         @Override // in.sketchub.app.ui.ExhaustedSlotsActivity.RewardDelegate
                         public final void onEarnedReward() {
-                            this.f$0.lambda$onResponse$1();
+                            lambda$onResponse$1();
                         }
                     });
                     UploadActivity.this.presentFragment(exhaustedSlotsActivity);
@@ -775,7 +775,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.UploadActivity$4$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$onResponse$0();
+                    lambda$onResponse$0();
                 }
             }, 200L);
         }
@@ -810,7 +810,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
                 map2.put("screenshot" + (i + 1), this.data_screenshots.get(i));
             }
         }
-        new AnonymousClass5(getParentActivity(), getArguments().getBoolean("edit_mode", false) ? "https://sketchub.in/api/v2/edit_project_files.php" : "https://sketchub.in/api/v2/upload_project_files.php", map, map2).execute(new String[0]);
+        new AnonymousClass5(getParentActivity(), getArguments().getBoolean("edit_mode", false) ? "http://192.168.43.231:8000/api/v2/edit_project_files.php" : "http://192.168.43.231:8000/api/v2/upload_project_files.php", map, map2).execute(new String[0]);
     }
 
     /* JADX INFO: renamed from: in.sketchub.app.ui.UploadActivity$5, reason: invalid class name */
@@ -853,7 +853,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
                 builder.setPositiveButton("EXIT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$5$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onPostExecute$0(dialogInterface, i2);
+                        lambda$onPostExecute$0(dialogInterface, i2);
                     }
                 });
                 UploadActivity.this.showDialog(builder.create());
@@ -896,7 +896,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
                 builder.setPositiveButton("TRY AGAIN", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda1
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i3) {
-                        this.f$0.lambda$onActivityResultFragment$10(dialogInterface, i3);
+                        lambda$onActivityResultFragment$10(dialogInterface, i3);
                     }
                 });
                 AlertDialog alertDialogCreate = builder.create();
@@ -1025,7 +1025,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
                 String icon = ((SketchwareProject) arrayList.get(i3)).getIcon();
                 DocumentFile documentFileFromSingleUri = DocumentFile.fromSingleUri(getParentActivity(), Uri.parse(icon));
                 if (documentFileFromSingleUri != null && documentFileFromSingleUri.length() == 0) {
-                    uri = Uri.parse("https://sketchub.in/storage/source_icons/apk.png");
+                    uri = Uri.parse("http://192.168.43.231:8000/storage/source_icons/apk.png");
                 } else {
                     uri = Uri.parse(icon);
                 }
@@ -1034,7 +1034,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
             builder.setItems(charSequenceArr, uriArr, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda4
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i4) {
-                    this.f$0.lambda$didReceivedNotification$11(arrayList, dialogInterface, i4);
+                    lambda$didReceivedNotification$11(arrayList, dialogInterface, i4);
                 }
             });
             showDialog(builder.create());
@@ -1098,7 +1098,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         ThemeDescription.ThemeDescriptionDelegate themeDescriptionDelegate = new ThemeDescription.ThemeDescriptionDelegate() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda12
             @Override // in.sketchub.app.ui.actionbar.ThemeDescription.ThemeDescriptionDelegate
             public final void didSetColor() {
-                this.f$0.lambda$getThemeDescriptions$12();
+                lambda$getThemeDescriptions$12();
             }
         };
         ArrayList<ThemeDescription> arrayList = new ArrayList<>();
@@ -1131,7 +1131,7 @@ public class UploadActivity extends BaseFragment implements NotificationCenter.N
         builder.setPositiveButton("GRANT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.UploadActivity$$ExternalSyntheticLambda2
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$checkPermissions$13(dialogInterface, i);
+                lambda$checkPermissions$13(dialogInterface, i);
             }
         });
         showDialog(builder.create());

@@ -63,18 +63,16 @@ public class FileUtil {
     public static boolean isWritable(File file) {
         boolean zExists = file.exists();
         try {
-            try {
-                new FileOutputStream(file, true).close();
-            } catch (IOException unused) {
-            }
-            boolean zCanWrite = file.canWrite();
-            if (!zExists) {
-                file.delete();
-            }
-            return zCanWrite;
-        } catch (FileNotFoundException unused2) {
+            new FileOutputStream(file, true).close();
+        } catch (FileNotFoundException unused) {
             return false;
+        } catch (IOException unused2) {
         }
+        boolean zCanWrite = file.canWrite();
+        if (!zExists) {
+            file.delete();
+        }
+        return zCanWrite;
     }
 
     @TargetApi(19)
@@ -309,201 +307,96 @@ public class FileUtil {
         }
     }
 
-    public static String readFile(String str) throws Throwable {
-        int i;
+    public static String readFile(String str) {
         createNewFile(str);
         StringBuilder sb = new StringBuilder();
         FileReader fileReader = null;
-        fileReader = null;
-        fileReader = null;
         try {
-            try {
-                try {
-                    FileReader fileReader2 = new FileReader(new File(str));
-                    try {
-                        char[] cArr = new char[1024];
-                        while (true) {
-                            i = fileReader2.read(cArr);
-                            if (i <= 0) {
-                                break;
-                            }
-                            sb.append(new String(cArr, 0, i));
-                        }
-                        fileReader2.close();
-                        fileReader = i;
-                    } catch (IOException e) {
-                        e = e;
-                        fileReader = fileReader2;
-                        e.printStackTrace();
-                        if (fileReader != null) {
-                            fileReader.close();
-                            fileReader = fileReader;
-                        }
-                        return sb.toString();
-                    } catch (Throwable th) {
-                        th = th;
-                        fileReader = fileReader2;
-                        if (fileReader != null) {
-                            try {
-                                fileReader.close();
-                            } catch (Exception e2) {
-                                e2.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (IOException e3) {
-                    e = e3;
+            fileReader = new FileReader(new File(str));
+            char[] cArr = new char[1024];
+            while (true) {
+                int i = fileReader.read(cArr);
+                if (i <= 0) {
+                    break;
                 }
-                return sb.toString();
-            } catch (Throwable th2) {
-                th = th2;
+                sb.append(new String(cArr, 0, i));
             }
-        } catch (Exception e4) {
-            e4.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fileReader != null) {
+                try {
+                    fileReader.close();
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                }
+            }
         }
+        return sb.toString();
     }
 
-    public static void writeFile(String str, String str2) throws Throwable {
+    public static void writeFile(String str, String str2) {
         createNewFile(str);
         FileWriter fileWriter = null;
         try {
-            try {
+            fileWriter = new FileWriter(new File(str), false);
+            fileWriter.write(str2);
+            fileWriter.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fileWriter != null) {
                 try {
-                    FileWriter fileWriter2 = new FileWriter(new File(str), false);
-                    try {
-                        fileWriter2.write(str2);
-                        fileWriter2.flush();
-                        fileWriter2.close();
-                    } catch (IOException e) {
-                        e = e;
-                        fileWriter = fileWriter2;
-                        e.printStackTrace();
-                        if (fileWriter == null) {
-                        } else {
-                            fileWriter.close();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        fileWriter = fileWriter2;
-                        if (fileWriter != null) {
-                            try {
-                                fileWriter.close();
-                            } catch (IOException e2) {
-                                e2.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
+                    fileWriter.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
                 }
-            } catch (IOException e3) {
-                e = e3;
             }
-        } catch (IOException e4) {
-            e4.printStackTrace();
         }
     }
 
     /* JADX WARN: Code duplicated, block: B:60:0x0066 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:69:0x005c A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:79:? A[SYNTHETIC] */
-    public static void copyFile(String str, String str2) throws Throwable {
-        FileOutputStream fileOutputStream;
-        if (isExistFile(str)) {
-            createNewFile(str2);
-            FileInputStream fileInputStream = null;
-            try {
-                try {
-                    FileInputStream fileInputStream2 = new FileInputStream(str);
-                    try {
-                        fileOutputStream = new FileOutputStream(str2, false);
-                        try {
-                            byte[] bArr = new byte[1024];
-                            while (true) {
-                                int i = fileInputStream2.read(bArr);
-                                if (i > 0) {
-                                    fileOutputStream.write(bArr, 0, i);
-                                } else {
-                                    try {
-                                        break;
-                                    } catch (IOException e) {
-                                        e.printStackTrace();
-                                    }
-                                }
-                            }
-                            fileInputStream2.close();
-                            fileOutputStream.close();
-                        } catch (IOException e2) {
-                            e = e2;
-                            fileInputStream = fileInputStream2;
-                            try {
-                                e.printStackTrace();
-                                if (fileInputStream != null) {
-                                    try {
-                                        fileInputStream.close();
-                                    } catch (IOException e3) {
-                                        e3.printStackTrace();
-                                    }
-                                }
-                                if (fileOutputStream == null) {
-                                } else {
-                                    fileOutputStream.close();
-                                }
-                            } catch (Throwable th) {
-                                th = th;
-                                if (fileInputStream != null) {
-                                    try {
-                                        fileInputStream.close();
-                                    } catch (IOException e4) {
-                                        e4.printStackTrace();
-                                    }
-                                }
-                                if (fileOutputStream != null) {
-                                    try {
-                                        fileOutputStream.close();
-                                        throw th;
-                                    } catch (IOException e5) {
-                                        e5.printStackTrace();
-                                        throw th;
-                                    }
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th2) {
-                            th = th2;
-                            fileInputStream = fileInputStream2;
-                            if (fileInputStream != null) {
-                                fileInputStream.close();
-                            }
-                            if (fileOutputStream != null) {
-                                fileOutputStream.close();
-                                throw th;
-                            }
-                            throw th;
-                        }
-                    } catch (IOException e6) {
-                        e = e6;
-                        fileOutputStream = null;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        fileOutputStream = null;
-                    }
-                } catch (IOException e7) {
-                    e = e7;
-                    fileOutputStream = null;
-                } catch (Throwable th4) {
-                    th = th4;
-                    fileOutputStream = null;
+    public static void copyFile(String str, String str2) {
+        if (!isExistFile(str)) {
+            return;
+        }
+        createNewFile(str2);
+        FileInputStream fileInputStream = null;
+        FileOutputStream fileOutputStream = null;
+        try {
+            fileInputStream = new FileInputStream(str);
+            fileOutputStream = new FileOutputStream(str2, false);
+            byte[] bArr = new byte[1024];
+            while (true) {
+                int i = fileInputStream.read(bArr);
+                if (i <= 0) {
+                    break;
                 }
-            } catch (IOException e8) {
-                e8.printStackTrace();
+                fileOutputStream.write(bArr, 0, i);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            if (fileInputStream != null) {
+                try {
+                    fileInputStream.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
+                }
+            }
+            if (fileOutputStream != null) {
+                try {
+                    fileOutputStream.close();
+                } catch (IOException e3) {
+                    e3.printStackTrace();
+                }
             }
         }
     }
 
-    public static void moveFile(String str, String str2) throws Throwable {
+    public static void moveFile(String str, String str2) {
         copyFile(str, str2);
         deleteFile(str);
     }
@@ -634,44 +527,21 @@ public class FileUtil {
         return null;
     }
 
-    private static void saveBitmap(Bitmap bitmap, String str) throws Throwable {
-        createNewFile(str);
+    private static void saveBitmap(Bitmap bitmap, String str) {
         FileOutputStream fileOutputStream = null;
         try {
-            try {
+            fileOutputStream = new FileOutputStream(new File(str));
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (fileOutputStream != null) {
                 try {
-                    FileOutputStream fileOutputStream2 = new FileOutputStream(new File(str));
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream2);
-                        fileOutputStream2.close();
-                    } catch (Exception e) {
-                        e = e;
-                        fileOutputStream = fileOutputStream2;
-                        e.printStackTrace();
-                        if (fileOutputStream == null) {
-                        } else {
-                            fileOutputStream.close();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        fileOutputStream = fileOutputStream2;
-                        if (fileOutputStream != null) {
-                            try {
-                                fileOutputStream.close();
-                            } catch (IOException e2) {
-                                e2.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
+                    fileOutputStream.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
                 }
-            } catch (Exception e3) {
-                e = e3;
             }
-        } catch (IOException e4) {
-            e4.printStackTrace();
         }
     }
 
@@ -713,19 +583,19 @@ public class FileUtil {
         return BitmapFactory.decodeFile(str, options);
     }
 
-    public static void resizeBitmapFileRetainRatio(String str, String str2, int i) throws Throwable {
+    public static void resizeBitmapFileRetainRatio(String str, String str2, int i) {
         if (isExistFile(str)) {
             saveBitmap(getScaledBitmap(str, i), str2);
         }
     }
 
-    public static void resizeBitmapFileToSquare(String str, String str2, int i) throws Throwable {
+    public static void resizeBitmapFileToSquare(String str, String str2, int i) {
         if (isExistFile(str)) {
             saveBitmap(Bitmap.createScaledBitmap(BitmapFactory.decodeFile(str), i, i, true), str2);
         }
     }
 
-    public static void resizeBitmapFileToCircle(String str, String str2) throws Throwable {
+    public static void resizeBitmapFileToCircle(String str, String str2) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmapDecodeFile.getWidth(), bitmapDecodeFile.getHeight(), Bitmap.Config.ARGB_8888);
@@ -742,7 +612,7 @@ public class FileUtil {
         }
     }
 
-    public static void resizeBitmapFileWithRoundedBorder(String str, String str2, int i) throws Throwable {
+    public static void resizeBitmapFileWithRoundedBorder(String str, String str2, int i) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmapDecodeFile.getWidth(), bitmapDecodeFile.getHeight(), Bitmap.Config.ARGB_8888);
@@ -761,7 +631,7 @@ public class FileUtil {
         }
     }
 
-    public static void cropBitmapFileFromCenter(String str, String str2, int i, int i2) throws Throwable {
+    public static void cropBitmapFileFromCenter(String str, String str2, int i, int i2) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             int width = bitmapDecodeFile.getWidth();
@@ -780,7 +650,7 @@ public class FileUtil {
         }
     }
 
-    public static void rotateBitmapFile(String str, String str2, float f) throws Throwable {
+    public static void rotateBitmapFile(String str, String str2, float f) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Matrix matrix = new Matrix();
@@ -789,7 +659,7 @@ public class FileUtil {
         }
     }
 
-    public static void scaleBitmapFile(String str, String str2, float f, float f2) throws Throwable {
+    public static void scaleBitmapFile(String str, String str2, float f, float f2) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Matrix matrix = new Matrix();
@@ -798,7 +668,7 @@ public class FileUtil {
         }
     }
 
-    public static void skewBitmapFile(String str, String str2, float f, float f2) throws Throwable {
+    public static void skewBitmapFile(String str, String str2, float f, float f2) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Matrix matrix = new Matrix();
@@ -807,7 +677,7 @@ public class FileUtil {
         }
     }
 
-    public static void setBitmapFileColorFilter(String str, String str2, int i) throws Throwable {
+    public static void setBitmapFileColorFilter(String str, String str2, int i) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmapDecodeFile, 0, 0, bitmapDecodeFile.getWidth() - 1, bitmapDecodeFile.getHeight() - 1);
@@ -818,7 +688,7 @@ public class FileUtil {
         }
     }
 
-    public static void setBitmapFileBrightness(String str, String str2, float f) throws Throwable {
+    public static void setBitmapFileBrightness(String str, String str2, float f) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             ColorMatrix colorMatrix = new ColorMatrix(new float[]{1.0f, 0.0f, 0.0f, 0.0f, f, 0.0f, 1.0f, 0.0f, 0.0f, f, 0.0f, 0.0f, 1.0f, 0.0f, f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
@@ -831,7 +701,7 @@ public class FileUtil {
         }
     }
 
-    public static void setBitmapFileContrast(String str, String str2, float f) throws Throwable {
+    public static void setBitmapFileContrast(String str, String str2, float f) {
         if (isExistFile(str)) {
             Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str);
             ColorMatrix colorMatrix = new ColorMatrix(new float[]{f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});

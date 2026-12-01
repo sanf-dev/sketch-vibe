@@ -6,7 +6,7 @@ import java.io.File;
 
 /* JADX INFO: loaded from: classes3.dex */
 public class ImageUtils {
-    public static File getScaledImage(int i, int i2, Bitmap.CompressFormat compressFormat, String str, String str2, File file) throws Throwable {
+    public static File getScaledImage(int i, int i2, Bitmap.CompressFormat compressFormat, String str, String str2, File file) throws java.io.IOException {
         File file2 = new File(str);
         if (!file2.exists()) {
             file2.mkdirs();

@@ -247,6 +247,8 @@ public class MediaDataController {
                         }
                         i = iIndexOf;
                         i6 = iIndexOf + i2;
+                    } else {
+                        break;
                     }
                 }
                 if (arrayList == null) {
@@ -441,6 +443,8 @@ public class MediaDataController {
                             c2 = ' ';
                             i2 = 3;
                         }
+                    } else {
+                        break;
                     }
                 }
                 i13++;
@@ -471,6 +475,8 @@ public class MediaDataController {
                             if (textStyleRun == null) {
                                 textStyleRun = new TextStyleSpan.TextStyleRun();
                             }
+                        } else {
+                            continue;
                         }
                     }
                     if (textStyleRun != null) {

@@ -1,7 +1,7 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -19,7 +19,7 @@ public class DrawerLayoutAdapter extends RecyclerListView.SelectionAdapter {
     private final ArrayList<Item> items = new ArrayList<>(1);
     private final Context mContext;
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         if (i == 0) {
             return 0;
@@ -37,12 +37,12 @@ public class DrawerLayoutAdapter extends RecyclerListView.SelectionAdapter {
         resetItems();
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.items.size() + 2;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         FrameLayout drawerProfileCell;
         LayoutInflater.from(viewGroup.getContext());
@@ -58,7 +58,7 @@ public class DrawerLayoutAdapter extends RecyclerListView.SelectionAdapter {
         return new RecyclerListView.Holder(drawerProfileCell);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         int itemViewType = viewHolder.getItemViewType();
         if (itemViewType == 0) {

@@ -213,11 +213,9 @@ public class ProjectManager {
         } catch (CorruptProjectException e) {
             resultListener.onError("Project is corrupt: " + e.getMessage());
         } catch (IOException e2) {
-            e = e2;
-            resultListener.onError("An error has occurred: " + e.getMessage());
+            resultListener.onError("An error has occurred: " + e2.getMessage());
         } catch (NullPointerException e3) {
-            e = e3;
-            resultListener.onError("An error has occurred: " + e.getMessage());
+            resultListener.onError("An error has occurred: " + e3.getMessage());
         } catch (Exception e4) {
             e4.printStackTrace();
             resultListener.onError("Unknown error has occurred: " + e4.getMessage());
@@ -355,16 +353,10 @@ public class ProjectManager {
                                         strValueOf = strValueOf;
                                         uriBuildDocumentUriUsingTree = uriBuildDocumentUriUsingTree;
                                     } catch (IOException e2) {
-                                        e = e2;
+                                        throw e2;
                                     }
                                 }
                                 uri = uriBuildDocumentUriUsingTree;
-                            }
-                            e = e2;
-                            Log.e(str2, "Error copying file " + e.getMessage());
-                            file = new File(str5);
-                            if (file.exists()) {
-                                FileUtil.deleteRecursive(file);
                             }
                         }
                         uri = uriBuildDocumentUriUsingTree;
@@ -382,8 +374,8 @@ public class ProjectManager {
                 }
             }
         } catch (IOException e3) {
-            e = e3;
             str2 = str4;
+            Log.e(str2, "Error copying file " + e3.getMessage());
         }
         file = new File(str5);
         if (file.exists()) {
@@ -638,9 +630,14 @@ public class ProjectManager {
     public static void exportProject(final int i, final SketchwareUtil.EndCallback endCallback) {
         Utilities.globalQueue.postRunnable(new Runnable() { // from class: in.sketchub.app.utils.ProjectManager$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
-            public final void run() throws Throwable {
+            public final void run() {
+            try {
                 ProjectManager.exportProjectInternal(i, endCallback);
+            
+            } catch (Throwable th) {
+                throw new RuntimeException(th);
             }
+        }
         });
     }
 

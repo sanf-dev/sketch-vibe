@@ -24,8 +24,8 @@ import android.graphics.SweepGradient;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.SpannableStringBuilder;
@@ -176,7 +176,7 @@ public class ThemeEditorView {
         private float startY;
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static /* synthetic */ void lambda$onTouchEvent$0(DialogInterface dialogInterface) {
+        public /* synthetic */ void lambda$onTouchEvent$0(DialogInterface dialogInterface) {
         }
 
         @Override // android.view.ViewGroup
@@ -232,13 +232,13 @@ public class ThemeEditorView {
                                 ThemeEditorView.this.editorAlert.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$1$$ExternalSyntheticLambda1
                                     @Override // android.content.DialogInterface.OnDismissListener
                                     public final void onDismiss(DialogInterface dialogInterface) {
-                                        ThemeEditorView.AnonymousClass1.lambda$onTouchEvent$0(dialogInterface);
+                                        lambda$onTouchEvent$0(dialogInterface);
                                     }
                                 });
                                 ThemeEditorView.this.editorAlert.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$1$$ExternalSyntheticLambda0
                                     @Override // android.content.DialogInterface.OnDismissListener
                                     public final void onDismiss(DialogInterface dialogInterface) {
-                                        this.f$0.lambda$onTouchEvent$1(dialogInterface);
+                                        lambda$onTouchEvent$1(dialogInterface);
                                     }
                                 });
                                 ThemeEditorView.this.editorAlert.show();
@@ -302,7 +302,7 @@ public class ThemeEditorView {
     private void showWithAnimation() {
         this.windowView.setBackgroundResource(R.drawable.theme_picker);
         AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.SCALE_X, 0.0f, 1.0f), ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.SCALE_Y, 0.0f, 1.0f));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 0.0f, 1.0f), ObjectAnimator.ofFloat(this.windowView, View.SCALE_X, 0.0f, 1.0f), ObjectAnimator.ofFloat(this.windowView, View.SCALE_Y, 0.0f, 1.0f));
         animatorSet.setInterpolator(this.decelerateInterpolator);
         animatorSet.setDuration(150L);
         animatorSet.start();
@@ -315,7 +315,7 @@ public class ThemeEditorView {
         }
         try {
             AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 1.0f, 0.0f), ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.SCALE_X, 1.0f, 0.0f), ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.SCALE_Y, 1.0f, 0.0f));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 1.0f, 0.0f), ObjectAnimator.ofFloat(this.windowView, View.SCALE_X, 1.0f, 0.0f), ObjectAnimator.ofFloat(this.windowView, View.SCALE_Y, 1.0f, 0.0f));
             animatorSet.setInterpolator(this.decelerateInterpolator);
             animatorSet.setDuration(150L);
             animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ThemeEditorView.2
@@ -382,7 +382,7 @@ public class ThemeEditorView {
     /* JADX WARN: Code duplicated, block: B:58:? A[RETURN, SYNTHETIC] */
     public void animateToBoundsMaybe() {
         ArrayList arrayList;
-        boolean z;
+        boolean z = false;
         AnimatorSet animatorSet;
         int i;
         int sideCoord = getSideCoord(true, 0, 0.0f, this.editorWidth);
@@ -395,7 +395,7 @@ public class ThemeEditorView {
             ArrayList arrayList2 = new ArrayList();
             editorEdit.putInt("sidex", 0);
             if (this.windowView.getAlpha() != 1.0f) {
-                arrayList2.add(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 1.0f));
+                arrayList2.add(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 1.0f));
             }
             arrayList2.add(ObjectAnimator.ofInt(this, "x", sideCoord));
             arrayList = arrayList2;
@@ -408,7 +408,7 @@ public class ThemeEditorView {
                     arrayList = new ArrayList();
                     editorEdit.putInt("sidex", 1);
                     if (this.windowView.getAlpha() != 1.0f) {
-                        arrayList.add(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 1.0f));
+                        arrayList.add(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 1.0f));
                     }
                     arrayList.add(ObjectAnimator.ofInt(this, "x", sideCoord2));
                 } else if (this.windowView.getAlpha() != 1.0f) {
@@ -428,7 +428,7 @@ public class ThemeEditorView {
                 arrayList = new ArrayList();
                 editorEdit.putInt("sidex", 1);
                 if (this.windowView.getAlpha() != 1.0f) {
-                    arrayList.add(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 1.0f));
                 }
                 arrayList.add(ObjectAnimator.ofInt(this, "x", sideCoord2));
             }
@@ -459,7 +459,7 @@ public class ThemeEditorView {
                 animatorSet.setInterpolator(this.decelerateInterpolator);
                 animatorSet.setDuration(150L);
                 if (z) {
-                    arrayList.add(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 0.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 0.0f));
                     animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ThemeEditorView.3
                         @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                         public void onAnimationEnd(Animator animator) {
@@ -499,7 +499,7 @@ public class ThemeEditorView {
             animatorSet.setInterpolator(this.decelerateInterpolator);
             animatorSet.setDuration(150L);
             if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.windowView, (Property<FrameLayout, Float>) View.ALPHA, 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(this.windowView, View.ALPHA, 0.0f));
                 animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ThemeEditorView.3
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(Animator animator) {
@@ -638,7 +638,7 @@ public class ThemeEditorView {
                 @Override // android.view.View
                 protected void onDraw(Canvas canvas) {
                     float fMin;
-                    int iMin;
+                    int iMin = 0;
                     int iDp = (EditorAlert.this.scrollOffsetY - ((BottomSheet) EditorAlert.this).backgroundPaddingTop) + AndroidUtilities.dp(6.0f);
                     int iDp2 = (EditorAlert.this.scrollOffsetY - ((BottomSheet) EditorAlert.this).backgroundPaddingTop) - AndroidUtilities.dp(13.0f);
                     int measuredHeight = getMeasuredHeight() + AndroidUtilities.dp(30.0f) + ((BottomSheet) EditorAlert.this).backgroundPaddingTop;
@@ -735,11 +735,11 @@ public class ThemeEditorView {
             recyclerListView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda5
                 @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
                 public final void onItemClick(View view, int i2) {
-                    this.f$0.lambda$new$0(view, i2);
+                    lambda$new$0(view, i2);
                 }
             });
             recyclerListView.setOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView.EditorAlert.3
-                @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+                @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
                 public void onScrolled(RecyclerView recyclerView, int i2, int i3) {
                     EditorAlert.this.updateLayout();
                 }
@@ -783,7 +783,7 @@ public class ThemeEditorView {
             textView.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda4
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$1(view);
+                    lambda$new$1(view);
                 }
             });
             TextView textView2 = new TextView(context);
@@ -798,7 +798,7 @@ public class ThemeEditorView {
             textView2.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda3
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$2(view);
+                    lambda$new$2(view);
                 }
             });
             FrameLayout frameLayout4 = new FrameLayout(context);
@@ -819,7 +819,7 @@ public class ThemeEditorView {
             textView3.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$3(view);
+                    lambda$new$3(view);
                 }
             });
             LinearLayout linearLayout = new LinearLayout(context);
@@ -837,7 +837,7 @@ public class ThemeEditorView {
             textView4.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$4(view);
+                    lambda$new$4(view);
                 }
             });
             TextView textView5 = new TextView(context);
@@ -852,7 +852,7 @@ public class ThemeEditorView {
             textView5.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$5(view);
+                    lambda$new$5(view);
                 }
             });
         }
@@ -933,7 +933,7 @@ public class ThemeEditorView {
             Property property = View.ALPHA;
             float[] fArr = new float[1];
             fArr[0] = z ? 1.0f : 0.0f;
-            animatorArr[0] = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr);
+            animatorArr[0] = ObjectAnimator.ofFloat(view, property, fArr);
             animatorSet.playTogether(animatorArr);
             this.shadowAnimation[i].setDuration(150L);
             this.shadowAnimation[i].addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ThemeEditorView.EditorAlert.4
@@ -983,18 +983,18 @@ public class ThemeEditorView {
                 this.listView.setAlpha(0.0f);
                 AnimatorSet animatorSet = new AnimatorSet();
                 Animator[] animatorArr = new Animator[8];
-                animatorArr[0] = ObjectAnimator.ofFloat(this.colorPicker, (Property<ColorPicker, Float>) View.ALPHA, 0.0f);
-                animatorArr[1] = ObjectAnimator.ofFloat(this.bottomLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f);
-                animatorArr[2] = ObjectAnimator.ofFloat(this.listView, (Property<RecyclerListView, Float>) View.ALPHA, 1.0f);
-                animatorArr[3] = ObjectAnimator.ofFloat(this.frameLayout, (Property<FrameLayout, Float>) View.ALPHA, 1.0f);
+                animatorArr[0] = ObjectAnimator.ofFloat(this.colorPicker, View.ALPHA, 0.0f);
+                animatorArr[1] = ObjectAnimator.ofFloat(this.bottomLayout, View.ALPHA, 0.0f);
+                animatorArr[2] = ObjectAnimator.ofFloat(this.listView, View.ALPHA, 1.0f);
+                animatorArr[3] = ObjectAnimator.ofFloat(this.frameLayout, View.ALPHA, 1.0f);
                 View[] viewArr = this.shadow;
                 View view = viewArr[0];
                 Property property = View.ALPHA;
                 float[] fArr = new float[1];
                 fArr[0] = viewArr[0].getTag() == null ? 1.0f : 0.0f;
-                animatorArr[4] = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr);
-                animatorArr[5] = ObjectAnimator.ofFloat(this.searchEmptyView, (Property<EmptyTextProgressView, Float>) View.ALPHA, 1.0f);
-                animatorArr[6] = ObjectAnimator.ofFloat(this.bottomSaveLayout, (Property<FrameLayout, Float>) View.ALPHA, 1.0f);
+                animatorArr[4] = ObjectAnimator.ofFloat(view, property, fArr);
+                animatorArr[5] = ObjectAnimator.ofFloat(this.searchEmptyView, View.ALPHA, 1.0f);
+                animatorArr[6] = ObjectAnimator.ofFloat(this.bottomSaveLayout, View.ALPHA, 1.0f);
                 animatorArr[7] = ObjectAnimator.ofInt(this, "scrollOffsetY", this.previousScrollPosition);
                 animatorSet.playTogether(animatorArr);
                 animatorSet.setDuration(150L);
@@ -1021,7 +1021,7 @@ public class ThemeEditorView {
             this.bottomLayout.setAlpha(0.0f);
             this.previousScrollPosition = this.scrollOffsetY;
             AnimatorSet animatorSet2 = new AnimatorSet();
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this.colorPicker, (Property<ColorPicker, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(this.bottomLayout, (Property<FrameLayout, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(this.listView, (Property<RecyclerListView, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.frameLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.shadow[0], (Property<View, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.searchEmptyView, (Property<EmptyTextProgressView, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.bottomSaveLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofInt(this, "scrollOffsetY", this.listView.getPaddingTop()));
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this.colorPicker, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(this.bottomLayout, View.ALPHA, 1.0f), ObjectAnimator.ofFloat(this.listView, View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.frameLayout, View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.shadow[0], View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.searchEmptyView, View.ALPHA, 0.0f), ObjectAnimator.ofFloat(this.bottomSaveLayout, View.ALPHA, 0.0f), ObjectAnimator.ofInt(this, "scrollOffsetY", this.listView.getPaddingTop()));
             animatorSet2.setDuration(150L);
             animatorSet2.setInterpolator(ThemeEditorView.this.decelerateInterpolator);
             animatorSet2.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.components.ThemeEditorView.EditorAlert.5
@@ -1126,7 +1126,7 @@ public class ThemeEditorView {
                 imageView2.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$SearchField$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view2) {
-                        this.f$0.lambda$new$0(view2);
+                        lambda$new$0(view2);
                     }
                 });
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context) { // from class: in.sketchub.app.ui.components.ThemeEditorView.EditorAlert.SearchField.1
@@ -1192,7 +1192,7 @@ public class ThemeEditorView {
                 this.searchEditText.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$SearchField$$ExternalSyntheticLambda1
                     @Override // android.widget.TextView.OnEditorActionListener
                     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-                        return this.f$0.lambda$new$1(textView, i, keyEvent);
+                        return lambda$new$1(textView, i, keyEvent);
                     }
                 });
             }
@@ -1323,8 +1323,8 @@ public class ThemeEditorView {
                 linearLayout2.setOrientation(0);
                 linearLayout.addView(linearLayout2);
                 addView(linearLayout, LayoutHelper.createFrame(-2, -2, 49));
-                final int i = 0;
-                while (i < 4) {
+                for (int i0 = 0; i0 < 4; i0++) {
+                    final int i = i0;
                     this.colorEditText[i] = new EditTextBoldCursor(context);
                     this.colorEditText[i].setInputType(2);
                     this.colorEditText[i].setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
@@ -1359,9 +1359,6 @@ public class ThemeEditorView {
                         /* JADX WARN: Code duplicated, block: B:24:0x00df A[LOOP:0: B:22:0x00cf->B:24:0x00df, LOOP_END] */
                         @Override // android.text.TextWatcher
                         public void afterTextChanged(Editable editable) {
-                            int i2;
-                            int i3;
-                            int i4;
                             if (EditorAlert.this.ignoreTextChange) {
                                 return;
                             }
@@ -1377,31 +1374,23 @@ public class ThemeEditorView {
                                 iIntValue = 255;
                             }
                             int color = ColorPicker.this.getColor();
-                            int i5 = i;
-                            if (i5 == 2) {
+                            int i2;
+                            int i3;
+                            if (i == 2) {
                                 i2 = color & InputDeviceCompat.SOURCE_ANY;
                                 i3 = iIntValue & 255;
-                            } else if (i5 == 1) {
+                            } else if (i == 1) {
                                 i2 = color & (-65281);
                                 i3 = (iIntValue & 255) << 8;
-                            } else {
-                                if (i5 != 0) {
-                                    if (i5 == 3) {
-                                        i2 = color & ViewCompat.MEASURED_SIZE_MASK;
-                                        i3 = (iIntValue & 255) << 24;
-                                    }
-                                    ColorPicker.this.setColor(color);
-                                    for (i4 = 0; i4 < ThemeEditorView.this.currentThemeDesription.size(); i4++) {
-                                        ((ThemeDescription) ThemeEditorView.this.currentThemeDesription.get(i4)).setColor(ColorPicker.this.getColor(), false);
-                                    }
-                                    EditorAlert.this.ignoreTextChange = false;
-                                }
+                            } else if (i == 0) {
                                 i2 = color & (-16711681);
                                 i3 = (iIntValue & 255) << 16;
+                            } else {
+                                i2 = color & ViewCompat.MEASURED_SIZE_MASK;
+                                i3 = (iIntValue & 255) << 24;
                             }
-                            color = i2 | i3;
-                            ColorPicker.this.setColor(color);
-                            while (i4 < ThemeEditorView.this.currentThemeDesription.size()) {
+                            ColorPicker.this.setColor(i2 | i3);
+                            for (int i4 = 0; i4 < ThemeEditorView.this.currentThemeDesription.size(); i4++) {
                                 ((ThemeDescription) ThemeEditorView.this.currentThemeDesription.get(i4)).setColor(ColorPicker.this.getColor(), false);
                             }
                             EditorAlert.this.ignoreTextChange = false;
@@ -1410,15 +1399,14 @@ public class ThemeEditorView {
                     this.colorEditText[i].setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$ColorPicker$$ExternalSyntheticLambda0
                         @Override // android.widget.TextView.OnEditorActionListener
                         public final boolean onEditorAction(TextView textView, int i2, KeyEvent keyEvent) {
-                            return ThemeEditorView.EditorAlert.ColorPicker.lambda$new$0(textView, i2, keyEvent);
+                            return lambda$new$0(textView, i2, keyEvent);
                         }
                     });
-                    i++;
                 }
             }
 
             /* JADX INFO: Access modifiers changed from: private */
-            public static /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+            public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
                 if (i != 6) {
                     return false;
                 }
@@ -1537,7 +1525,7 @@ public class ThemeEditorView {
                 Property property2 = View.ALPHA;
                 float[] fArr = new float[1];
                 fArr[0] = z ? 0.2f : 1.0f;
-                animatorArr[1] = ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) property2, fArr);
+                animatorArr[1] = ObjectAnimator.ofFloat(viewGroup, property2, fArr);
                 animatorSet.playTogether(animatorArr);
                 EditorAlert.this.colorChangeAnimation.setDuration(150L);
                 EditorAlert.this.colorChangeAnimation.setInterpolator(this.decelerateInterpolator);
@@ -1610,7 +1598,7 @@ public class ThemeEditorView {
             private ArrayList<ArrayList<ThemeDescription>> searchResult = new ArrayList<>();
             private ArrayList<CharSequence> searchNames = new ArrayList<>();
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public int getItemViewType(int i) {
                 return i == 0 ? 1 : 0;
             }
@@ -1705,7 +1693,7 @@ public class ThemeEditorView {
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$SearchAdapter$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$updateSearchResults$0(i, arrayList, arrayList2);
+                        lambda$updateSearchResults$0(i, arrayList, arrayList2);
                     }
                 });
             }
@@ -1757,14 +1745,14 @@ public class ThemeEditorView {
                     this.searchRunnable = new Runnable() { // from class: in.sketchub.app.ui.components.ThemeEditorView$EditorAlert$SearchAdapter$$ExternalSyntheticLambda1
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$searchDialogs$1(str, i);
+                            lambda$searchDialogs$1(str, i);
                         }
                     };
                     Utilities.searchQueue.postRunnable(this.searchRunnable, 300L);
                 }
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public int getItemCount() {
                 if (this.searchResult.isEmpty()) {
                     return 0;
@@ -1779,7 +1767,7 @@ public class ThemeEditorView {
                 return this.searchResult.get(i);
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
                 View textColorThemeCell;
                 if (i == 0) {
@@ -1792,7 +1780,7 @@ public class ThemeEditorView {
                 return new RecyclerListView.Holder(textColorThemeCell);
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
                 if (viewHolder.getItemViewType() == 0) {
                     int i2 = i - 1;
@@ -1806,7 +1794,7 @@ public class ThemeEditorView {
             private int currentCount;
             private final ArrayList<ArrayList<ThemeDescription>> items = new ArrayList<>();
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public int getItemViewType(int i) {
                 return i == 0 ? 1 : 0;
             }
@@ -1839,7 +1827,7 @@ public class ThemeEditorView {
                 this.items.add(arrayList3);
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public int getItemCount() {
                 if (this.items.isEmpty()) {
                     return 0;
@@ -1854,7 +1842,7 @@ public class ThemeEditorView {
                 return this.items.get(i);
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
                 View textColorThemeCell;
                 if (i == 0) {
@@ -1867,7 +1855,7 @@ public class ThemeEditorView {
                 return new RecyclerListView.Holder(textColorThemeCell);
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.Adapter
+            @Override // androidx.recyclerview.widget.RecyclerView.Adapter
             public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
                 if (viewHolder.getItemViewType() == 0) {
                     ThemeDescription themeDescription = this.items.get(i - 1).get(0);

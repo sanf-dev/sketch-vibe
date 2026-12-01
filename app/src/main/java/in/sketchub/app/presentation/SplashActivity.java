@@ -57,13 +57,13 @@ public class SplashActivity extends AppCompatActivity {
         splashActivityViewModel.serverStatus.observe(this, new Observer() { // from class: in.sketchub.app.presentation.SplashActivity$$ExternalSyntheticLambda0
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
-                this.f$0.lambda$onCreate$0((ServerStatus) obj);
+                lambda$onCreate$0((ServerStatus) obj);
             }
         });
         Thread thread = new Thread(new Runnable() { // from class: in.sketchub.app.presentation.SplashActivity$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$onCreate$1();
+                lambda$onCreate$1();
             }
         });
         this.checkInternet = thread;
@@ -84,7 +84,7 @@ public class SplashActivity extends AppCompatActivity {
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.presentation.SplashActivity$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.setOffline();
+                    setOffline();
                 }
             });
         }
@@ -92,7 +92,7 @@ public class SplashActivity extends AppCompatActivity {
             runOnUiThread(new Runnable() { // from class: in.sketchub.app.presentation.SplashActivity$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.setOnline();
+                    setOnline();
                 }
             });
         }
@@ -142,7 +142,7 @@ public class SplashActivity extends AppCompatActivity {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.presentation.SplashActivity$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$startActivity$2();
+                lambda$startActivity$2();
             }
         });
     }

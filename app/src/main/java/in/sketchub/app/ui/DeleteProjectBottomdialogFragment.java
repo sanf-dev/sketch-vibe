@@ -96,7 +96,7 @@ public class DeleteProjectBottomdialogFragment extends BottomSheetDialogFragment
         this.btn_continue.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.DeleteProjectBottomdialogFragment$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$initialize$0(fragmentActivityRequireActivity, view2);
+                lambda$initialize$0(fragmentActivityRequireActivity, view2);
             }
         });
         AndroidUtilities.setUpperHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader), this.delete_reason_layout, this.additional_information);
@@ -119,7 +119,7 @@ public class DeleteProjectBottomdialogFragment extends BottomSheetDialogFragment
         map.put("project_id", "" + this.PROJECT_ID);
         map.put("uid", "" + userConfig.getId());
         map.put("reason", String.valueOf(this.edittext_additional_info.getText()));
-        SketchubNet.getInstance(context).post("https://sketchub.in/api/v2/delete_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.DeleteProjectBottomdialogFragment.1
+        SketchubNet.getInstance(context).post("http://192.168.43.231:8000/api/v2/delete_project.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.DeleteProjectBottomdialogFragment.1
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);

@@ -11,8 +11,8 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Property;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -115,7 +115,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
             this.inflatedView.post(new Runnable() { // from class: in.sketchub.app.ui.HomepageMainActivity$$ExternalSyntheticLambda5
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$createView$0();
+                    lambda$createView$0();
                 }
             });
         }
@@ -147,8 +147,8 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
         int[] iArr = {android.R.attr.state_pressed};
         FloatingActionButton floatingActionButton = this.uploadButton;
         Property property = View.TRANSLATION_Z;
-        stateListAnimator.addState(iArr, ObjectAnimator.ofFloat(floatingActionButton, (Property<FloatingActionButton, Float>) property, AndroidUtilities.dp(2.0f), AndroidUtilities.dp(4.0f)).setDuration(200L));
-        stateListAnimator.addState(new int[0], ObjectAnimator.ofFloat(this.uploadButton, (Property<FloatingActionButton, Float>) property, AndroidUtilities.dp(4.0f), AndroidUtilities.dp(2.0f)).setDuration(200L));
+        stateListAnimator.addState(iArr, ObjectAnimator.ofFloat(floatingActionButton, property, AndroidUtilities.dp(2.0f), AndroidUtilities.dp(4.0f)).setDuration(200L));
+        stateListAnimator.addState(new int[0], ObjectAnimator.ofFloat(this.uploadButton, property, AndroidUtilities.dp(4.0f), AndroidUtilities.dp(2.0f)).setDuration(200L));
         this.uploadButton.setStateListAnimator(stateListAnimator);
         this.uploadButton.setOutlineProvider(new ViewOutlineProvider() { // from class: in.sketchub.app.ui.HomepageMainActivity.1
             @Override // android.view.ViewOutlineProvider
@@ -161,14 +161,14 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
             this.uploadButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomepageMainActivity$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$createView$2(view);
+                    lambda$createView$2(view);
                 }
             });
         }
         this.inflatedView.post(new Runnable() { // from class: in.sketchub.app.ui.HomepageMainActivity$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$createView$3();
+                lambda$createView$3();
             }
         });
         SwipeRefreshLayout swipeRefreshLayout = (SwipeRefreshLayout) this.inflatedView.findViewById(R.id.swiperefreshlayout1);
@@ -176,7 +176,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
         swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() { // from class: in.sketchub.app.ui.HomepageMainActivity$$ExternalSyntheticLambda2
             @Override // androidx.swiperefreshlayout.widget.SwipeRefreshLayout.OnRefreshListener
             public final void onRefresh() {
-                this.f$0.refresh();
+                refresh();
             }
         });
         applyTheme();
@@ -231,7 +231,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
         UserConfig.getInstance().fetchUserInfo();
         SharedConfig.loadConfig();
         if (SharedConfig.projectTypeVersion > sharedPreferences.getInt("current_project_type_version", 0)) {
-            getConnectionsManager().post("https://sketchub.in/api/v3/get_project_types.php", map2, new AnonymousClass2(sharedPreferences, map, zArr), TAG);
+            getConnectionsManager().post("http://192.168.43.231:8000/api/v3/get_project_types.php", map2, new AnonymousClass2(sharedPreferences, map, zArr), TAG);
         }
         for (int i = 0; i < this.categories.size(); i++) {
             final Category category = this.categories.get(i);
@@ -245,7 +245,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
                     map3.put("category", category.category);
                 }
                 final int i2 = i;
-                getConnectionsManager().post("https://sketchub.in/api/v3/get_project_list.php", map3, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.HomepageMainActivity.3
+                getConnectionsManager().post("http://192.168.43.231:8000/api/v3/get_project_list.php", map3, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.HomepageMainActivity.3
                     @Override // in.sketchub.app.net.SketchubNet.RequestListener
                     public /* synthetic */ void onResponse(byte[] bArr) {
                         SketchubNet.RequestListener.CC.$default$onResponse((SketchubNet.RequestListener) this, bArr);
@@ -326,7 +326,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
                     HomepageMainActivity.this.uploadButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomepageMainActivity$2$$ExternalSyntheticLambda0
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
-                            this.f$0.lambda$onResponse$0(view);
+                            lambda$onResponse$0(view);
                         }
                     });
                     HomepageMainActivity.this.refreshLayout.setRefreshing(false);
@@ -469,7 +469,7 @@ public class HomepageMainActivity extends BaseFragment implements NotificationCe
     }
 
     public static class ItemDecor extends RecyclerView.ItemDecoration {
-        @Override // android.recyclerview.widget.RecyclerView.ItemDecoration
+        @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
         public void getItemOffsets(Rect rect, @NonNull View view, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
             int properPadding = AndroidUtilities.getProperPadding() / 2;
             rect.left = properPadding;

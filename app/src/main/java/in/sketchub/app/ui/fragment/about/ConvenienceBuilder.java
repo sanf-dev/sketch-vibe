@@ -44,10 +44,7 @@ public class ConvenienceBuilder {
         try {
             PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
             str = packageInfo.versionName;
-            try {
-                i = packageInfo.versionCode;
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
+            i = packageInfo.versionCode;
         } catch (PackageManager.NameNotFoundException unused2) {
             str = "";
         }

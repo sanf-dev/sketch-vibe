@@ -437,13 +437,12 @@ public class Theme {
                     break;
                 }
             }
-            if (z) {
-                return;
+            if (!z) {
+                applyTheme(themes.get(0));
             }
+        } else {
             applyTheme(themes.get(0));
-            return;
         }
-        applyTheme(themes.get(0));
     }
 
     public static Drawable createBarSelectorDrawable(int i) {

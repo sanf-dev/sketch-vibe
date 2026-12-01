@@ -47,6 +47,8 @@ public class FontTextView extends TextView {
         if (str != null) {
             setTextColor(Theme.getColor(str));
         }
-        typedArrayObtainStyledAttributes.recycle();
+        if (typedArrayObtainStyledAttributes != null) {
+            typedArrayObtainStyledAttributes.recycle();
+        }
     }
 }

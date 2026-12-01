@@ -9,8 +9,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -162,7 +162,7 @@ public class ProjectTopContainer extends LinearLayout {
             final /* synthetic */ String val$name;
 
             /* JADX INFO: Access modifiers changed from: private */
-            public static /* synthetic */ void lambda$onPostExecute$0(DialogInterface dialogInterface, int i) {
+            public /* synthetic */ void lambda$onPostExecute$0(DialogInterface dialogInterface, int i) {
             }
 
             AnonymousClass2(String str, String str2, String str3) {
@@ -211,7 +211,7 @@ public class ProjectTopContainer extends LinearLayout {
                     builder.setPositiveButton("OK", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.components.ProjectTopContainer$1$2$$ExternalSyntheticLambda0
                         @Override // android.content.DialogInterface.OnClickListener
                         public final void onClick(DialogInterface dialogInterface, int i) {
-                            ProjectTopContainer.AnonymousClass1.AnonymousClass2.lambda$onPostExecute$0(dialogInterface, i);
+                            lambda$onPostExecute$0(dialogInterface, i);
                         }
                     });
                     ProjectTopContainer.this.fragment.showDialog(builder.create());
@@ -252,7 +252,7 @@ public class ProjectTopContainer extends LinearLayout {
         map.put("password", UserConfig.getInstance().getPassword());
         map.put("sha256", Utilities.sha256());
         map.put("project_id", String.valueOf(this.project.getId()));
-        SketchubNet.getInstance(this.context).post("https://sketchub.in/api/v2//download_project.php", map, this.api_download, TAG);
+        SketchubNet.getInstance(this.context).post("http://192.168.43.231:8000/api/v2//download_project.php", map, this.api_download, TAG);
         this.button_download.showProgress(true);
         if (this.fragment.getUserConfig().getBadge() < 15) {
             int iNextInt = ThreadLocalRandom.current().nextInt(1, 11);
@@ -299,8 +299,8 @@ public class ProjectTopContainer extends LinearLayout {
         simpleTextView.setTextSize(14);
         simpleTextView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText));
         linearLayout.addView(simpleTextView);
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(context, 0, 0 == true ? 1 : 0) { // from class: in.sketchub.app.ui.components.ProjectTopContainer.2
-            @Override // android.recyclerview.widget.LinearLayoutManager, android.recyclerview.widget.RecyclerView.LayoutManager
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(context, 0, false) { // from class: in.sketchub.app.ui.components.ProjectTopContainer.2
+            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
             public boolean supportsPredictiveItemAnimations() {
                 return false;
             }
@@ -339,7 +339,7 @@ public class ProjectTopContainer extends LinearLayout {
             arrayList.add(new ChipItem("category", project.getCategory()));
             String string = getContext().getSharedPreferences("server_data", 0).getString("project_sources", null);
             if (string != null) {
-                for (HashMap map : (ArrayList) new Gson().fromJson(string, new TypeToken<ArrayList<HashMap<String, String>>>() { // from class: in.sketchub.app.ui.components.ProjectTopContainer.3
+                for (HashMap<String, String> map : (ArrayList<HashMap<String, String>>) new Gson().fromJson(string, new TypeToken<ArrayList<HashMap<String, String>>>() { // from class: in.sketchub.app.ui.components.ProjectTopContainer.3
                 }.getType())) {
                     if (project.getProjectType().equals(map.get("value"))) {
                         arrayList.add(new ChipItem((String) map.get("value"), (String) map.get(AppMeasurementSdk.ConditionalUserProperty.NAME)));
@@ -353,7 +353,7 @@ public class ProjectTopContainer extends LinearLayout {
         this.button_download.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.components.ProjectTopContainer$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$setData$0(view);
+                lambda$setData$0(view);
             }
         });
         this.data.clear();
@@ -500,20 +500,20 @@ public class ProjectTopContainer extends LinearLayout {
             this.context = context;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         @NonNull
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
             return new RecyclerListView.Holder(new ChipCell(this.context));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             ChipCell chipCell = (ChipCell) viewHolder.itemView;
             chipCell.setLayoutParams(LayoutHelper.createFrame(-2, -2.0f, GravityCompat.START, 0.0f, 0.0f, 8.0f, 0.0f));
             chipCell.setData(this.data.get(i));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return this.data.size();
         }
@@ -538,7 +538,7 @@ public class ProjectTopContainer extends LinearLayout {
     }
 
     private static class ItemDecor extends RecyclerView.ItemDecoration {
-        @Override // android.recyclerview.widget.RecyclerView.ItemDecoration
+        @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
         public void getItemOffsets(@NonNull Rect rect, @NonNull View view, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
             super.getItemOffsets(rect, view, recyclerView, state);
             int childAdapterPosition = recyclerView.getChildAdapterPosition(view);

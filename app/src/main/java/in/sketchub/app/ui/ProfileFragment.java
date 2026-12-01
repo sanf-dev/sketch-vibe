@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.text.TextUtils;
 import android.transition.TransitionManager;
 import android.util.Log;
@@ -27,7 +27,6 @@ import com.google.android.gms.common.Scopes;
 import com.google.android.gms.measurement.api.AppMeasurementSdk;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.android.material.timepicker.TimeModel;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -243,7 +242,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             ProfileFragment.this.dismissCurrentDialog();
             ProfileFragment.this.showDialog(builder.create());
             AndroidUtilities.hideKeyboard(textInputEditText);
-            SketchubNet.getInstance(ProfileFragment.this.getParentActivity()).post("https://sketchub.in/api/v2/admin/ban_user.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileFragment.1.1
+            SketchubNet.getInstance(ProfileFragment.this.getParentActivity()).post("http://192.168.43.231:8000/api/v2/admin/ban_user.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileFragment.1.1
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -319,7 +318,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
                 builder.setPositiveButton("BAN", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ProfileFragment$1$$ExternalSyntheticLambda1
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$0(textInputEditText, textInputEditText2, dialogInterface, i2);
+                        lambda$onItemClick$0(textInputEditText, textInputEditText2, dialogInterface, i2);
                     }
                 });
                 ProfileFragment.this.showDialog(builder.create());
@@ -337,7 +336,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
                 profileCreateActivityNewInstance.setDelegate(new ProfileCreateActivity.ProfileEditDelegate() { // from class: in.sketchub.app.ui.ProfileFragment$1$$ExternalSyntheticLambda3
                     @Override // in.sketchub.app.ui.ProfileCreateActivity.ProfileEditDelegate
                     public final void onProfileUpdate(String str, String str2) {
-                        this.f$0.lambda$onItemClick$1(str, str2);
+                        lambda$onItemClick$1(str, str2);
                     }
                 });
                 ProfileFragment.this.presentFragment(profileCreateActivityNewInstance);
@@ -360,7 +359,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
                 builder2.setPositiveButton("SIGN OUT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ProfileFragment$1$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$2(dialogInterface, i2);
+                        lambda$onItemClick$2(dialogInterface, i2);
                     }
                 });
                 builder2.setNegativeButton("CANCEL", null);
@@ -376,7 +375,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             builder3.setItems(charSequenceArr, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ProfileFragment$1$$ExternalSyntheticLambda2
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i2) {
-                    this.f$0.lambda$onItemClick$3(charSequenceArr, dialogInterface, i2);
+                    lambda$onItemClick$3(charSequenceArr, dialogInterface, i2);
                 }
             });
             ProfileFragment.this.showDialog(builder3.create());
@@ -392,7 +391,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             map.put("profile_uid", String.valueOf(((BaseFragment) ProfileFragment.this).currentAccount));
             map.put("badge_name", String.valueOf(charSequenceArr[i]));
             map.put("sha256", Utilities.sha256());
-            ProfileFragment.this.getConnectionsManager().post("https://sketchub.in/api/v2/admin/assign_badge.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileFragment.1.2
+            ProfileFragment.this.getConnectionsManager().post("http://192.168.43.231:8000/api/v2/admin/assign_badge.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileFragment.1.2
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -490,7 +489,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.ProfileFragment$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.refresh();
+                    refresh();
                 }
             }, 50L);
         }
@@ -592,7 +591,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             this.imageview_profile.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ProfileFragment$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$restoreSelfArgs$2(view);
+                    lambda$restoreSelfArgs$2(view);
                 }
             });
         }
@@ -657,9 +656,9 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
                 ProfileFragment.this.textview_bio.setText(userDetails.about);
                 ProfileFragment.this.badgeNumber = userDetails.badge;
                 UserConfig.User.updateBadge(ProfileFragment.this.badgeNumber, ProfileFragment.this.badge, ProfileFragment.this.getParentActivity());
-                ProfileFragment.this.textview_likes.setText(String.format(Locale.getDefault(), TimeModel.NUMBER_FORMAT, Integer.valueOf(userDetails.likes_count)));
-                ProfileFragment.this.textview_projects.setText(String.format(Locale.getDefault(), TimeModel.NUMBER_FORMAT, Integer.valueOf(userDetails.projects_count)));
-                ProfileFragment.this.textview_downloads.setText(String.format(Locale.getDefault(), TimeModel.NUMBER_FORMAT, Integer.valueOf(userDetails.downloads_count)));
+                ProfileFragment.this.textview_likes.setText(String.format(Locale.getDefault(), "%d", Integer.valueOf(userDetails.likes_count)));
+                ProfileFragment.this.textview_projects.setText(String.format(Locale.getDefault(), "%d", Integer.valueOf(userDetails.projects_count)));
+                ProfileFragment.this.textview_downloads.setText(String.format(Locale.getDefault(), "%d", Integer.valueOf(userDetails.downloads_count)));
                 ProfileFragment.this.profile_url = userDetails.profilepic;
                 if (ProfileFragment.this.getUserConfig().getProfileUrl().equals(userDetails.profilepic)) {
                     Glide.with(ProfileFragment.this.getParentActivity()).load(userDetails.profilepic).signature(new ObjectKey(SharedConfig.profileSignature)).placeholder(new ColorDrawable(Theme.getColor(Theme.key_windowBackgroundWhitePlacholder))).into(ProfileFragment.this.imageview_profile);
@@ -669,7 +668,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
                 ProfileFragment.this.imageview_profile.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ProfileFragment$2$$ExternalSyntheticLambda0
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
-                        this.f$0.lambda$onResponse$1(userDetails, view);
+                        lambda$onResponse$1(userDetails, view);
                     }
                 });
                 ArrayList arrayList = (ArrayList) new Gson().fromJson(responseObject.user_projects, new TypeToken<ArrayList<Project>>() { // from class: in.sketchub.app.ui.ProfileFragment.2.1
@@ -700,7 +699,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
             new StfalconImageViewer.Builder(ProfileFragment.this.getParentActivity(), Arrays.asList(userDetails.profilepic), new ImageLoader() { // from class: in.sketchub.app.ui.ProfileFragment$2$$ExternalSyntheticLambda1
                 @Override // com.stfalcon.imageviewer.loader.ImageLoader
                 public final void loadImage(ImageView imageView, Object obj) {
-                    this.f$0.lambda$onResponse$0(imageView, (String) obj);
+                    lambda$onResponse$0(imageView, (String) obj);
                 }
             }).allowZooming(true).allowSwipeToDismiss(true).withTransitionFrom(ProfileFragment.this.imageview_profile).show();
         }
@@ -730,7 +729,7 @@ public class ProfileFragment extends BaseFragment implements NotificationCenter.
         if (getArguments().getString("username", null) != null) {
             map.put("user_name", getArguments().getString("username"));
         }
-        getConnectionsManager().post("https://sketchub.in/api/v2/view_profile.php", map, this.listener, TAG);
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/view_profile.php", map, this.listener, TAG);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

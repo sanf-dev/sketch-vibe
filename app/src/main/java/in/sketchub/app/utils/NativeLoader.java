@@ -50,9 +50,7 @@ public class NativeLoader {
     /* JADX WARN: Type inference failed for: r2v4, types: [java.util.zip.ZipFile] */
     /* JADX WARN: Type inference failed for: r2v7, types: [int] */
     @SuppressLint({"UnsafeDynamicallyLoadedCode", "SetWorldReadable"})
-    private static boolean loadFromZip(Context context, File file, File file2, String str) throws Throwable {
-        ?? r2;
-        ZipFile zipFile;
+    private static boolean loadFromZip(Context context, File file, File file2, String str) {
         try {
             for (File file3 : file.listFiles()) {
                 file3.delete();
@@ -60,100 +58,54 @@ public class NativeLoader {
         } catch (Exception e) {
             FileLog.e(e);
         }
+        ZipFile zipFile = null;
         InputStream inputStream = null;
         try {
+            zipFile = new ZipFile(context.getApplicationInfo().sourceDir);
+            ZipEntry entry = zipFile.getEntry("lib/" + str + "/" + LIB_SO_NAME);
+            if (entry == null) {
+                throw new Exception("Unable to find file in apk:lib/" + str + "/" + LIB_NAME);
+            }
+            inputStream = zipFile.getInputStream(entry);
+            FileOutputStream fileOutputStream = new FileOutputStream(file2);
+            byte[] bArr = new byte[4096];
+            while (true) {
+                int i = inputStream.read(bArr);
+                if (i <= 0) {
+                    break;
+                }
+                Thread.yield();
+                fileOutputStream.write(bArr, 0, i);
+            }
+            fileOutputStream.close();
+            file2.setReadable(true, false);
+            file2.setExecutable(true, false);
+            file2.setWritable(true);
             try {
-                zipFile = new ZipFile(context.getApplicationInfo().sourceDir);
+                System.load(file2.getAbsolutePath());
+                nativeLoaded = true;
+            } catch (Error e2) {
+                FileLog.e(e2);
+            }
+            return true;
+        } catch (Exception e3) {
+            FileLog.e(e3);
+            return false;
+        } finally {
+            if (inputStream != null) {
                 try {
-                    ZipEntry entry = zipFile.getEntry("lib/" + str + "/" + LIB_SO_NAME);
-                    if (entry == null) {
-                        throw new Exception("Unable to find file in apk:lib/" + str + "/" + LIB_NAME);
-                    }
-                    InputStream inputStream2 = zipFile.getInputStream(entry);
-                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                    byte[] bArr = new byte[4096];
-                    while (true) {
-                        int i = inputStream2.read(bArr);
-                        if (i <= 0) {
-                            break;
-                        }
-                        Thread.yield();
-                        fileOutputStream.write(bArr, 0, i);
-                    }
-                    fileOutputStream.close();
-                    file2.setReadable(true, false);
-                    file2.setExecutable(true, false);
-                    file2.setWritable(true);
-                    try {
-                        System.load(file2.getAbsolutePath());
-                        nativeLoaded = true;
-                    } catch (Error e2) {
-                        FileLog.e(e2);
-                    }
-                    try {
-                        inputStream2.close();
-                    } catch (Exception e3) {
-                        FileLog.e(e3);
-                    }
-                    try {
-                        zipFile.close();
-                    } catch (Exception e4) {
-                        FileLog.e(e4);
-                    }
-                    return true;
+                    inputStream.close();
+                } catch (Exception e4) {
+                    FileLog.e(e4);
+                }
+            }
+            if (zipFile != null) {
+                try {
+                    zipFile.close();
                 } catch (Exception e5) {
-                    e = e5;
-                    FileLog.e(e);
-                    if (0 != 0) {
-                        try {
-                            inputStream.close();
-                        } catch (Exception e6) {
-                            FileLog.e(e6);
-                        }
-                    }
-                    if (zipFile != null) {
-                        try {
-                            zipFile.close();
-                        } catch (Exception e7) {
-                            FileLog.e(e7);
-                        }
-                    }
-                    return false;
+                    FileLog.e(e5);
                 }
-            } catch (Exception e8) {
-                e = e8;
-                zipFile = null;
-            } catch (Throwable th) {
-                th = th;
-                r2 = 0;
-                if (0 != 0) {
-                    try {
-                        inputStream.close();
-                    } catch (Exception e9) {
-                        FileLog.e(e9);
-                    }
-                }
-                if (r2 != 0) {
-                    try {
-                        r2.close();
-                        throw th;
-                    } catch (Exception e10) {
-                        FileLog.e(e10);
-                        throw th;
-                    }
-                }
-                throw th;
             }
-        } catch (Throwable th2) {
-            th = th2;
-            if (0 != 0) {
-                inputStream.close();
-            }
-            if (r2 != 0) {
-                r2.close();
-                throw th;
-            }
-            throw th;
         }
     }
 

@@ -140,11 +140,7 @@ public class ProfileCreateActivity extends BaseFragment {
     /* JADX INFO: Access modifiers changed from: private */
     public void cropImage(String str, final ImageView imageView) {
         Glide.with(imageView).asBitmap().load(str).skipMemoryCache(true).into(new CustomTarget<Bitmap>() { // from class: in.sketchub.app.ui.ProfileCreateActivity.2
-            @Override // com.bumptech.glide.request.target.Target
-            public /* bridge */ /* synthetic */ void onResourceReady(@NonNull Object obj, @Nullable Transition transition) {
-                onResourceReady((Bitmap) obj, (Transition<? super Bitmap>) transition);
-            }
-
+            @Override
             public void onResourceReady(@NonNull Bitmap bitmap, @Nullable Transition<? super Bitmap> transition) {
                 ProfileCreateActivity.this.cropImage(bitmap, imageView);
             }
@@ -186,7 +182,7 @@ public class ProfileCreateActivity extends BaseFragment {
             map.put("email", getUserConfig().getEmail());
             map.put("password", getUserConfig().getPassword());
             map.put("sha256", Utilities.sha256());
-            getConnectionsManager().post("https://sketchub.in/api/v2/edit_profile.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileCreateActivity.3
+            getConnectionsManager().post("http://192.168.43.231:8000/api/v2/edit_profile.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ProfileCreateActivity.3
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -207,7 +203,7 @@ public class ProfileCreateActivity extends BaseFragment {
                             map3.put("jwt-token", (String) map2.get("message"));
                             HashMap map4 = new HashMap();
                             map4.put("avatar", data.getString(Scopes.PROFILE, ""));
-                            UploadFileAsync uploadFileAsync = new UploadFileAsync(ProfileCreateActivity.this.getParentActivity(), "https://sketchub.in/api/v2/upload_profilepic.php", map3, map4) { // from class: in.sketchub.app.ui.ProfileCreateActivity.3.2
+                            UploadFileAsync uploadFileAsync = new UploadFileAsync(ProfileCreateActivity.this.getParentActivity(), "http://192.168.43.231:8000/api/v2/upload_profilepic.php", map3, map4) { // from class: in.sketchub.app.ui.ProfileCreateActivity.3.2
                                 /* JADX INFO: Access modifiers changed from: protected */
                                 @Override // in.sketchub.app.net.UploadFileAsync, android.os.AsyncTask
                                 public void onPostExecute(String str) {
@@ -261,7 +257,7 @@ public class ProfileCreateActivity extends BaseFragment {
             imageView.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ProfileCreateActivity$ProfileDetailsView$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$1(context, view);
+                    lambda$new$1(context, view);
                 }
             });
             TextInputLayout textInputLayout = (TextInputLayout) viewInflate.findViewById(R.id.til_name);
@@ -285,7 +281,7 @@ public class ProfileCreateActivity extends BaseFragment {
             textCheckCell.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ProfileCreateActivity$ProfileDetailsView$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$2(context, view);
+                    lambda$new$2(context, view);
                 }
             });
         }
@@ -305,7 +301,7 @@ public class ProfileCreateActivity extends BaseFragment {
             builder.setItems(charSequenceArr, new int[]{R.drawable.ic_baseline_crop_24, R.drawable.ic_add}, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.ProfileCreateActivity$ProfileDetailsView$$ExternalSyntheticLambda0
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.lambda$new$0(dialogInterface, i);
+                    lambda$new$0(dialogInterface, i);
                 }
             });
             ProfileCreateActivity.this.showDialog(builder.create());

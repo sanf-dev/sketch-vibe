@@ -11,7 +11,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.transition.ChangeBounds;
 import android.transition.TransitionManager;
 import android.transition.TransitionSet;
@@ -144,7 +144,7 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
         this.pager.setOnPageChangedListener(new BaseFragmentPager.OnPageChangedListener() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda6
             @Override // in.sketchub.app.ui.components.BaseFragmentPager.OnPageChangedListener
             public final void onPageChanged(int i) {
-                this.f$0.lambda$createView$0(i);
+                lambda$createView$0(i);
             }
         });
         this.bottom_nav = new BottomNavigationCell(context, this.pager);
@@ -155,7 +155,7 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
         this.img_drawer.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$1(view);
+                lambda$createView$1(view);
             }
         });
         if (Build.VERSION.SDK_INT >= 29) {
@@ -164,13 +164,13 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
         this.search.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$2(view);
+                lambda$createView$2(view);
             }
         });
         this.img_account.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$3(view);
+                lambda$createView$3(view);
             }
         });
         this.img_account.setBorderColor(Theme.getColor(Theme.key_avatar_border));
@@ -214,7 +214,7 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda7
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$onBecomeFullyVisible$4();
+                    lambda$onBecomeFullyVisible$4();
                 }
             }, 1000L);
         }
@@ -230,13 +230,13 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
         ThemeDescription.ThemeDescriptionDelegate themeDescriptionDelegate = new ThemeDescription.ThemeDescriptionDelegate() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda4
             @Override // in.sketchub.app.ui.actionbar.ThemeDescription.ThemeDescriptionDelegate
             public final void didSetColor() {
-                this.f$0.lambda$getThemeDescriptions$6();
+                lambda$getThemeDescriptions$6();
             }
         };
         ThemeDescription.ThemeDescriptionDelegate themeDescriptionDelegate2 = new ThemeDescription.ThemeDescriptionDelegate() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda5
             @Override // in.sketchub.app.ui.actionbar.ThemeDescription.ThemeDescriptionDelegate
             public final void didSetColor() {
-                this.f$0.lambda$getThemeDescriptions$7();
+                lambda$getThemeDescriptions$7();
             }
         };
         ArrayList<ThemeDescription> arrayList = new ArrayList<>();
@@ -266,7 +266,7 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
             this.bottom_nav.post(new Runnable() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda8
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$getThemeDescriptions$5();
+                    lambda$getThemeDescriptions$5();
                 }
             });
         }
@@ -383,7 +383,7 @@ public class HomeActivity extends BaseFragment implements NotificationCenter.Not
         valueAnimatorOfFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.HomeActivity$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.lambda$getCustomSlideTransition$8(valueAnimator);
+                lambda$getCustomSlideTransition$8(valueAnimator);
             }
         });
         this.slideBackTransitionAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT);

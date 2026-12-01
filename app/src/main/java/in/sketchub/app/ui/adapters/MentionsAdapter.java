@@ -2,7 +2,7 @@ package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,7 +33,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter {
         this.mData = list;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         MentionsCell mentionsCell = new MentionsCell(viewGroup.getContext());
@@ -41,12 +41,12 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter {
         return new RecyclerListView.Holder(mentionsCell);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
         ((MentionsCell) viewHolder.itemView).setData(this.mData.get(i));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         List<HashMap<String, String>> list = this.mData;
         if (list == null) {

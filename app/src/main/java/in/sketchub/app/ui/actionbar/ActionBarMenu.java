@@ -108,7 +108,7 @@ public class ActionBarMenu extends LinearLayout {
         actionBarMenuItem.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenu$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$addItem$0(view);
+                lambda$addItem$0(view);
             }
         });
         if (charSequence2 != null) {

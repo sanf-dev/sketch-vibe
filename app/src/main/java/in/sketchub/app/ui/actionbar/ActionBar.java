@@ -108,7 +108,7 @@ public class ActionBar extends FrameLayout {
         setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBar$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$new$0(view);
+                lambda$new$0(view);
             }
         });
     }
@@ -149,7 +149,7 @@ public class ActionBar extends FrameLayout {
         this.backButtonImageView.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBar$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createBackButtonImage$1(view);
+                lambda$createBackButtonImage$1(view);
             }
         });
     }
@@ -490,26 +490,26 @@ public class ActionBar extends FrameLayout {
         }
         this.actionModeVisible = true;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(ObjectAnimator.ofFloat(this.actionMode, (Property<ActionBarMenu, Float>) View.ALPHA, 0.0f, 1.0f));
+        arrayList.add(ObjectAnimator.ofFloat(this.actionMode, View.ALPHA, 0.0f, 1.0f));
         if (viewArr != null) {
             for (int i2 = 0; i2 < viewArr.length; i2++) {
                 if (viewArr[i2] != null) {
-                    arrayList.add(ObjectAnimator.ofFloat(viewArr[i2], (Property<View, Float>) View.ALPHA, 1.0f, 0.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(viewArr[i2], View.ALPHA, 1.0f, 0.0f));
                 }
             }
         }
         if (view2 != null) {
-            arrayList.add(ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(view2, View.ALPHA, 0.0f, 1.0f));
         }
         if (view3 != null) {
-            arrayList.add(ObjectAnimator.ofFloat(view3, (Property<View, Float>) View.TRANSLATION_Y, i));
+            arrayList.add(ObjectAnimator.ofFloat(view3, View.TRANSLATION_Y, i));
             this.actionModeTranslationView = view3;
         }
         this.actionModeExtraView = view;
         this.actionModeShowingView = view2;
         this.actionModeHidingViews = viewArr;
         if (this.occupyStatusBar && (view4 = this.actionModeTop) != null && !SharedConfig.noStatusBar) {
-            arrayList.add(ObjectAnimator.ofFloat(view4, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f));
+            arrayList.add(ObjectAnimator.ofFloat(view4, View.ALPHA, 0.0f, 1.0f));
         }
         if (SharedConfig.noStatusBar) {
             AndroidUtilities.setLightStatusBar(((Activity) getContext()).getWindow(), AndroidUtilities.computePerceivedBrightness(this.actionModeColor) >= 0.721f);
@@ -585,7 +585,7 @@ public class ActionBar extends FrameLayout {
         actionBarMenu.hideAllPopupMenus();
         this.actionModeVisible = false;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(ObjectAnimator.ofFloat(this.actionMode, (Property<ActionBarMenu, Float>) View.ALPHA, 0.0f));
+        arrayList.add(ObjectAnimator.ofFloat(this.actionMode, View.ALPHA, 0.0f));
         if (this.actionModeHidingViews != null) {
             int i = 0;
             while (true) {
@@ -595,22 +595,22 @@ public class ActionBar extends FrameLayout {
                 }
                 if (viewArr != null) {
                     viewArr[i].setVisibility(0);
-                    arrayList.add(ObjectAnimator.ofFloat(this.actionModeHidingViews[i], (Property<View, Float>) View.ALPHA, 1.0f));
+                    arrayList.add(ObjectAnimator.ofFloat(this.actionModeHidingViews[i], View.ALPHA, 1.0f));
                 }
                 i++;
             }
         }
         View view2 = this.actionModeTranslationView;
         if (view2 != null) {
-            arrayList.add(ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Y, 0.0f));
+            arrayList.add(ObjectAnimator.ofFloat(view2, View.TRANSLATION_Y, 0.0f));
             this.actionModeTranslationView = null;
         }
         View view3 = this.actionModeShowingView;
         if (view3 != null) {
-            arrayList.add(ObjectAnimator.ofFloat(view3, (Property<View, Float>) View.ALPHA, 0.0f));
+            arrayList.add(ObjectAnimator.ofFloat(view3, View.ALPHA, 0.0f));
         }
         if (this.occupyStatusBar && (view = this.actionModeTop) != null) {
-            arrayList.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f));
+            arrayList.add(ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f));
         }
         AnimatorSet animatorSet = this.actionModeAnimation;
         if (animatorSet != null) {
@@ -959,53 +959,29 @@ public class ActionBar extends FrameLayout {
                     FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
                     int measuredWidth = childAt.getMeasuredWidth();
                     int measuredHeight = childAt.getMeasuredHeight();
-                    int i17 = layoutParams.gravity;
-                    if (i17 == -1) {
-                        i17 = 51;
+                    int gravity = layoutParams.gravity;
+                    if (gravity == -1) {
+                        gravity = 51;
                     }
-                    int i18 = i17 & 7;
-                    int i19 = i17 & 112;
-                    int i20 = i18 & 7;
-                    if (i20 == 1) {
-                        i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
-                        i6 = layoutParams.rightMargin;
+                    int horizontalGravity = gravity & 7;
+                    int verticalGravity = gravity & 112;
+                    int childLeft;
+                    if (horizontalGravity == 1) {
+                        childLeft = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin - layoutParams.rightMargin;
+                    } else if (horizontalGravity == 5) {
+                        childLeft = (i3 - measuredWidth) - layoutParams.rightMargin;
                     } else {
-                        if (i20 == 5) {
-                            i5 = i3 - measuredWidth;
-                            i6 = layoutParams.rightMargin;
-                        } else {
-                            i7 = layoutParams.leftMargin;
-                        }
-                        if (i19 != 16) {
-                            i8 = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin;
-                            i9 = layoutParams.bottomMargin;
-                        } else {
-                            if (i19 != 80) {
-                                i8 = (i4 - i2) - measuredHeight;
-                                i9 = layoutParams.bottomMargin;
-                            } else {
-                                i10 = layoutParams.topMargin;
-                            }
-                            childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
-                        }
-                        i10 = i8 - i9;
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                        childLeft = layoutParams.leftMargin;
                     }
-                    i7 = i5 - i6;
-                    if (i19 != 16) {
-                        i8 = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin;
-                        i9 = layoutParams.bottomMargin;
+                    int childTop;
+                    if (verticalGravity == 16) {
+                        childTop = (((i4 - i2) - measuredHeight) / 2) + layoutParams.topMargin - layoutParams.bottomMargin;
+                    } else if (verticalGravity == 80) {
+                        childTop = ((i4 - i2) - measuredHeight) - layoutParams.bottomMargin;
                     } else {
-                        if (i19 != 80) {
-                            i8 = (i4 - i2) - measuredHeight;
-                            i9 = layoutParams.bottomMargin;
-                        } else {
-                            i10 = layoutParams.topMargin;
-                        }
-                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                        childTop = layoutParams.topMargin;
                     }
-                    i10 = i8 - i9;
-                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight + i10);
+                    childAt.layout(childLeft, childTop, measuredWidth + childLeft, measuredHeight + childTop);
                 }
             }
         }

@@ -31,7 +31,7 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             map.put("email", UserConfig.getInstance().getEmail());
             map.put("sha256", Utilities.sha256());
             map.put("fcm_token", str);
-            SketchubNet.getInstance(MyApplication.applicationContext).post("https://sketchub.in/api/v2/update_fcm_token.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.utils.GcmPushListenerService.1
+            SketchubNet.getInstance(MyApplication.applicationContext).post("http://192.168.43.231:8000/api/v2/update_fcm_token.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.utils.GcmPushListenerService.1
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str2) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str2);

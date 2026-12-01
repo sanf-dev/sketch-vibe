@@ -3,8 +3,8 @@ package in.sketchub.app.ui;
 import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -48,7 +48,7 @@ public class TabletSideMenu extends BaseFragment {
         this.menu.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.TabletSideMenu$$ExternalSyntheticLambda0
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$0(view, i);
+                lambda$createView$0(view, i);
             }
         });
         frameLayout.addView(this.menu);
@@ -96,19 +96,19 @@ public class TabletSideMenu extends BaseFragment {
             return this.items;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             SideMenuCell sideMenuCell = TabletSideMenu.this.new SideMenuCell(this.mContext);
             sideMenuCell.setLayoutParams(LayoutHelper.createFrame(-1, -2.0f));
             return new RecyclerListView.Holder(sideMenuCell);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             this.items.get(i).bind((SideMenuCell) viewHolder.itemView);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return this.items.size();
         }

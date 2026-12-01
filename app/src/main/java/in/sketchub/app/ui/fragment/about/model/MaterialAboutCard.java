@@ -1,6 +1,6 @@
 package in.sketchub.app.ui.fragment.about.model;
 
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.annotation.ColorInt;
 import androidx.annotation.StringRes;
 import in.sketchub.app.ui.fragment.about.items.MaterialAboutItem;
@@ -85,7 +85,7 @@ public class MaterialAboutCard {
         this.customAdapter = materialAboutCard.getCustomAdapter();
         Iterator<MaterialAboutItem> it = materialAboutCard.items.iterator();
         while (it.hasNext()) {
-            this.items.add(it.next().mo161clone());
+            this.items.add(it.next().clone());
         }
     }
 

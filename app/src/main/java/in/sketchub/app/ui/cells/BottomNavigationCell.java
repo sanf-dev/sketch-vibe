@@ -62,15 +62,16 @@ public class BottomNavigationCell extends FrameLayout {
         this.open = new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.cells.BottomNavigationCell$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.lambda$new$0(valueAnimator);
+                lambda$new$0(valueAnimator);
             }
         };
         this.listener = new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.cells.BottomNavigationCell$$ExternalSyntheticLambda1
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.lambda$new$1(valueAnimator);
+                lambda$new$1(valueAnimator);
             }
         };
+        View viewInflate = LayoutInflater.from(context).inflate(R.layout.bottomnav, this);
         ImageView[] imageViewArr = {(ImageView) viewInflate.findViewById(R.id.img_home), (ImageView) viewInflate.findViewById(R.id.img_all), (ImageView) viewInflate.findViewById(R.id.img_announcement), (ImageView) viewInflate.findViewById(R.id.img_categories)};
         this.items_img = imageViewArr;
         this.items_txt = new TextView[]{(TextView) viewInflate.findViewById(R.id.txt_bt_home), (TextView) viewInflate.findViewById(R.id.txt_bt_all), (TextView) viewInflate.findViewById(R.id.txt_bt_news), (TextView) viewInflate.findViewById(R.id.txt_bt_categories)};
@@ -78,7 +79,6 @@ public class BottomNavigationCell extends FrameLayout {
         this.selectedColor = Theme.getColor("imageColorPrimary");
         this.disabledColor = Theme.getColor("imageColorDisabled");
         this.backgroundColor = Theme.getColor("surfaceBackground");
-        View viewInflate = LayoutInflater.from(context).inflate(R.layout.bottomnav, this);
         this.view = viewInflate;
         this.pager = baseFragmentPager;
         imageViewArr[0].setImageResource(R.drawable.ic_home);
@@ -95,12 +95,13 @@ public class BottomNavigationCell extends FrameLayout {
     }
 
     private void init() {
-        for (final int i = 0; i < 4; i++) {
+        for (int i0 = 0; i0 < 4; i0++) {
+            final int i = i0;
             this.items_txt[i].setVisibility(8);
             this.items_container[i].setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.cells.BottomNavigationCell$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$init$3(i, view);
+                    lambda$init$3(i, view);
                 }
             });
             this.items_container[i].setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector), 4, 4));
@@ -121,7 +122,7 @@ public class BottomNavigationCell extends FrameLayout {
         post(new Runnable() { // from class: in.sketchub.app.ui.cells.BottomNavigationCell$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$init$2(i);
+                lambda$init$2(i);
             }
         });
     }

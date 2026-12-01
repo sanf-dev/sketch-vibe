@@ -45,7 +45,7 @@ public class IntroActivity extends BaseFragment {
         materialButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.IntroActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         return this.fragmentView;

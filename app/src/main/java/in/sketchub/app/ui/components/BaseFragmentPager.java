@@ -78,14 +78,14 @@ public class BaseFragmentPager extends FrameLayout implements ActionBarLayout.Ac
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda4
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$didReceivedNotification$1(themeInfo);
+                        lambda$didReceivedNotification$1(themeInfo);
                     }
                 }, 300L);
             } else {
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda5
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$didReceivedNotification$3(themeInfo);
+                        lambda$didReceivedNotification$3(themeInfo);
                     }
                 });
             }
@@ -109,7 +109,7 @@ public class BaseFragmentPager extends FrameLayout implements ActionBarLayout.Ac
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda2
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$didReceivedNotification$0();
+                        lambda$didReceivedNotification$0();
                     }
                 }, 300L);
                 return;
@@ -139,7 +139,7 @@ public class BaseFragmentPager extends FrameLayout implements ActionBarLayout.Ac
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$didReceivedNotification$2();
+                        lambda$didReceivedNotification$2();
                     }
                 }, 300L);
                 return;
@@ -198,13 +198,13 @@ public class BaseFragmentPager extends FrameLayout implements ActionBarLayout.Ac
         this.layouts[i3].animate().alpha(0.0f).setDuration(80L).withStartAction(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$setCurrentItem$4();
+                lambda$setCurrentItem$4();
             }
         }).start();
         this.layouts[i].animate().alpha(1.0f).withEndAction(new Runnable() { // from class: in.sketchub.app.ui.components.BaseFragmentPager$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$setCurrentItem$5(i, i3);
+                lambda$setCurrentItem$5(i, i3);
             }
         }).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setStartDelay(70L).start();
     }

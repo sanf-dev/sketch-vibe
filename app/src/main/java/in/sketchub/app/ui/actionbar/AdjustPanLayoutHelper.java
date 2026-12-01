@@ -120,9 +120,9 @@ public class AdjustPanLayoutHelper {
         setViewHeight(Math.max(i, height + i2));
         this.resizableView.requestLayout();
         onTransitionStart(z, i2);
-        final float f = i2 - i;
+        float f = i2 - i;
         this.keyboardSize = Math.abs(f);
-        final float f2 = 0.0f;
+        float f2 = 0.0f;
         if (i2 > i) {
             float f3 = f - iStartOffset;
             float f4 = -f3;
@@ -136,10 +136,12 @@ public class AdjustPanLayoutHelper {
             f2 = -this.previousStartOffset;
             this.animator = ValueAnimator.ofFloat(0.0f, 1.0f);
         }
+        final float fFinal = f;
+        final float f2Final = f2;
         this.animator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.actionbar.AdjustPanLayoutHelper$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                this.f$0.lambda$animateHeight$0(f, f2, z, valueAnimator2);
+                lambda$animateHeight$0(fFinal, f2Final, z, valueAnimator2);
             }
         });
         this.animationInProgress = true;

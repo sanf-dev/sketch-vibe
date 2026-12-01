@@ -2,8 +2,8 @@ package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -51,7 +51,7 @@ public class ProjectAdapter extends RecyclerListView.SelectionAdapter {
         this(context, arrayList, 0);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         View projectListCell;
         if (i == 1) {
@@ -70,7 +70,7 @@ public class ProjectAdapter extends RecyclerListView.SelectionAdapter {
         return this.listType == 1;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         if (viewHolder.getItemViewType() == 1) {
             return;
@@ -113,12 +113,12 @@ public class ProjectAdapter extends RecyclerListView.SelectionAdapter {
         projectListCell.setPrivateProject(true);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return (i == this.data.size() && this.loadVisible) ? 1 : 0;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         ArrayList<Project> arrayList = this.data;
         if (arrayList == null || arrayList.isEmpty()) {
@@ -140,7 +140,7 @@ public class ProjectAdapter extends RecyclerListView.SelectionAdapter {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onAttachedToRecyclerView(RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
         this.recyclerView = recyclerView;

@@ -193,7 +193,7 @@ public class ActionBarMenuItem extends FrameLayout {
                 Runnable runnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda9
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$onTouchEvent$0();
+                        lambda$onTouchEvent$0();
                     }
                 };
                 this.showMenuRunnable = runnable;
@@ -334,13 +334,13 @@ public class ActionBarMenuItem extends FrameLayout {
         actionBarPopupWindowLayout.setOnTouchListener(new View.OnTouchListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda5
             @Override // android.view.View.OnTouchListener
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return this.f$0.lambda$createPopupLayout$1(view, motionEvent);
+                return lambda$createPopupLayout$1(view, motionEvent);
             }
         });
         this.popupLayout.setDispatchKeyEventListener(new ActionBarPopupWindow.OnDispatchKeyEventListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda8
             @Override // in.sketchub.app.ui.actionbar.ActionBarPopupWindow.OnDispatchKeyEventListener
             public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-                this.f$0.lambda$createPopupLayout$2(keyEvent);
+                lambda$createPopupLayout$2(keyEvent);
             }
         });
     }
@@ -396,7 +396,7 @@ public class ActionBarMenuItem extends FrameLayout {
         view.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$addSubItem$3(view2);
+                lambda$addSubItem$3(view2);
             }
         });
         view.setBackgroundDrawable(Theme.getSelectorDrawable(false));
@@ -461,7 +461,7 @@ public class ActionBarMenuItem extends FrameLayout {
         textView.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$addSubItem$4(view);
+                lambda$addSubItem$4(view);
             }
         });
         return textView;
@@ -526,7 +526,7 @@ public class ActionBarMenuItem extends FrameLayout {
         actionBarMenuSubItem.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$addSubItem$5(view);
+                lambda$addSubItem$5(view);
             }
         });
         return actionBarMenuSubItem;
@@ -685,13 +685,13 @@ public class ActionBarMenuItem extends FrameLayout {
                     this.popupWindow.getContentView().setOnKeyListener(new View.OnKeyListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda4
                         @Override // android.view.View.OnKeyListener
                         public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-                            return this.f$0.lambda$toggleSubMenu$6(view, i, keyEvent);
+                            return lambda$toggleSubMenu$6(view, i, keyEvent);
                         }
                     });
                     this.popupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda6
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
-                            this.f$0.lambda$toggleSubMenu$7();
+                            lambda$toggleSubMenu$7();
                         }
                     });
                 }
@@ -1077,7 +1077,7 @@ public class ActionBarMenuItem extends FrameLayout {
             this.searchField.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda7
                 @Override // android.widget.TextView.OnEditorActionListener
                 public final boolean onEditorAction(TextView textView2, int i, KeyEvent keyEvent) {
-                    return this.f$0.lambda$setIsSearchField$8(textView2, i, keyEvent);
+                    return lambda$setIsSearchField$8(textView2, i, keyEvent);
                 }
             });
             this.searchField.addTextChangedListener(new TextWatcher() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem.5
@@ -1151,7 +1151,7 @@ public class ActionBarMenuItem extends FrameLayout {
             this.clearButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda2
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$setIsSearchField$9(view);
+                    lambda$setIsSearchField$9(view);
                 }
             });
             this.clearButton.setContentDescription("Clear");
@@ -1215,7 +1215,7 @@ public class ActionBarMenuItem extends FrameLayout {
                         this.clearButton.animate().setInterpolator(new DecelerateInterpolator()).alpha(0.0f).setDuration(180L).scaleY(0.0f).scaleX(0.0f).rotation(45.0f).withEndAction(new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$$ExternalSyntheticLambda10
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.lambda$checkClearButton$10();
+                                lambda$checkClearButton$10();
                             }
                         }).start();
                         return;
@@ -1559,7 +1559,7 @@ public class ActionBarMenuItem extends FrameLayout {
             valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem$SearchFilterView$$ExternalSyntheticLambda0
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    this.f$0.lambda$setSelectedForDelete$0(valueAnimator2);
+                    lambda$setSelectedForDelete$0(valueAnimator2);
                 }
             });
             this.selectAnimator.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.actionbar.ActionBarMenuItem.SearchFilterView.2

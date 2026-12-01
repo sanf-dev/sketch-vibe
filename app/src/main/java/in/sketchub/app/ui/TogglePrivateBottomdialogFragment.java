@@ -100,7 +100,7 @@ public class TogglePrivateBottomdialogFragment extends BottomSheetDialogFragment
         this.btn_continue.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.TogglePrivateBottomdialogFragment$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$initialize$0(fragmentActivityRequireActivity, view2);
+                lambda$initialize$0(fragmentActivityRequireActivity, view2);
             }
         });
         AndroidUtilities.setUpperHintColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueHeader), this.toggle_reason_layout, this.additional_information);
@@ -129,7 +129,7 @@ public class TogglePrivateBottomdialogFragment extends BottomSheetDialogFragment
         } else {
             map.put("reason", String.valueOf(this.toggle_reason_dropdown.getText()).concat(";\n").concat(String.valueOf(this.edittext_additional_info.getText())));
         }
-        SketchubNet.getInstance(context).post("https://sketchub.in/api/v2/admin/make_it_privateproject.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.TogglePrivateBottomdialogFragment.1
+        SketchubNet.getInstance(context).post("http://192.168.43.231:8000/api/v2/admin/make_it_privateproject.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.TogglePrivateBottomdialogFragment.1
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);

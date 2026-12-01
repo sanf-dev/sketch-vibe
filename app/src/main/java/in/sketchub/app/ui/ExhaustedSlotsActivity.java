@@ -198,7 +198,7 @@ public class ExhaustedSlotsActivity extends BaseFragment {
                     AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.ExhaustedSlotsActivity$5$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$onAdDismissedFullScreenContent$0();
+                            lambda$onAdDismissedFullScreenContent$0();
                         }
                     }, 200L);
                 }

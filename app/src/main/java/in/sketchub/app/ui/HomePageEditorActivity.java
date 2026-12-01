@@ -9,9 +9,9 @@ import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.recyclerview.widget.ItemTouchHelper;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,11 +55,11 @@ public class HomePageEditorActivity extends BaseFragment {
     private ActionBarMenuItem saveItem;
     private boolean changed = false;
     ItemTouchHelper.SimpleCallback simpleCallback = new ItemTouchHelper.SimpleCallback(51, 0) { // from class: in.sketchub.app.ui.HomePageEditorActivity.1
-        @Override // android.recyclerview.widget.ItemTouchHelper.Callback
+        @Override // androidx.recyclerview.widget.ItemTouchHelper.Callback
         public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
         }
 
-        @Override // android.recyclerview.widget.ItemTouchHelper.Callback
+        @Override // androidx.recyclerview.widget.ItemTouchHelper.Callback
         public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder viewHolder2) {
             int adapterPosition = viewHolder.getAdapterPosition();
             int adapterPosition2 = viewHolder2.getAdapterPosition();
@@ -105,13 +105,13 @@ public class HomePageEditorActivity extends BaseFragment {
                 builder.setPositiveButton("SAVE", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$2$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$0(dialogInterface, i2);
+                        lambda$onItemClick$0(dialogInterface, i2);
                     }
                 });
                 builder.setNegativeButton("EXIT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$2$$ExternalSyntheticLambda1
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$1(dialogInterface, i2);
+                        lambda$onItemClick$1(dialogInterface, i2);
                     }
                 });
                 HomePageEditorActivity.this.showDialog(builder.create());
@@ -151,7 +151,7 @@ public class HomePageEditorActivity extends BaseFragment {
         recyclerListView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$$ExternalSyntheticLambda3
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$1(context, view, i);
+                lambda$createView$1(context, view, i);
             }
         });
         new ItemTouchHelper(this.simpleCallback).attachToRecyclerView(recyclerListView);
@@ -165,8 +165,8 @@ public class HomePageEditorActivity extends BaseFragment {
         int[] iArr = {android.R.attr.state_pressed};
         ImageView imageView = this.addButton;
         Property property = View.TRANSLATION_Z;
-        stateListAnimator.addState(iArr, ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, AndroidUtilities.dp(2.0f), AndroidUtilities.dp(4.0f)).setDuration(200L));
-        stateListAnimator.addState(new int[0], ObjectAnimator.ofFloat(this.addButton, (Property<ImageView, Float>) property, AndroidUtilities.dp(4.0f), AndroidUtilities.dp(2.0f)).setDuration(200L));
+        stateListAnimator.addState(iArr, ObjectAnimator.ofFloat(imageView, property, AndroidUtilities.dp(2.0f), AndroidUtilities.dp(4.0f)).setDuration(200L));
+        stateListAnimator.addState(new int[0], ObjectAnimator.ofFloat(this.addButton, property, AndroidUtilities.dp(4.0f), AndroidUtilities.dp(2.0f)).setDuration(200L));
         this.addButton.setStateListAnimator(stateListAnimator);
         this.addButton.setOutlineProvider(new ViewOutlineProvider() { // from class: in.sketchub.app.ui.HomePageEditorActivity.3
             @Override // android.view.ViewOutlineProvider
@@ -177,7 +177,7 @@ public class HomePageEditorActivity extends BaseFragment {
         this.addButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$3(context, view);
+                lambda$createView$3(context, view);
             }
         });
         frameLayout2.addView(this.addButton, LayoutHelper.createFrame(56, 56.0f, BadgeDrawable.BOTTOM_END, 16.0f, 0.0f, 16.0f, 16.0f));
@@ -193,7 +193,7 @@ public class HomePageEditorActivity extends BaseFragment {
         builder.setPositiveButton("APPLY", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
-                this.f$0.lambda$createView$0(i, dialogView, dialogInterface, i2);
+                lambda$createView$0(i, dialogView, dialogInterface, i2);
             }
         });
         builder.setNegativeButton("CANCEL", null);
@@ -220,7 +220,7 @@ public class HomePageEditorActivity extends BaseFragment {
         builder.setPositiveButton("CREATE", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$$ExternalSyntheticLambda1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$createView$2(dialogView, dialogInterface, i);
+                lambda$createView$2(dialogView, dialogInterface, i);
             }
         });
         builder.setNegativeButton("CANCEL", null);
@@ -307,20 +307,20 @@ public class HomePageEditorActivity extends BaseFragment {
             return this.mCategoryList;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         @NonNull
         public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
             return new RecyclerListView.Holder(new TextDetailSettingsCell(viewGroup.getContext()));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
             TextDetailSettingsCell textDetailSettingsCell = (TextDetailSettingsCell) viewHolder.itemView;
             Category category = this.mCategoryList.get(i);
             textDetailSettingsCell.setTextAndValue(category.name, category.getContentType(), i != this.mCategoryList.size());
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return this.mCategoryList.size();
         }
@@ -333,8 +333,8 @@ public class HomePageEditorActivity extends BaseFragment {
         private final TextInputEditText et_name;
 
         public DialogView(Context context, Category category) {
-            char c;
             super(context);
+            char c;
             setOrientation(1);
             TextInputLayout textInputLayout = new TextInputLayout(context);
             textInputLayout.setBackground(null);
@@ -367,7 +367,7 @@ public class HomePageEditorActivity extends BaseFragment {
             textInputLayout2.setEndIconOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$DialogView$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$0(view);
+                    lambda$new$0(view);
                 }
             });
             addView(textInputLayout2, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 0.0f));
@@ -397,7 +397,7 @@ public class HomePageEditorActivity extends BaseFragment {
             textInputLayout3.setEndIconOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.HomePageEditorActivity$DialogView$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$1(view);
+                    lambda$new$1(view);
                 }
             });
             addView(textInputLayout3, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 0.0f));

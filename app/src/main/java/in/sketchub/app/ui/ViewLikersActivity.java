@@ -3,8 +3,8 @@ package in.sketchub.app.ui;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -109,7 +109,7 @@ public class ViewLikersActivity extends BaseFragment {
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.ViewLikersActivity$$ExternalSyntheticLambda0
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$0(view, i);
+                lambda$createView$0(view, i);
             }
         });
         frameLayout2.addView(this.listView, LayoutHelper.createFrame(-1, -1.0f));
@@ -120,7 +120,7 @@ public class ViewLikersActivity extends BaseFragment {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.ViewLikersActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.refresh();
+                refresh();
             }
         });
         return this.fragmentView;
@@ -144,7 +144,7 @@ public class ViewLikersActivity extends BaseFragment {
         map.put("email", getUserConfig().getEmail());
         map.put("password", getUserConfig().getPassword());
         map.put("project_id", String.valueOf(this.projectId));
-        getConnectionsManager().post("https://sketchub.in/api/v2/view_likers.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewLikersActivity.2
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/view_likers.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ViewLikersActivity.2
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -186,7 +186,7 @@ public class ViewLikersActivity extends BaseFragment {
         public ListAdapter() {
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             UserNotificationCell userNotificationCell = new UserNotificationCell(viewGroup.getContext());
             userNotificationCell.getSubTextView().setMaxLines(2);
@@ -194,7 +194,7 @@ public class ViewLikersActivity extends BaseFragment {
             return new RecyclerListView.Holder(userNotificationCell);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             UserNotificationCell userNotificationCell = (UserNotificationCell) viewHolder.itemView;
             HashMap map = (HashMap) ViewLikersActivity.this.data.get(i);
@@ -216,7 +216,7 @@ public class ViewLikersActivity extends BaseFragment {
             userNotificationCell.getSubTextView().setText("User has no bio.");
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return ViewLikersActivity.this.data.size();
         }

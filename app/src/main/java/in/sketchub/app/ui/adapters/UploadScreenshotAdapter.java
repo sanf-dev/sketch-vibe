@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.net.Uri;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -31,7 +31,7 @@ public class UploadScreenshotAdapter extends RecyclerListView.SelectionAdapter {
         this.data = arrayList;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         AddCell addCell;
         if (i == 1) {
@@ -44,7 +44,7 @@ public class UploadScreenshotAdapter extends RecyclerListView.SelectionAdapter {
         return new RecyclerListView.Holder(addCell);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         int itemViewType = viewHolder.getItemViewType();
         AddCell addCell = (AddCell) viewHolder.itemView;
@@ -55,12 +55,12 @@ public class UploadScreenshotAdapter extends RecyclerListView.SelectionAdapter {
         addCell.bind(this.data.get(i), "Screenshot " + (i + 1));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return i == (this.data.isEmpty() ? 0 : this.data.size()) ? 1 : 0;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return (this.data.isEmpty() ? 0 : this.data.size()) + 1;
     }

@@ -270,7 +270,7 @@ public class AlertsCreator {
                 HashMap<String, String> map = new HashMap<>();
                 map.put("sha256", Utilities.sha256());
                 map.put("captcha_response", recaptchaTokenResponse.getTokenResult());
-                baseFragment.getConnectionsManager().post("https://sketchub.in/api/v2/remove_cooldown.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.components.AlertsCreator.2.1
+                baseFragment.getConnectionsManager().post("http://192.168.43.231:8000/api/v2/remove_cooldown.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.components.AlertsCreator.2.1
                     @Override // in.sketchub.app.net.SketchubNet.RequestListener
                     public /* synthetic */ void onErrorResponse(String str) {
                         SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);

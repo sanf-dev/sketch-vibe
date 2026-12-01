@@ -164,7 +164,7 @@ public class MaterialAboutTitleItem extends MaterialAboutItem {
 
     @Override // in.sketchub.app.ui.fragment.about.items.MaterialAboutItem
     /* JADX INFO: renamed from: clone */
-    public MaterialAboutTitleItem mo161clone() {
+    public MaterialAboutTitleItem clone() {
         return new MaterialAboutTitleItem(this);
     }
 

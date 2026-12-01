@@ -135,13 +135,13 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
         this.showRunnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$new$0();
+                lambda$new$0();
             }
         };
         this.dismissRunnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.dismiss();
+                dismiss();
             }
         };
         this.itemViews = new ArrayList<>();
@@ -366,7 +366,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                     alertDialogCell.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda4
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view2) {
-                            this.f$0.lambda$onCreate$1(view2);
+                            lambda$onCreate$1(view2);
                         }
                     });
                 }
@@ -492,7 +492,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                 textView8.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda2
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view3) {
-                        this.f$0.lambda$onCreate$2(view3);
+                        lambda$onCreate$2(view3);
                     }
                 });
             }
@@ -525,7 +525,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                 textView9.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda5
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view3) {
-                        this.f$0.lambda$onCreate$3(view3);
+                        lambda$onCreate$3(view3);
                     }
                 });
             }
@@ -558,7 +558,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                 textView10.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda3
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view3) {
-                        this.f$0.lambda$onCreate$4(view3);
+                        lambda$onCreate$4(view3);
                     }
                 });
             }
@@ -636,8 +636,8 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
         @Override // android.widget.LinearLayout, android.view.View
         protected void onMeasure(int i, int i2) {
             int measuredHeight;
-            int measuredHeight2;
-            int i3;
+            int measuredHeight2 = 0;
+            int i3 = 0;
             if (AlertDialog.this.progressViewStyle == 3) {
                 AlertDialog.this.progressViewContainer.measure(View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(86.0f), BasicMeasure.EXACTLY), View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(86.0f), BasicMeasure.EXACTLY));
                 setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
@@ -750,7 +750,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                 AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$1$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$onMeasure$0();
+                        lambda$onMeasure$0();
                     }
                 });
             }
@@ -789,7 +789,7 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
                     AlertDialog.this.onScrollChangedListener = new ViewTreeObserver.OnScrollChangedListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$1$$ExternalSyntheticLambda0
                         @Override // android.view.ViewTreeObserver.OnScrollChangedListener
                         public final void onScrollChanged() {
-                            this.f$0.lambda$onLayout$1();
+                            lambda$onLayout$1();
                         }
                     };
                     AlertDialog.this.contentScrollView.getViewTreeObserver().addOnScrollChangedListener(AlertDialog.this.onScrollChangedListener);
@@ -913,13 +913,13 @@ public class AlertDialog extends Dialog implements Drawable.Callback {
             builder.setNegativeButton("Stop", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda0
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    this.f$0.lambda$showCancelAlert$5(dialogInterface, i);
+                    lambda$showCancelAlert$5(dialogInterface, i);
                 }
             });
             builder.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: in.sketchub.app.ui.actionbar.AlertDialog$$ExternalSyntheticLambda1
                 @Override // android.content.DialogInterface.OnDismissListener
                 public final void onDismiss(DialogInterface dialogInterface) {
-                    this.f$0.lambda$showCancelAlert$6(dialogInterface);
+                    lambda$showCancelAlert$6(dialogInterface);
                 }
             });
             try {

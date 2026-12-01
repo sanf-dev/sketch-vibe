@@ -1,8 +1,8 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -13,7 +13,7 @@ import in.sketchub.app.ui.models.Project;
 import java.util.ArrayList;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.ViewHolder> {
     private final ArrayList<Project> data;
     boolean loadVisible;
     private RecyclerView recyclerView;
@@ -22,7 +22,7 @@ public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
         this.data = arrayList;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         View progressLayout;
         Context context = viewGroup.getContext();
@@ -35,7 +35,7 @@ public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
         return new ViewHolder(progressLayout);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         if (viewHolder.getItemViewType() == 1 || this.data.isEmpty()) {
             return;
@@ -45,7 +45,7 @@ public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
         projectListCell.getLikesLinear().setVisibility(8);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         if (this.loadVisible) {
             ArrayList<Project> arrayList = this.data;
@@ -57,7 +57,7 @@ public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
         return this.data.size();
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return (i == this.data.size() && this.loadVisible) ? 1 : 0;
     }
@@ -74,7 +74,7 @@ public class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onAttachedToRecyclerView(RecyclerView recyclerView) {
         super.onAttachedToRecyclerView(recyclerView);
         this.recyclerView = recyclerView;

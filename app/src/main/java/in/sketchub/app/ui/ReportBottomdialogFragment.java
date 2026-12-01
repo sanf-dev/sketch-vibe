@@ -77,7 +77,7 @@ public class ReportBottomdialogFragment extends BottomSheetDialogFragment {
         this.btn_continue.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ReportBottomdialogFragment$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                this.f$0.lambda$initialize$0(fragmentActivityRequireActivity, view2);
+                lambda$initialize$0(fragmentActivityRequireActivity, view2);
             }
         });
         if (Build.VERSION.SDK_INT >= 29) {
@@ -184,7 +184,7 @@ public class ReportBottomdialogFragment extends BottomSheetDialogFragment {
         map.put("issued_ID", this.PROJECT_ID);
         AndroidUtilities.hideKeyboard(this.edittext_reason);
         UIMethods.showCustomSnackBar("Thank you for your report. We will investigate it as soon as we can.", activity);
-        SketchubNet.getInstance(activity).post("https://sketchub.in/api/v2/report.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ReportBottomdialogFragment.4
+        SketchubNet.getInstance(activity).post("http://192.168.43.231:8000/api/v2/report.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ReportBottomdialogFragment.4
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str3) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str3);

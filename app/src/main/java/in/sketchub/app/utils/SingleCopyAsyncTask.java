@@ -49,7 +49,7 @@ public class SingleCopyAsyncTask extends AsyncTask<Uri, Integer, String> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // android.os.AsyncTask
     public void onProgressUpdate(Integer... numArr) {
-        super.onProgressUpdate((Object[]) numArr);
+        super.onProgressUpdate(numArr);
         this.callback.onCopyProgressUpdate(numArr[0].intValue());
     }
 
@@ -57,75 +57,50 @@ public class SingleCopyAsyncTask extends AsyncTask<Uri, Integer, String> {
     /* JADX WARN: Code duplicated, block: B:17:0x0052  */
     @Override // android.os.AsyncTask
     public String doInBackground(Uri... uriArr) {
-        File file;
-        int i;
-        long length;
-        File file2 = null;
+        File file = null;
         try {
-            try {
-                Cursor cursor = this.returnCursor;
-                if (cursor == null || !cursor.moveToFirst() || this.mUri.getScheme() == null) {
-                    i = -1;
-                } else {
-                    if (this.mUri.getScheme().equals(FirebaseAnalytics.Param.CONTENT)) {
-                        length = this.returnCursor.getLong(this.returnCursor.getColumnIndex("_size"));
-                    } else if (this.mUri.getScheme().equals("file")) {
-                        length = new File(this.mUri.getPath()).length();
-                    } else {
-                        i = -1;
-                    }
-                    i = (int) length;
+            int size = -1;
+            Cursor cursor = this.returnCursor;
+            if (cursor != null && cursor.moveToFirst() && this.mUri.getScheme() != null) {
+                if (this.mUri.getScheme().equals(FirebaseAnalytics.Param.CONTENT)) {
+                    size = (int) cursor.getLong(cursor.getColumnIndex("_size"));
+                } else if (this.mUri.getScheme().equals("file")) {
+                    size = (int) new File(this.mUri.getPath()).length();
                 }
-                Cursor cursor2 = this.returnCursor;
-                if (cursor2 != null) {
-                    cursor2.close();
-                }
-                this.pathPlusName = this.folder + "/" + getFileName(this.mUri, this.mContext.get());
-                file = new File(this.folder + "/" + getFileName(this.mUri, this.mContext.get()));
-                try {
-                    BufferedInputStream bufferedInputStream = new BufferedInputStream(this.is);
-                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                    byte[] bArr = new byte[1024];
-                    long j = 0;
-                    while (true) {
-                        int i2 = bufferedInputStream.read(bArr);
-                        if (i2 == -1) {
-                            break;
-                        }
-                        if (!isCancelled()) {
-                            j += (long) i2;
-                            if (i != -1) {
-                                try {
-                                    publishProgress(Integer.valueOf((int) ((100 * j) / ((long) i))));
-                                } catch (Exception e) {
-                                    FileLog.e(e);
-                                }
-                            }
-                            fileOutputStream.write(bArr, 0, i2);
-                        }
-                        e = e;
-                        file2 = file;
-                        this.errorReason = e.getMessage();
-                        file = file2;
-                        return file.getAbsolutePath();
-                    }
-                    fileOutputStream.flush();
-                    fileOutputStream.close();
-                } catch (IOException e2) {
-                    e = e2;
-                    file2 = file;
-                }
-            } catch (IOException e3) {
-                e = e3;
             }
-            return file.getAbsolutePath();
-        } catch (Throwable th) {
-            Cursor cursor3 = this.returnCursor;
-            if (cursor3 != null) {
-                cursor3.close();
+            if (cursor != null) {
+                cursor.close();
             }
-            throw th;
+            this.pathPlusName = this.folder + "/" + getFileName(this.mUri, this.mContext.get());
+            file = new File(this.pathPlusName);
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(this.is);
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            byte[] bArr = new byte[1024];
+            long j = 0;
+            while (true) {
+                int read = bufferedInputStream.read(bArr);
+                if (read == -1 || isCancelled()) {
+                    break;
+                }
+                j += (long) read;
+                if (size != -1) {
+                    try {
+                        publishProgress(Integer.valueOf((int) ((100 * j) / ((long) size))));
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
+                }
+                fileOutputStream.write(bArr, 0, read);
+            }
+            fileOutputStream.flush();
+            fileOutputStream.close();
+        } catch (IOException e2) {
+            this.errorReason = e2.getMessage();
         }
+        if (file == null) {
+            return null;
+        }
+        return file.getAbsolutePath();
     }
 
     private String getFileName(Uri uri, Context context) {

@@ -89,7 +89,7 @@ public class DrawerLayoutContainer extends FrameLayout {
             setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: in.sketchub.app.ui.actionbar.DrawerLayoutContainer$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnApplyWindowInsetsListener
                 public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-                    return this.f$0.lambda$new$0(view, windowInsets);
+                    return lambda$new$0(view, windowInsets);
                 }
             });
             setSystemUiVisibility(1280);

@@ -6,9 +6,7 @@ import java.util.UUID;
 public abstract class MaterialAboutItem {
     public String id;
 
-    @Override // 
-    /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public abstract MaterialAboutItem mo161clone();
+    public abstract MaterialAboutItem clone();
 
     public abstract String getDetailString();
 

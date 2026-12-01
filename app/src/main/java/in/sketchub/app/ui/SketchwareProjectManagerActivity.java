@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.documentfile.provider.DocumentFile;
@@ -103,7 +103,7 @@ public class SketchwareProjectManagerActivity extends BaseFragment implements No
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.SketchwareProjectManagerActivity$$ExternalSyntheticLambda1
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$1(context, view, i);
+                lambda$createView$1(context, view, i);
             }
         });
         return this.fragmentView;
@@ -131,7 +131,7 @@ public class SketchwareProjectManagerActivity extends BaseFragment implements No
                 builder.setPositiveButton("SELECT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.SketchwareProjectManagerActivity$1$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
-                        this.f$0.lambda$onItemClick$0(dialogInterface, i2);
+                        lambda$onItemClick$0(dialogInterface, i2);
                     }
                 });
                 SketchwareProjectManagerActivity.this.showDialog(builder.create());
@@ -149,7 +149,7 @@ public class SketchwareProjectManagerActivity extends BaseFragment implements No
         showDialog(new AlertDialog.Builder(context).setTitle("Export project").setMessage("Do you want to export this project?").setPositiveButton("EXPORT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.SketchwareProjectManagerActivity$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
-                this.f$0.lambda$createView$0(context, i, dialogInterface, i2);
+                lambda$createView$0(context, i, dialogInterface, i2);
             }
         }).setNegativeButton("CANCEL", null).create());
     }
@@ -198,15 +198,17 @@ public class SketchwareProjectManagerActivity extends BaseFragment implements No
                     }
 
                     @Override // in.sketchub.app.utils.CallBackTask
-                    public void onCopyPostExecute(final String str, boolean z, String str2) {
-                        if (str.endsWith(".sh")) {
-                            String strReplace = new File(str).getName().replace(".sh", ".zip");
-                            File parentFile = new File(str).getParentFile();
+                    public void onCopyPostExecute(String path0, boolean z, String str2) {
+                        String path = path0;
+                        if (path.endsWith(".sh")) {
+                            String strReplace = new File(path).getName().replace(".sh", ".zip");
+                            File parentFile = new File(path).getParentFile();
                             if (strReplace.endsWith(".sh")) {
-                                new File(str).renameTo(new File(parentFile, strReplace + ".zip"));
+                                new File(path).renameTo(new File(parentFile, strReplace + ".zip"));
                             }
-                            str = str.replace(".sh", ".zip");
+                            path = path.replace(".sh", ".zip");
                         }
+                        final String str = path;
                         if (!str.endsWith(".zip")) {
                             SketchwareProjectManagerActivity.this.showDialog(new AlertDialog.Builder(SketchwareProjectManagerActivity.this.getParentActivity()).setTitle("Incompatible file").setMessage("The file you selected is not compatible with Sketchub's Project Manager.").setPositiveButton("OK", null).create());
                             new File(str).delete();

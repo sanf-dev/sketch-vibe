@@ -15,8 +15,8 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.os.Build;
 import android.os.SystemClock;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -41,6 +41,9 @@ import java.util.ArrayList;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class RecyclerListView extends RecyclerView {
+    public void setGlowColor(int i) {
+    }
+
     private static int[] attributes;
     private static boolean gotAttributes;
     private boolean allowItemsInteractionDuringAnimation;
@@ -171,7 +174,7 @@ public class RecyclerListView extends RecyclerView {
         this.selectorType = 2;
         this.scrollEnabled = true;
         this.observer = new RecyclerView.AdapterDataObserver() { // from class: in.sketchub.app.ui.components.RecyclerListView.1
-            @Override // android.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
             public void onChanged() {
                 RecyclerListView.this.checkIfEmpty(true);
                 RecyclerListView.this.currentFirst = -1;
@@ -181,7 +184,7 @@ public class RecyclerListView extends RecyclerView {
                 RecyclerListView.this.invalidate();
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
             public void onItemRangeInserted(int i, int i2) {
                 RecyclerListView.this.checkIfEmpty(true);
                 if (RecyclerListView.this.pinnedHeader == null || RecyclerListView.this.pinnedHeader.getAlpha() != 0.0f) {
@@ -191,7 +194,7 @@ public class RecyclerListView extends RecyclerView {
                 RecyclerListView.this.invalidateViews();
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.AdapterDataObserver
+            @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
             public void onItemRangeRemoved(int i, int i2) {
                 RecyclerListView.this.checkIfEmpty(true);
             }
@@ -212,7 +215,7 @@ public class RecyclerListView extends RecyclerView {
             FileLog.e(th);
         }
         super.setOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.sketchub.app.ui.components.RecyclerListView.2
-            @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrollStateChanged(RecyclerView recyclerView, int i) {
                 if (i != 0 && RecyclerListView.this.currentChildView != null) {
                     if (RecyclerListView.this.selectChildRunnable != null) {
@@ -240,7 +243,7 @@ public class RecyclerListView extends RecyclerView {
                 RecyclerListView.this.scrollingByUser = i == 1 || i == 2;
             }
 
-            @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 if (RecyclerListView.this.onScrollListener != null) {
                     RecyclerListView.this.onScrollListener.onScrolled(recyclerView, i, i2);
@@ -260,7 +263,7 @@ public class RecyclerListView extends RecyclerView {
         addOnItemTouchListener(new RecyclerListViewItemClickListener(context));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView
+    @Override // androidx.recyclerview.widget.RecyclerView
     public View findChildViewUnder(float f, float f2) {
         int childCount = getChildCount();
         int i = 0;
@@ -357,7 +360,7 @@ public class RecyclerListView extends RecyclerView {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (this.fastScroll != null) {
@@ -367,7 +370,7 @@ public class RecyclerListView extends RecyclerView {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (this.fastScroll != null) {
@@ -732,7 +735,7 @@ public class RecyclerListView extends RecyclerView {
         Runnable runnable2 = new Runnable() { // from class: in.sketchub.app.ui.components.RecyclerListView$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$highlightRowInternal$0();
+                lambda$highlightRowInternal$0();
             }
         };
         this.removeHighlighSelectionRunnable = runnable2;
@@ -757,7 +760,7 @@ public class RecyclerListView extends RecyclerView {
         this.selectorDrawable.setState(StateSet.NOTHING);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (!isEnabled()) {
             return false;
@@ -881,7 +884,7 @@ public class RecyclerListView extends RecyclerView {
         return this.onScrollListener;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView
+    @Override // androidx.recyclerview.widget.RecyclerView
     public void setOnScrollListener(RecyclerView.OnScrollListener onScrollListener) {
         this.onScrollListener = onScrollListener;
     }
@@ -1009,7 +1012,7 @@ public class RecyclerListView extends RecyclerView {
         return iArrOnCreateDrawableState;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView
+    @Override // androidx.recyclerview.widget.RecyclerView
     public void onChildAttachedToWindow(View view) {
         if (getAdapter() instanceof SelectionAdapter) {
             RecyclerView.ViewHolder viewHolderFindContainingViewHolder = findContainingViewHolder(view);
@@ -1042,7 +1045,7 @@ public class RecyclerListView extends RecyclerView {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         FastScroll fastScroll = this.fastScroll;
@@ -1056,7 +1059,7 @@ public class RecyclerListView extends RecyclerView {
         ((ViewGroup) getParent()).addView(this.fastScroll);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView
+    @Override // androidx.recyclerview.widget.RecyclerView
     public void setAdapter(RecyclerView.Adapter adapter) {
         RecyclerView.Adapter adapter2 = getAdapter();
         if (adapter2 != null) {
@@ -1083,7 +1086,7 @@ public class RecyclerListView extends RecyclerView {
         checkIfEmpty(false);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView
+    @Override // androidx.recyclerview.widget.RecyclerView
     public void stopScroll() {
         try {
             super.stopScroll();
@@ -1091,7 +1094,7 @@ public class RecyclerListView extends RecyclerView {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, androidx.core.view.NestedScrollingChild2
+    @Override // androidx.recyclerview.widget.RecyclerView, androidx.core.view.NestedScrollingChild2
     public boolean dispatchNestedPreScroll(int i, int i2, int[] iArr, int[] iArr2, int i3) {
         if (this.longPressCalled) {
             OnItemLongClickListenerExtended onItemLongClickListenerExtended = this.onItemLongClickListenerExtended;
@@ -1138,7 +1141,7 @@ public class RecyclerListView extends RecyclerView {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         View view;
         super.onSizeChanged(i, i2, i3, i4);
@@ -1229,7 +1232,7 @@ public class RecyclerListView extends RecyclerView {
         canvas.restoreToCount(iSave2);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.selectorPosition = -1;
@@ -1276,7 +1279,7 @@ public class RecyclerListView extends RecyclerView {
         return this.fastScrollAnimationRunning;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public void requestLayout() {
         if (this.fastScrollAnimationRunning) {
             return;
@@ -1348,7 +1351,7 @@ public class RecyclerListView extends RecyclerView {
             return isEnabled(getSectionForPosition(adapterPosition), getPositionInSectionForPosition(adapterPosition));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             int i = this.count;
             if (i >= 0) {
@@ -1366,12 +1369,12 @@ public class RecyclerListView extends RecyclerView {
             return getItem(getSectionForPosition(i), getPositionInSectionForPosition(i));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public final int getItemViewType(int i) {
             return getItemViewType(getSectionForPosition(i), getPositionInSectionForPosition(i));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public final void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             onBindViewHolder(getSectionForPosition(i), getPositionInSectionForPosition(i), viewHolder);
         }
@@ -1859,7 +1862,7 @@ public class RecyclerListView extends RecyclerView {
 
     /* JADX INFO: Access modifiers changed from: private */
     class RecyclerListViewItemClickListener implements RecyclerView.OnItemTouchListener {
-        @Override // android.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
         public void onTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
         }
 
@@ -1969,7 +1972,7 @@ public class RecyclerListView extends RecyclerView {
         }
 
         /* JADX WARN: Code duplicated, block: B:99:0x027a  */
-        @Override // android.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
         public boolean onInterceptTouchEvent(RecyclerView recyclerView, MotionEvent motionEvent) {
             View viewFindChildViewUnder;
             int actionMasked = motionEvent.getActionMasked();
@@ -2019,7 +2022,7 @@ public class RecyclerListView extends RecyclerView {
                     RecyclerListView.this.selectChildRunnable = new Runnable() { // from class: in.sketchub.app.ui.components.RecyclerListView$RecyclerListViewItemClickListener$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$onInterceptTouchEvent$0(x3, y3);
+                            lambda$onInterceptTouchEvent$0(x3, y3);
                         }
                     };
                     AndroidUtilities.runOnUIThread(RecyclerListView.this.selectChildRunnable, ViewConfiguration.getTapTimeout());
@@ -2081,7 +2084,7 @@ public class RecyclerListView extends RecyclerView {
             RecyclerListView.this.selectChildRunnable = null;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.OnItemTouchListener
+        @Override // androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
         public void onRequestDisallowInterceptTouchEvent(boolean z) {
             RecyclerListView.this.cancelClickRunnables(true);
         }

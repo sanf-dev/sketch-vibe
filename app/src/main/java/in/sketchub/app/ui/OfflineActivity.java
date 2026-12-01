@@ -37,13 +37,13 @@ public class OfflineActivity extends BaseFragment {
         ((Button) viewInflate.findViewById(R.id.swmanager_button)).setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.OfflineActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         ((Button) viewInflate.findViewById(R.id.reconnect_button)).setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.OfflineActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$1(context, view);
+                lambda$createView$1(context, view);
             }
         });
         themeViews(viewInflate);

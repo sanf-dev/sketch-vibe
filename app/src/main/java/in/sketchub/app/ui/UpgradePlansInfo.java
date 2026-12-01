@@ -91,13 +91,13 @@ public class UpgradePlansInfo extends BaseFragment implements PurchasesUpdatedLi
         this.remove_ads_button.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UpgradePlansInfo$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$initializeLogic$0(view);
+                lambda$initializeLogic$0(view);
             }
         });
         this.vip_subscribe_button.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.UpgradePlansInfo$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$initializeLogic$1(view);
+                lambda$initializeLogic$1(view);
             }
         });
     }
@@ -183,7 +183,7 @@ public class UpgradePlansInfo extends BaseFragment implements PurchasesUpdatedLi
         this.billingClient.querySkuDetailsAsync(builderNewBuilder.build(), new SkuDetailsResponseListener() { // from class: in.sketchub.app.ui.UpgradePlansInfo$$ExternalSyntheticLambda2
             @Override // com.android.billingclient.api.SkuDetailsResponseListener
             public final void onSkuDetailsResponse(BillingResult billingResult, List list) {
-                this.f$0.lambda$getProductDetails$2(billingResult, list);
+                lambda$getProductDetails$2(billingResult, list);
             }
         });
     }
@@ -211,7 +211,7 @@ public class UpgradePlansInfo extends BaseFragment implements PurchasesUpdatedLi
         map.put("password", userConfig.getPassword());
         map.put("purchase_token", str);
         map.put(FirebaseAnalytics.Param.ITEM_NAME, str2);
-        SketchubNet.getInstance(this.activity).post("https://sketchub.in/api/v2/process_iap.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.UpgradePlansInfo.2
+        SketchubNet.getInstance(this.activity).post("http://192.168.43.231:8000/api/v2/process_iap.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.UpgradePlansInfo.2
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onResponse(byte[] bArr) {
                 SketchubNet.RequestListener.CC.$default$onResponse((SketchubNet.RequestListener) this, bArr);

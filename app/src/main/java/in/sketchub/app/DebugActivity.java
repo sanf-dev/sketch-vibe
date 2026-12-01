@@ -75,7 +75,8 @@ public class DebugActivity extends AppCompatActivity {
         this.preferences = getSharedPreferences("mainconfig", 0);
         this.button_submit.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.DebugActivity.1
             @Override // android.view.View.OnClickListener
-            public void onClick(View view) throws Throwable {
+            public void onClick(View view) {
+            try {
                 DebugActivity.this.preferences.edit().remove(Constants.IPC_BUNDLE_KEY_SEND_ERROR).apply();
                 DebugActivity.this._generateUUID();
                 DebugActivity.this._getRam();
@@ -89,8 +90,12 @@ public class DebugActivity extends AppCompatActivity {
                 map.put("sha256", Utilities.sha256());
                 map.put("sketchub_version", BuildVars.VERSION);
                 new AlertDialog(DebugActivity.this, 3).show();
-                SketchubNet.getInstance(DebugActivity.this).post("https://sketchub.in/api/v2/crash_report.php", map, new C00191(), "DebugActivity");
+                SketchubNet.getInstance(DebugActivity.this).post("http://192.168.43.231:8000/api/v2/crash_report.php", map, new C00191(), "DebugActivity");
+            
+            } catch (Throwable th) {
+                throw new RuntimeException(th);
             }
+        }
 
             /* JADX INFO: renamed from: in.sketchub.app.DebugActivity$1$1, reason: invalid class name and collision with other inner class name */
             class C00191 implements SketchubNet.RequestListener {
@@ -118,7 +123,7 @@ public class DebugActivity extends AppCompatActivity {
                             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.DebugActivity$1$1$$ExternalSyntheticLambda0
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    this.f$0.lambda$onResponse$0();
+                                    lambda$onResponse$0();
                                 }
                             }, 250L);
                         } else {

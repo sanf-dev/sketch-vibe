@@ -505,7 +505,7 @@ public class EditTextBoldCursor extends EditText {
         float f;
         int iDp;
         boolean z2;
-        int totalPaddingTop;
+        int totalPaddingTop = 0;
         int extendedPaddingTop = getExtendedPaddingTop();
         this.scrollY = Integer.MAX_VALUE;
         try {
@@ -771,7 +771,7 @@ public class EditTextBoldCursor extends EditText {
             this.floatingToolbarPreDrawListener = new ViewTreeObserver.OnPreDrawListener() { // from class: in.sketchub.app.ui.components.EditTextBoldCursor$$ExternalSyntheticLambda0
                 @Override // android.view.ViewTreeObserver.OnPreDrawListener
                 public final boolean onPreDraw() {
-                    return this.f$0.lambda$startActionMode$0();
+                    return lambda$startActionMode$0();
                 }
             };
             FloatingActionMode floatingActionMode2 = this.floatingActionMode;

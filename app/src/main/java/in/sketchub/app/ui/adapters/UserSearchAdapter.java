@@ -1,7 +1,7 @@
 package in.sketchub.app.ui.adapters;
 
 import android.graphics.drawable.ColorDrawable;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
@@ -24,14 +24,14 @@ public class UserSearchAdapter extends RecyclerListView.SelectionAdapter {
         this.data = arrayList;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         UserNotificationCell userNotificationCell = new UserNotificationCell(viewGroup.getContext());
         userNotificationCell.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
         return new RecyclerListView.Holder(userNotificationCell);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         UserNotificationCell userNotificationCell = (UserNotificationCell) viewHolder.itemView;
         HashMap<String, String> map = this.data.get(i);
@@ -53,7 +53,7 @@ public class UserSearchAdapter extends RecyclerListView.SelectionAdapter {
         userNotificationCell.getSubTextView().setText("User has no bio.");
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.data.size();
     }

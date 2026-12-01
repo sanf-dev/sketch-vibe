@@ -100,37 +100,37 @@ public class LoginActivity extends BaseFragment {
         frameLayout.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$2(context, view);
+                lambda$createView$2(context, view);
             }
         });
         this.textview9.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$3(view);
+                lambda$createView$3(view);
             }
         });
         textView.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$4(view);
+                lambda$createView$4(view);
             }
         });
         textView2.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$5(view);
+                lambda$createView$5(view);
             }
         });
         textView3.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$6(view);
+                lambda$createView$6(view);
             }
         });
         textView4.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$7(view);
+                lambda$createView$7(view);
             }
         });
         return this.fragmentView;
@@ -148,12 +148,12 @@ public class LoginActivity extends BaseFragment {
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle("Disclaimer");
-        builder.setMessage("By continuing, you are confirming that you have read and agreed to our terms and conditions. \nMore information at: https://sketchub.in/terms_conditions.html");
+        builder.setMessage("By continuing, you are confirming that you have read and agreed to our terms and conditions. \nMore information at: http://192.168.43.231:8000/terms_conditions.html");
         builder.setNegativeButton("CANCEL", null);
         builder.setPositiveButton("CONTINUE", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$createView$1(dialogInterface, i);
+                lambda$createView$1(dialogInterface, i);
             }
         });
         showDialog(builder.create());
@@ -165,7 +165,7 @@ public class LoginActivity extends BaseFragment {
         captchaFragment.setOnCaptchaSolvedListener(new CaptchaFragment.OnCaptchaSolvedListener() { // from class: in.sketchub.app.LoginActivity$$ExternalSyntheticLambda7
             @Override // in.sketchub.app.ui.CaptchaFragment.OnCaptchaSolvedListener
             public final void onCaptchaSolved(String str) {
-                this.f$0.lambda$createView$0(str);
+                lambda$createView$0(str);
             }
         });
         presentFragment(captchaFragment);
@@ -200,7 +200,7 @@ public class LoginActivity extends BaseFragment {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createView$6(View view) {
-        openUrl("https://sketchub.in/terms_conditions.html");
+        openUrl("http://192.168.43.231:8000/terms_conditions.html");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -266,14 +266,14 @@ public class LoginActivity extends BaseFragment {
                     AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.LoginActivity$1$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$onResponse$0();
+                            lambda$onResponse$0();
                         }
                     }, 100L);
                 } else if ("ERR_ACCOUNT_NOT_VERIFIED".equals(responseObject.status_code)) {
                     AlertsCreator.showEmailNotVerifiedDialog(LoginActivity.this, new Runnable() { // from class: in.sketchub.app.LoginActivity$1$$ExternalSyntheticLambda1
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$onResponse$1();
+                            lambda$onResponse$1();
                         }
                     });
                 } else {
@@ -294,7 +294,7 @@ public class LoginActivity extends BaseFragment {
             HashMap<String, String> map = new HashMap<>();
             map.put("sha256", Utilities.sha256());
             map.put("email", String.valueOf(LoginActivity.this.et_email.getText()));
-            LoginActivity.this.getConnectionsManager().post("https://sketchub.in/api/v2/resend_verify_email.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.LoginActivity.1.1
+            LoginActivity.this.getConnectionsManager().post("http://192.168.43.231:8000/api/v2/resend_verify_email.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.LoginActivity.1.1
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -335,7 +335,7 @@ public class LoginActivity extends BaseFragment {
         map.put("device_id", string);
         map.put("hcaptcha_response", str);
         map.put("sha256", Utilities.sha256());
-        getConnectionsManager().post("https://sketchub.in/api/v2/create_account.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.LoginActivity.2
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/create_account.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.LoginActivity.2
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str2) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str2);

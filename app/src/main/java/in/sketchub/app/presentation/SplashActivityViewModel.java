@@ -70,7 +70,7 @@ public class SplashActivityViewModel extends AndroidViewModel {
     public boolean isInternetAvailable() {
         System.setProperty("http.keepAlive", "false");
         try {
-            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) new URL("https://sketchub.in").openConnection();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) new URL("http://192.168.43.231:8000").openConnection();
             httpsURLConnection.setRequestProperty("User-Agent", "Android");
             httpsURLConnection.setRequestProperty("Connection", "close");
             httpsURLConnection.setConnectTimeout(1000);

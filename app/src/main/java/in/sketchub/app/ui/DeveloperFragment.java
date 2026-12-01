@@ -7,8 +7,8 @@ import android.content.SharedPreferences;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -106,7 +106,7 @@ public class DeveloperFragment extends BaseFragment implements NotificationCente
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListenerExtended() { // from class: in.sketchub.app.ui.DeveloperFragment$$ExternalSyntheticLambda1
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListenerExtended
             public final void onItemClick(View view, int i, float f, float f2) {
-                this.f$0.lambda$createView$1(context, view, i, f, f2);
+                lambda$createView$1(context, view, i, f, f2);
             }
         });
         frameLayout.addView(this.listView);
@@ -198,7 +198,7 @@ public class DeveloperFragment extends BaseFragment implements NotificationCente
             builder.setPositiveButton("APPLY", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.DeveloperFragment$$ExternalSyntheticLambda0
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i3) {
-                    this.f$0.lambda$createView$0(i, editorEdit, textView, dialogInterface, i3);
+                    lambda$createView$0(i, editorEdit, textView, dialogInterface, i3);
                 }
             });
             showDialog(builder.create());
@@ -343,7 +343,7 @@ public class DeveloperFragment extends BaseFragment implements NotificationCente
             this.mContext = context;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             View headerCell;
             if (i == 1) {
@@ -360,7 +360,7 @@ public class DeveloperFragment extends BaseFragment implements NotificationCente
             return new RecyclerListView.Holder(headerCell);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             int itemViewType = viewHolder.getItemViewType();
             if (itemViewType == 1) {
@@ -442,12 +442,12 @@ public class DeveloperFragment extends BaseFragment implements NotificationCente
             return viewHolder.getItemViewType() != 1;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return DeveloperFragment.this.rowCount;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemViewType(int i) {
             if (i == DeveloperFragment.this.mainHeaderRow || i == DeveloperFragment.this.animationsHeaderRow || i == DeveloperFragment.this.themeHeaderRow || i == DeveloperFragment.this.homepageHeaderRow) {
                 return 1;

@@ -57,9 +57,9 @@ public class BottomSheet extends Dialog {
     protected boolean allowNestedScroll;
     private boolean applyBottomPadding;
     private boolean applyTopPadding;
-    protected ColorDrawable backDrawable;
-    protected int backgroundPaddingLeft;
-    protected int backgroundPaddingTop;
+    public ColorDrawable backDrawable;
+    public int backgroundPaddingLeft;
+    public int backgroundPaddingTop;
     protected int behindKeyboardColor;
     protected String behindKeyboardColorKey;
     private boolean bigTitle;
@@ -67,7 +67,7 @@ public class BottomSheet extends Dialog {
     protected boolean calcMandatoryInsets;
     private boolean canDismissWithSwipe;
     protected ContainerView container;
-    protected ViewGroup containerView;
+    public ViewGroup containerView;
     private float currentPanTranslationY;
     protected AnimatorSet currentSheetAnimation;
     protected int currentSheetAnimationType;
@@ -81,7 +81,7 @@ public class BottomSheet extends Dialog {
     private boolean focusable;
     private boolean fullHeight;
     protected boolean fullWidth;
-    protected boolean isFullscreen;
+    public boolean isFullscreen;
     private int[] itemIcons;
     private final ArrayList<BottomSheetCell> itemViews;
     private CharSequence[] items;
@@ -233,7 +233,7 @@ public class BottomSheet extends Dialog {
             this.container.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: in.sketchub.app.ui.actionbar.BottomSheet$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnApplyWindowInsetsListener
                 public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-                    return this.f$0.lambda$new$0(view, windowInsets);
+                    return lambda$new$0(view, windowInsets);
                 }
             });
             this.container.setSystemUiVisibility(1280);
@@ -539,7 +539,7 @@ public class BottomSheet extends Dialog {
         AnimatorSet animatorSet = new AnimatorSet();
         this.currentSheetAnimation = animatorSet;
         Animator[] animatorArr = new Animator[2];
-        animatorArr[0] = ObjectAnimator.ofFloat(this.containerView, (Property<ViewGroup, Float>) View.TRANSLATION_Y, 0.0f);
+        animatorArr[0] = ObjectAnimator.ofFloat(this.containerView, View.TRANSLATION_Y, 0.0f);
         ColorDrawable colorDrawable = this.backDrawable;
         Property<ColorDrawable, Integer> property = AnimationProperties.COLOR_DRAWABLE_ALPHA;
         int[] iArr = new int[1];
@@ -651,7 +651,7 @@ public class BottomSheet extends Dialog {
         AnimatorSet animatorSet = new AnimatorSet();
         this.currentSheetAnimation = animatorSet;
         ViewGroup viewGroup = this.containerView;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.TRANSLATION_Y, viewGroup.getMeasuredHeight() + AndroidUtilities.dp(10.0f)), ObjectAnimator.ofInt(this.backDrawable, AnimationProperties.COLOR_DRAWABLE_ALPHA, 0));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(viewGroup, View.TRANSLATION_Y, viewGroup.getMeasuredHeight() + AndroidUtilities.dp(10.0f)), ObjectAnimator.ofInt(this.backDrawable, AnimationProperties.COLOR_DRAWABLE_ALPHA, 0));
         this.currentSheetAnimation.setDuration(180L);
         this.currentSheetAnimation.setInterpolator(CubicBezierInterpolator.EASE_OUT);
         this.currentSheetAnimation.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.actionbar.BottomSheet.8
@@ -714,7 +714,7 @@ public class BottomSheet extends Dialog {
             AnimatorSet animatorSet = new AnimatorSet();
             this.currentSheetAnimation = animatorSet;
             ViewGroup viewGroup = this.containerView;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(viewGroup, (Property<ViewGroup, Float>) View.TRANSLATION_Y, viewGroup.getMeasuredHeight() + this.container.keyboardHeight + AndroidUtilities.dp(10.0f)), ObjectAnimator.ofInt(this.backDrawable, AnimationProperties.COLOR_DRAWABLE_ALPHA, 0));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(viewGroup, View.TRANSLATION_Y, viewGroup.getMeasuredHeight() + this.container.keyboardHeight + AndroidUtilities.dp(10.0f)), ObjectAnimator.ofInt(this.backDrawable, AnimationProperties.COLOR_DRAWABLE_ALPHA, 0));
             if (this.useFastDismiss) {
                 float measuredHeight = this.containerView.getMeasuredHeight();
                 this.currentSheetAnimation.setDuration(Math.max(60, (int) (((measuredHeight - this.containerView.getTranslationY()) * 250.0f) / measuredHeight)));
@@ -1364,65 +1364,32 @@ public class BottomSheet extends Dialog {
                             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
                             int measuredWidth2 = childAt.getMeasuredWidth();
                             int measuredHeight2 = childAt.getMeasuredHeight();
-                            int i14 = layoutParams.gravity;
-                            if (i14 == -1) {
-                                i14 = 51;
+                            int gravity2 = layoutParams.gravity;
+                            if (gravity2 == -1) {
+                                gravity2 = 51;
                             }
-                            int i15 = i14 & 7;
-                            int i16 = i14 & 112;
-                            int i17 = i15 & 7;
-                            if (i17 != 1) {
-                                if (i17 == 5) {
-                                    i7 = i6 - measuredWidth2;
-                                    i8 = layoutParams.rightMargin;
-                                } else {
-                                    systemWindowInsetLeft = layoutParams.leftMargin;
-                                }
-                                if (i16 != 16) {
-                                    if (i16 != 80) {
-                                        i9 = (i4 - i2) - measuredHeight2;
-                                        i10 = layoutParams.bottomMargin;
-                                    } else {
-                                        i11 = layoutParams.topMargin;
-                                    }
-                                    if (BottomSheet.this.lastInsets != null && Build.VERSION.SDK_INT >= 21) {
-                                        systemWindowInsetLeft += BottomSheet.this.lastInsets.getSystemWindowInsetLeft();
-                                    }
-                                    childAt.layout(systemWindowInsetLeft, i11, measuredWidth2 + systemWindowInsetLeft, measuredHeight2 + i11);
-                                } else {
-                                    i9 = (((i4 - i2) - measuredHeight2) / 2) + layoutParams.topMargin;
-                                    i10 = layoutParams.bottomMargin;
-                                }
-                                i11 = i9 - i10;
-                                if (BottomSheet.this.lastInsets != null) {
-                                    systemWindowInsetLeft += BottomSheet.this.lastInsets.getSystemWindowInsetLeft();
-                                }
-                                childAt.layout(systemWindowInsetLeft, i11, measuredWidth2 + systemWindowInsetLeft, measuredHeight2 + i11);
+                            int horizontalGravity2 = gravity2 & 7;
+                            int verticalGravity2 = gravity2 & 112;
+                            int clLeft;
+                            if (horizontalGravity2 == 1) {
+                                clLeft = (((i6 - i5) - measuredWidth2) / 2) + layoutParams.leftMargin - layoutParams.rightMargin;
+                            } else if (horizontalGravity2 == 5) {
+                                clLeft = (i6 - measuredWidth2) - layoutParams.rightMargin;
                             } else {
-                                i7 = (((i6 - i5) - measuredWidth2) / 2) + layoutParams.leftMargin;
-                                i8 = layoutParams.rightMargin;
+                                clLeft = layoutParams.leftMargin;
                             }
-                            systemWindowInsetLeft = i7 - i8;
-                            if (i16 != 16) {
-                                if (i16 != 80) {
-                                    i9 = (i4 - i2) - measuredHeight2;
-                                    i10 = layoutParams.bottomMargin;
-                                } else {
-                                    i11 = layoutParams.topMargin;
-                                }
-                                if (BottomSheet.this.lastInsets != null) {
-                                    systemWindowInsetLeft += BottomSheet.this.lastInsets.getSystemWindowInsetLeft();
-                                }
-                                childAt.layout(systemWindowInsetLeft, i11, measuredWidth2 + systemWindowInsetLeft, measuredHeight2 + i11);
+                            int clTop;
+                            if (verticalGravity2 == 16) {
+                                clTop = (((i4 - i2) - measuredHeight2) / 2) + layoutParams.topMargin - layoutParams.bottomMargin;
+                            } else if (verticalGravity2 == 80) {
+                                clTop = ((i4 - i2) - measuredHeight2) - layoutParams.bottomMargin;
                             } else {
-                                i9 = (((i4 - i2) - measuredHeight2) / 2) + layoutParams.topMargin;
-                                i10 = layoutParams.bottomMargin;
+                                clTop = layoutParams.topMargin;
                             }
-                            i11 = i9 - i10;
-                            if (BottomSheet.this.lastInsets != null) {
-                                systemWindowInsetLeft += BottomSheet.this.lastInsets.getSystemWindowInsetLeft();
+                            if (BottomSheet.this.lastInsets != null && Build.VERSION.SDK_INT >= 21) {
+                                clLeft += BottomSheet.this.lastInsets.getSystemWindowInsetLeft();
                             }
-                            childAt.layout(systemWindowInsetLeft, i11, measuredWidth2 + systemWindowInsetLeft, measuredHeight2 + i11);
+                            childAt.layout(clLeft, clTop, measuredWidth2 + clLeft, measuredHeight2 + clTop);
                         }
                     }
                 }

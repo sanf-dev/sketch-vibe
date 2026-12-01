@@ -150,7 +150,7 @@ public class RequestNetworkController {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static /* synthetic */ void lambda$onFailure$0(RequestNetwork.RequestListener requestListener, String str, IOException iOException) {
+        public /* synthetic */ void lambda$onFailure$0(RequestNetwork.RequestListener requestListener, String str, IOException iOException) {
             requestListener.onErrorResponse(str, iOException.getMessage());
         }
 
@@ -162,7 +162,7 @@ public class RequestNetworkController {
             activity.runOnUiThread(new Runnable() { // from class: in.sketchub.app.net.RequestNetworkController$2$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    RequestNetworkController.AnonymousClass2.lambda$onFailure$0(requestListener, str, iOException);
+                    lambda$onFailure$0(requestListener, str, iOException);
                 }
             });
         }
@@ -178,13 +178,13 @@ public class RequestNetworkController {
             activity.runOnUiThread(new Runnable() { // from class: in.sketchub.app.net.RequestNetworkController$2$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    RequestNetworkController.AnonymousClass2.lambda$onResponse$1(response, requestListener, str, strTrim);
+                    lambda$onResponse$1(response, requestListener, str, strTrim);
                 }
             });
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static /* synthetic */ void lambda$onResponse$1(Response response, RequestNetwork.RequestListener requestListener, String str, String str2) {
+        public /* synthetic */ void lambda$onResponse$1(Response response, RequestNetwork.RequestListener requestListener, String str, String str2) {
             Headers headers = response.headers();
             HashMap<String, Object> map = new HashMap<>();
             for (String str3 : headers.names()) {

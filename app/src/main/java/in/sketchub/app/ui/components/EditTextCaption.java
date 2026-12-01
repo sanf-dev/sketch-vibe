@@ -150,18 +150,21 @@ public class EditTextCaption extends EditTextBoldCursor {
         editTextBoldCursor.requestFocus();
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         builder.setView(editTextBoldCursor);
-        final int selectionStart = this.selectionStart;
-        if (selectionStart >= 0 && (selectionEnd = this.selectionEnd) >= 0) {
+        int selStartTmp = this.selectionStart;
+        int selEndTmp = this.selectionEnd;
+        if (selStartTmp >= 0 && selEndTmp >= 0) {
             this.selectionEnd = -1;
             this.selectionStart = -1;
         } else {
-            selectionStart = getSelectionStart();
-            selectionEnd = getSelectionEnd();
+            selStartTmp = getSelectionStart();
+            selEndTmp = getSelectionEnd();
         }
+        final int selStartF = selStartTmp;
+        final int selEndF = selEndTmp;
         builder.setPositiveButton("Okay", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.components.EditTextCaption$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$makeSelectedUrl$0(selectionStart, selectionEnd, editTextBoldCursor, dialogInterface, i);
+                lambda$makeSelectedUrl$0(selStartF, selEndF, editTextBoldCursor, dialogInterface, i);
             }
         });
         builder.setNegativeButton("Cancel", null);

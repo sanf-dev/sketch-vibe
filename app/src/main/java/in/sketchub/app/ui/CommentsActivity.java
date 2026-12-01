@@ -6,10 +6,10 @@ import android.content.DialogInterface;
 import android.content.res.ColorStateList;
 import android.graphics.RectF;
 import android.os.Bundle;
-import android.recyclerview.widget.DefaultItemAnimator;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.LinearSmoothScroller;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearSmoothScroller;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.Editable;
 import android.text.TextPaint;
 import android.text.TextUtils;
@@ -155,7 +155,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.searchRunnable = new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda13
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$new$0();
+                lambda$new$0();
             }
         };
         this.authorUid = 0;
@@ -175,7 +175,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.searchRunnable = new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda13
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$new$0();
+                lambda$new$0();
             }
         };
         this.authorUid = 0;
@@ -298,7 +298,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.listView.setAdapter(this.adapter);
         this.listView.setItemAnimator(new DefaultItemAnimator());
         this.listView.setOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.sketchub.app.ui.CommentsActivity.3
-            @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(@NonNull RecyclerView recyclerView, int i, int i2) {
                 ((BaseFragment) CommentsActivity.this).actionBar.setCastShadows(CommentsActivity.this.layoutManager.findFirstCompletelyVisibleItemPosition() <= 0);
                 ((BaseFragment) CommentsActivity.this).actionBar.invalidate();
@@ -307,13 +307,13 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.listView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnLayoutChangeListener
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                this.f$0.lambda$createView$3(view, i, i2, i3, i4, i5, i6, i7, i8);
+                lambda$createView$3(view, i, i2, i3, i4, i5, i6, i7, i8);
             }
         });
         this.adapter.setOnItemLongClickListener(new CommentsAdapter.OnItemLongClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda7
             @Override // in.sketchub.app.ui.adapters.CommentsAdapter.OnItemLongClickListener
             public final boolean onItemLongClick(RecyclerView.ViewHolder viewHolder, int i) {
-                return this.f$0.lambda$createView$6(context, viewHolder, i);
+                return lambda$createView$6(context, viewHolder, i);
             }
         });
         this.content_view.addView(this.listView, LayoutHelper.createFrame(-1, -1.0f));
@@ -349,7 +349,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.imageview_send.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda3
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$7(view);
+                lambda$createView$7(view);
             }
         });
         LinearLayout linearLayout3 = (LinearLayout) viewInflate.findViewById(R.id.linear_commands);
@@ -372,7 +372,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.commands_listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda9
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$8(arrayList, view, i);
+                lambda$createView$8(arrayList, view, i);
             }
         });
         this.linear_commands.addView(this.commands_listView, LayoutHelper.createLinear(-1, -1));
@@ -383,7 +383,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.mentions_listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda8
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$9(view, i);
+                lambda$createView$9(view, i);
             }
         });
         EmptyTextProgressView emptyTextProgressView = new EmptyTextProgressView(context);
@@ -400,7 +400,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.imageview_commands.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$10(view);
+                lambda$createView$10(view);
             }
         });
         toggleCommands();
@@ -416,7 +416,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         imageView3.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$11(view);
+                lambda$createView$11(view);
             }
         });
         imageView3.setImageTintList(ColorStateList.valueOf(Theme.getColor("imageColor")));
@@ -433,7 +433,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
             this.listView.postDelayed(new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda11
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$createView$2();
+                    lambda$createView$2();
                 }
             }, 100L);
         }
@@ -473,7 +473,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         builder.setItems((CharSequence[]) arrayList.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i3) {
-                this.f$0.lambda$createView$5(map2, map, i2, i, context, dialogInterface, i3);
+                lambda$createView$5(map2, map, i2, i, context, dialogInterface, i3);
             }
         });
         builder.show();
@@ -508,7 +508,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
             this.comments.set(i2, map2);
             this.adapter.update(this.comments);
             this.adapter.notifyItemChanged(i2);
-            getConnectionsManager().post("https://sketchub.in/api/v2/delete_comment.php", map3, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.4
+            getConnectionsManager().post("http://192.168.43.231:8000/api/v2/delete_comment.php", map3, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.4
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -553,7 +553,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
             map2.put("type", String.valueOf(1));
             this.comments.set(i2, map2);
             this.adapter.submitList(this.comments);
-            getConnectionsManager().post("https://sketchub.in/api/v2/post_comment.php", map4, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.6
+            getConnectionsManager().post("http://192.168.43.231:8000/api/v2/post_comment.php", map4, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.6
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -594,7 +594,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         builder.setPositiveButton("REPORT", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface2, int i4) {
-                this.f$0.lambda$createView$4(editTextBoldCursor, map2, dialogInterface2, i4);
+                lambda$createView$4(editTextBoldCursor, map2, dialogInterface2, i4);
             }
         });
         builder.create().show();
@@ -611,7 +611,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         map2.put("report_type", "comment_report");
         map2.put("message", editTextBoldCursor.getText().toString());
         map2.put("issued_ID", String.valueOf(map.get(FacebookAdapter.KEY_ID)));
-        getConnectionsManager().post("https://sketchub.in/api/v2/report.php", map2, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.5
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/report.php", map2, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.5
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -698,12 +698,12 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
             AndroidUtilities.resizeView(linearLayout, linearLayout.getHeight(), 0, new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda12
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$toggleCommands$12();
+                    lambda$toggleCommands$12();
                 }
             }, new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda10
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$toggleCommands$13();
+                    lambda$toggleCommands$13();
                 }
             });
         } else {
@@ -798,7 +798,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         map.put("password", userConfig.getPassword());
         map.put("sha256", Utilities.sha256());
         map.put("project_id", String.valueOf(getArguments().getInt(FacebookAdapter.KEY_ID)));
-        getConnectionsManager().post("https://sketchub.in/api/v2/view_comments.php", map, new AnonymousClass9(), TAG);
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/view_comments.php", map, new AnonymousClass9(), TAG);
     }
 
     /* JADX INFO: renamed from: in.sketchub.app.ui.CommentsActivity$9, reason: invalid class name */
@@ -833,7 +833,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
                         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$9$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.lambda$onResponse$0(arrayList);
+                                lambda$onResponse$0(arrayList);
                             }
                         }, 150L);
                         if (CommentsActivity.this.getArguments().getBoolean("scrollToComment", false)) {
@@ -873,7 +873,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         map.put("sha256", Utilities.sha256());
         map.put("user_name", str);
         map.put("find_relevant", "true");
-        getConnectionsManager().post("https://sketchub.in/api/v3/find_username.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.10
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v3/find_username.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.10
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str2) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str2);
@@ -943,11 +943,11 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
         this.listView.postDelayed(new Runnable() { // from class: in.sketchub.app.ui.CommentsActivity$$ExternalSyntheticLambda14
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$sendMessage$16(size);
+                lambda$sendMessage$16(size);
             }
         }, 180L);
         this.edittext_comment.setText("");
-        getConnectionsManager().post("https://sketchub.in/api/v2/post_comment.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.12
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/post_comment.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CommentsActivity.12
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onResponse(byte[] bArr) {
                 SketchubNet.RequestListener.CC.$default$onResponse((SketchubNet.RequestListener) this, bArr);
@@ -996,7 +996,7 @@ public class CommentsActivity extends BaseFragment implements NotificationCenter
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$sendMessage$16(int i) {
         LinearSmoothScroller linearSmoothScroller = new LinearSmoothScroller(getParentActivity()) { // from class: in.sketchub.app.ui.CommentsActivity.11
-            @Override // android.recyclerview.widget.LinearSmoothScroller
+            @Override // androidx.recyclerview.widget.LinearSmoothScroller
             protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                 return 1500.0f / CommentsActivity.this.listView.computeVerticalScrollRange();
             }

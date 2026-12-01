@@ -40,7 +40,7 @@ public class GsonRequest<T> extends Request<T> {
     @Override // com.android.volley.Request
     protected Response<T> parseNetworkResponse(NetworkResponse networkResponse) {
         try {
-            return Response.success(this.gson.fromJson(new String(networkResponse.data, HttpHeaderParser.parseCharset(networkResponse.headers)), (Class) this.clazz), HttpHeaderParser.parseCacheHeaders(networkResponse));
+            return Response.success(this.gson.fromJson(new String(networkResponse.data, HttpHeaderParser.parseCharset(networkResponse.headers)), this.clazz), HttpHeaderParser.parseCacheHeaders(networkResponse));
         } catch (JsonSyntaxException e) {
             return Response.error(new ParseError(e));
         } catch (UnsupportedEncodingException e2) {

@@ -643,7 +643,7 @@ public class PhotoCropActivity extends BaseFragment {
                         FileLog.e(th);
                     }
                 } catch (Throwable th2) {
-                    th = th2;
+                    FileLog.e(th2);
                 }
             }
             int i3 = this.bitmapX;

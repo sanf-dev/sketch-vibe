@@ -4,8 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -60,7 +60,7 @@ public class CategoriesFragment extends BaseFragment implements NotificationCent
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.CategoriesFragment$$ExternalSyntheticLambda0
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$0(view, i);
+                lambda$createView$0(view, i);
             }
         });
         ((ViewGroup) this.fragmentView).addView(this.listView);
@@ -103,7 +103,7 @@ public class CategoriesFragment extends BaseFragment implements NotificationCent
         map.put("sha256", Utilities.sha256());
         SharedConfig.loadConfig();
         if (SharedConfig.categoryVersion > sharedPreferences.getInt("current_category_version_", 0)) {
-            getConnectionsManager().post("https://sketchub.in/api/v3/get_categories.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CategoriesFragment.1
+            getConnectionsManager().post("http://192.168.43.231:8000/api/v3/get_categories.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.CategoriesFragment.1
                 @Override // in.sketchub.app.net.SketchubNet.RequestListener
                 public /* synthetic */ void onErrorResponse(String str) {
                     SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -182,19 +182,19 @@ public class CategoriesFragment extends BaseFragment implements NotificationCent
             return this.data.get(i).get(str);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             return new RecyclerListView.Holder(new CategoryCell(viewGroup.getContext()));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             CategoryCell categoryCell = (CategoryCell) viewHolder.itemView;
             categoryCell.name.setText(this.data.get(i).get("category_name"));
             Glide.with(categoryCell.getContext()).load(this.data.get(i).get("category_icon")).placeholder(new ColorDrawable(Theme.getColor(Theme.key_windowBackgroundWhitePlacholder))).into(categoryCell.icon);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return this.data.size();
         }

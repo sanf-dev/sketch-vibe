@@ -100,7 +100,7 @@ public class ResetPasswordActivity extends BaseFragment {
         this.mResetButton.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.ResetPasswordActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         linearLayout2.addView(this.mResetButton, LayoutHelper.createLinear(-2, -2, 1, 16, 8, 16, 16));
@@ -128,7 +128,7 @@ public class ResetPasswordActivity extends BaseFragment {
         } else {
             map.put("username", Utilities.encrypt(string));
         }
-        getConnectionsManager().post("https://sketchub.in/api/v2/forgot_password.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ResetPasswordActivity.2
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/forgot_password.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.ResetPasswordActivity.2
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);

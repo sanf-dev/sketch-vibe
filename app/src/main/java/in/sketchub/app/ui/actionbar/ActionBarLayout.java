@@ -578,10 +578,10 @@ public class ActionBarLayout extends FrameLayout {
                         int iMax2 = Math.max((int) ((200.0f / this.containerView.getMeasuredWidth()) * x), 50);
                         LayoutContainer layoutContainer = this.containerView;
                         long j = iMax2;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(layoutContainer, (Property<LayoutContainer, Float>) View.TRANSLATION_X, layoutContainer.getMeasuredWidth()).setDuration(j), ObjectAnimator.ofFloat(this, "innerTranslationX", this.containerView.getMeasuredWidth()).setDuration(j));
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(layoutContainer, View.TRANSLATION_X, layoutContainer.getMeasuredWidth()).setDuration(j), ObjectAnimator.ofFloat(this, "innerTranslationX", this.containerView.getMeasuredWidth()).setDuration(j));
                     } else {
                         long jMax = Math.max((int) ((200.0f / this.containerView.getMeasuredWidth()) * x), 50);
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(this.containerView, (Property<LayoutContainer, Float>) View.TRANSLATION_X, 0.0f).setDuration(jMax), ObjectAnimator.ofFloat(this, "innerTranslationX", 0.0f).setDuration(jMax));
+                        animatorSet.playTogether(ObjectAnimator.ofFloat(this.containerView, View.TRANSLATION_X, 0.0f).setDuration(jMax), ObjectAnimator.ofFloat(this, "innerTranslationX", 0.0f).setDuration(jMax));
                     }
                     Animator customSlideTransition2 = baseFragment.getCustomSlideTransition(false, z, x);
                     if (customSlideTransition2 != null) {
@@ -990,11 +990,11 @@ public class ActionBarLayout extends FrameLayout {
                         }
                     };
                     ArrayList arrayList2 = new ArrayList();
-                    arrayList2.add(ObjectAnimator.ofFloat(this, (Property<ActionBarLayout, Float>) View.ALPHA, 0.0f, 1.0f));
+                    arrayList2.add(ObjectAnimator.ofFloat(this, View.ALPHA, 0.0f, 1.0f));
                     View view3 = this.backgroundView;
                     if (view3 != null) {
                         view3.setVisibility(0);
-                        arrayList2.add(ObjectAnimator.ofFloat(this.backgroundView, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f));
+                        arrayList2.add(ObjectAnimator.ofFloat(this.backgroundView, View.ALPHA, 0.0f, 1.0f));
                     }
                     if (baseFragment2 != null) {
                         baseFragment2.onTransitionAnimationStart(false, false);
@@ -1022,7 +1022,7 @@ public class ActionBarLayout extends FrameLayout {
                 this.onOpenAnimationEndRunnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout$$ExternalSyntheticLambda4
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$presentFragment$1(z4, z5, z, baseFragment3, baseFragment);
+                        lambda$presentFragment$1(z4, z5, z, baseFragment3, baseFragment);
                     }
                 };
                 final boolean z7 = !baseFragment.needDelayOpenAnimation();
@@ -1038,7 +1038,7 @@ public class ActionBarLayout extends FrameLayout {
                 AnimatorSet animatorSetOnCustomTransitionAnimation = !z4 ? baseFragment.onCustomTransitionAnimation(true, new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$presentFragment$2();
+                        lambda$presentFragment$2();
                     }
                 }) : null;
                 if (animatorSetOnCustomTransitionAnimation == null) {
@@ -1244,7 +1244,7 @@ public class ActionBarLayout extends FrameLayout {
             baseFragment2.fragmentView.setLayoutParams(layoutParams);
             presentFragmentInternalRemoveOld(false, baseFragment);
             AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(ObjectAnimator.ofFloat(baseFragment2.fragmentView, (Property<View, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(baseFragment2.fragmentView, (Property<View, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(baseFragment2.fragmentView, View.SCALE_X, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(baseFragment2.fragmentView, View.SCALE_Y, 1.0f, 1.05f, 1.0f));
             animatorSet.setDuration(200L);
             animatorSet.setInterpolator(new CubicBezierInterpolator(0.42d, 0.0d, 0.58d, 1.0d));
             animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout.8
@@ -1294,7 +1294,7 @@ public class ActionBarLayout extends FrameLayout {
             baseFragment2.fragmentView.setLayoutParams(layoutParams);
             presentFragmentInternalRemoveOld(false, baseFragment);
             AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.playTogether(ObjectAnimator.ofFloat(baseFragment2.fragmentView, (Property<View, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(baseFragment2.fragmentView, (Property<View, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(baseFragment2.fragmentView, View.SCALE_X, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(baseFragment2.fragmentView, View.SCALE_Y, 1.0f, 1.05f, 1.0f));
             animatorSet.setDuration(200L);
             animatorSet.setInterpolator(new CubicBezierInterpolator(0.42d, 0.0d, 0.58d, 1.0d));
             animatorSet.addListener(new AnimatorListenerAdapter() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout.9
@@ -1410,14 +1410,14 @@ public class ActionBarLayout extends FrameLayout {
                 this.onCloseAnimationEndRunnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout$$ExternalSyntheticLambda3
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.lambda$closeLastFragment$3(baseFragment2, baseFragment);
+                        lambda$closeLastFragment$3(baseFragment2, baseFragment);
                     }
                 };
                 if (!this.inPreviewMode && !this.transitionAnimationPreviewMode) {
                     animatorSetOnCustomTransitionAnimation = baseFragment2.onCustomTransitionAnimation(false, new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.lambda$closeLastFragment$4();
+                            lambda$closeLastFragment$4();
                         }
                     });
                 }
@@ -1455,14 +1455,14 @@ public class ActionBarLayout extends FrameLayout {
             this.onCloseAnimationEndRunnable = new Runnable() { // from class: in.sketchub.app.ui.actionbar.ActionBarLayout$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$closeLastFragment$5(baseFragment2);
+                    lambda$closeLastFragment$5(baseFragment2);
                 }
             };
             ArrayList arrayList3 = new ArrayList();
-            arrayList3.add(ObjectAnimator.ofFloat(this, (Property<ActionBarLayout, Float>) View.ALPHA, 1.0f, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(this, View.ALPHA, 1.0f, 0.0f));
             View view = this.backgroundView;
             if (view != null) {
-                arrayList3.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 1.0f, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(view, View.ALPHA, 1.0f, 0.0f));
             }
             AnimatorSet animatorSet = new AnimatorSet();
             this.currentAnimation = animatorSet;
@@ -1692,7 +1692,7 @@ public class ActionBarLayout extends FrameLayout {
     }
 
     public void animateThemedValues(Theme.ThemeInfo themeInfo, int i, boolean z, boolean z2) {
-        BaseFragment lastFragment;
+        BaseFragment lastFragment = null;
         if (this.transitionAnimationInProgress || this.startedTracking) {
             this.animateThemeAfterAnimation = true;
             this.animateSetThemeAfterAnimation = themeInfo;
@@ -1707,6 +1707,7 @@ public class ActionBarLayout extends FrameLayout {
         }
         boolean z3 = false;
         for (int i2 = 0; i2 < 2; i2++) {
+            lastFragment = null;
             if (i2 == 0) {
                 lastFragment = getLastFragment();
             } else {

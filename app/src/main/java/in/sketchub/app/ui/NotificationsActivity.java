@@ -4,8 +4,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -87,7 +87,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         this.listView_user.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.NotificationsActivity$$ExternalSyntheticLambda4
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$0(view, i);
+                lambda$createView$0(view, i);
             }
         });
         SwipeRefreshLayout swipeRefreshLayout = new SwipeRefreshLayout(context);
@@ -96,7 +96,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         this.refreshLayout_user.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() { // from class: in.sketchub.app.ui.NotificationsActivity$$ExternalSyntheticLambda2
             @Override // androidx.swiperefreshlayout.widget.SwipeRefreshLayout.OnRefreshListener
             public final void onRefresh() {
-                this.f$0.refreshUserNotifications();
+                refreshUserNotifications();
             }
         });
         this.linear_root = (LinearLayout) this.inflatedView.findViewById(R.id.linear_root);
@@ -106,13 +106,13 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         this.image_clear.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.NotificationsActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$2(context, view);
+                lambda$createView$2(context, view);
             }
         });
         ((TextView) this.inflatedView.findViewById(R.id.textview1)).setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         HashMap<String, String> map = new HashMap<>();
         map.put("sha256", Utilities.sha256());
-        SketchubNet.getInstance(context).post("https://sketchub.in/api/v3/get_news.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.1
+        SketchubNet.getInstance(context).post("http://192.168.43.231:8000/api/v3/get_news.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.1
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -171,7 +171,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         builder.setPositiveButton("CONTINUE", new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.NotificationsActivity$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f$0.lambda$createView$1(dialogInterface, i);
+                lambda$createView$1(dialogInterface, i);
             }
         });
         showDialog(builder.create());
@@ -188,7 +188,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         map.put("sha256", Utilities.sha256());
         map.put("email", getUserConfig().getEmail());
         map.put("password", getUserConfig().getPassword());
-        getConnectionsManager().post("https://sketchub.in/api/v2/get_notification_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.2
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/get_notification_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.2
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -245,7 +245,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         map.put("email", getUserConfig().getEmail());
         map.put("password", getUserConfig().getPassword());
         map.put("sha256", Utilities.sha256());
-        getConnectionsManager().post("https://sketchub.in/api/v2/clear_notification_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.3
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v2/clear_notification_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.NotificationsActivity.3
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -303,7 +303,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
         ThemeDescription.ThemeDescriptionDelegate themeDescriptionDelegate = new ThemeDescription.ThemeDescriptionDelegate() { // from class: in.sketchub.app.ui.NotificationsActivity$$ExternalSyntheticLambda3
             @Override // in.sketchub.app.ui.actionbar.ThemeDescription.ThemeDescriptionDelegate
             public final void didSetColor() {
-                this.f$0.lambda$getThemeDescriptions$3();
+                lambda$getThemeDescriptions$3();
             }
         };
         ArrayList<ThemeDescription> arrayList = new ArrayList<>();
@@ -333,19 +333,19 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
             this.context = context;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             NotificationCell notificationCell = new NotificationCell(this.context);
             notificationCell.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
             return new RecyclerListView.Holder(notificationCell);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             ((NotificationCell) viewHolder.itemView).bind(this.data.get(i));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return this.data.size();
         }
@@ -363,7 +363,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
             this.data = arrayList;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         @NonNull
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             UserNotificationCell userNotificationCell = new UserNotificationCell(viewGroup.getContext());
@@ -371,7 +371,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
             return new RecyclerListView.Holder(userNotificationCell);
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             try {
                 ((UserNotificationCell) viewHolder.itemView).setData(((UserNotif) new Gson().fromJson(this.data.get(i).get("json_data"), UserNotif.class)).data);
@@ -380,7 +380,7 @@ public class NotificationsActivity extends BaseFragment implements NotificationC
             }
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             ArrayList<HashMap<String, String>> arrayList = this.data;
             if (arrayList == null || arrayList.isEmpty()) {

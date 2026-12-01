@@ -1,8 +1,8 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.DiffUtil;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Objects;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
+public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHolder> {
     public static final int TYPE_COMMAND = 4;
     public static final int TYPE_COMMAND_OWNER = 3;
     public static final int TYPE_EMPTY = -2;
@@ -51,17 +51,17 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
 
     public void submitList(final List<HashMap<String, String>> list) {
         DiffUtil.DiffResult diffResultCalculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() { // from class: in.sketchub.app.ui.adapters.CommentsAdapter.1
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public int getOldListSize() {
                 return CommentsAdapter.this.mData.size();
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public int getNewListSize() {
                 return list.size();
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public boolean areItemsTheSame(int i, int i2) {
                 HashMap map = (HashMap) CommentsAdapter.this.mData.get(i);
                 HashMap map2 = (HashMap) list.get(i2);
@@ -71,7 +71,7 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
                 return Objects.equals(map.get("uid"), map2.get("uid"));
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public boolean areContentsTheSame(int i, int i2) {
                 HashMap map = (HashMap) CommentsAdapter.this.mData.get(i);
                 HashMap map2 = (HashMap) list.get(i2);
@@ -90,7 +90,7 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
         this.listener = onItemLongClickListener;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         if (i == 4) {
@@ -110,7 +110,7 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
         commentCell.setOnLongClickListener(new View.OnLongClickListener() { // from class: in.sketchub.app.ui.adapters.CommentsAdapter$$ExternalSyntheticLambda0
             @Override // android.view.View.OnLongClickListener
             public final boolean onLongClick(View view) {
-                return this.f$0.lambda$onCreateViewHolder$0(viewHolder, view);
+                return lambda$onCreateViewHolder$0(viewHolder, view);
             }
         });
         return viewHolder;
@@ -126,7 +126,7 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
         return onItemLongClickListener.onItemLongClick(viewHolder, adapterPosition);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         String str;
         String str2;
@@ -155,12 +155,12 @@ public class CommentsAdapter extends RecyclerView.Adapter<ViewHolder> {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.mData.size();
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         String str;
         List<HashMap<String, String>> list = this.mData;

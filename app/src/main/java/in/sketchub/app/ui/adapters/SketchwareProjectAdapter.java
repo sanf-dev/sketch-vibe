@@ -1,7 +1,7 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 import in.sketchub.app.ui.cells.SketchwareProjectCell;
 import in.sketchub.app.ui.components.RecyclerListView;
@@ -23,17 +23,17 @@ public class SketchwareProjectAdapter extends RecyclerListView.SelectionAdapter 
         this.data = arrayList;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return new RecyclerListView.Holder(new SketchwareProjectCell(this.context));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
         ((SketchwareProjectCell) viewHolder.itemView).bind(this.data.get(i));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.data.size();
     }

@@ -1,8 +1,8 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.DiffUtil;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.RecyclerView;
 import android.text.TextUtils;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -22,24 +22,24 @@ import java.util.Objects;
 public class JavaCodesAdapter extends RecyclerListView.SelectionAdapter {
     List<JavaCode> mData = new ArrayList();
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
         return i == 0 ? 20 : 0;
     }
 
     public void submitList(final List<JavaCode> list) {
         DiffUtil.DiffResult diffResultCalculateDiff = DiffUtil.calculateDiff(new DiffUtil.Callback() { // from class: in.sketchub.app.ui.adapters.JavaCodesAdapter.1
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public int getOldListSize() {
                 return JavaCodesAdapter.this.mData.size();
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public int getNewListSize() {
                 return list.size();
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public boolean areItemsTheSame(int i, int i2) {
                 JavaCode javaCode = JavaCodesAdapter.this.mData.get(i);
                 JavaCode javaCode2 = (JavaCode) list.get(i2);
@@ -49,7 +49,7 @@ public class JavaCodesAdapter extends RecyclerListView.SelectionAdapter {
                 return Objects.equals(javaCode.title, javaCode2.title);
             }
 
-            @Override // android.recyclerview.widget.DiffUtil.Callback
+            @Override // androidx.recyclerview.widget.DiffUtil.Callback
             public boolean areContentsTheSame(int i, int i2) {
                 JavaCode javaCode = JavaCodesAdapter.this.mData.get(i);
                 JavaCode javaCode2 = (JavaCode) list.get(i2);
@@ -69,7 +69,7 @@ public class JavaCodesAdapter extends RecyclerListView.SelectionAdapter {
         return viewHolder.getItemViewType() != 20;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         if (i == 20) {
@@ -78,7 +78,7 @@ public class JavaCodesAdapter extends RecyclerListView.SelectionAdapter {
         return new RecyclerListView.Holder(new TextDetailSettingsCell(viewGroup.getContext()));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
         if (viewHolder.getItemViewType() == 20) {
             return;
@@ -91,7 +91,7 @@ public class JavaCodesAdapter extends RecyclerListView.SelectionAdapter {
         }
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.mData.size() + 1;
     }

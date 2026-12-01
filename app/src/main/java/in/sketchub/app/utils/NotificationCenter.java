@@ -186,7 +186,7 @@ public class NotificationCenter {
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.utils.NotificationCenter$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$checkForExpiredNotifications$0();
+                    lambda$checkForExpiredNotifications$0();
                 }
             }, Math.max(17L, 1017 - (jElapsedRealtime - jMin)));
         }

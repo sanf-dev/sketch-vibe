@@ -108,7 +108,7 @@ public class CommentCell extends FrameLayout {
         View.OnClickListener onClickListener = new View.OnClickListener() { // from class: in.sketchub.app.ui.cells.CommentCell$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$setData$0(map, view);
+                lambda$setData$0(map, view);
             }
         };
         this.imageview_profile.setOnClickListener(onClickListener);

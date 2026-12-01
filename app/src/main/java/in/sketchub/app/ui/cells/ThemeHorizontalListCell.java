@@ -9,8 +9,8 @@ import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.net.Uri;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.transition.TransitionManager;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -61,7 +61,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         this.parentFragment = baseFragment;
         getThemes();
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(context) { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell.1
-            @Override // android.recyclerview.widget.LinearLayoutManager, android.recyclerview.widget.RecyclerView.LayoutManager
+            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
             public boolean supportsPredictiveItemAnimations() {
                 return false;
             }
@@ -77,13 +77,13 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda4
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$new$3(context, baseFragment, view, i);
+                lambda$new$3(context, baseFragment, view, i);
             }
         });
         setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListener() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda5
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemLongClickListener
             public final boolean onItemClick(View view, int i) {
-                return this.f$0.lambda$new$5(context, view, i);
+                return lambda$new$5(context, view, i);
             }
         });
     }
@@ -95,7 +95,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
             builder.setItems(new CharSequence[]{"Add new", "Import theme"}, new int[]{R.drawable.gmd_add_circle, R.drawable.ic_upload}, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda1
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i2) {
-                    this.f$0.lambda$new$2(context, baseFragment, dialogInterface, i2);
+                    lambda$new$2(context, baseFragment, dialogInterface, i2);
                 }
             });
             builder.create().show();
@@ -149,7 +149,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
             alertDialogCreate.getButton(-1).setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda3
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.lambda$new$1(textInputLayout2, textInputEditText2, textInputEditText, textCheckCell, alertDialogCreate, view);
+                    lambda$new$1(textInputLayout2, textInputEditText2, textInputEditText, textCheckCell, alertDialogCreate, view);
                 }
             });
             return;
@@ -187,7 +187,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         builder.setItems(charSequenceArr, new DialogInterface.OnClickListener() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda0
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i2) {
-                this.f$0.lambda$new$4(i, dialogInterface, i2);
+                lambda$new$4(i, dialogInterface, i2);
             }
         });
         builder.create().show();
@@ -205,7 +205,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         }
     }
 
-    @Override // in.sketchub.app.ui.components.RecyclerListView, android.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // in.sketchub.app.ui.components.RecyclerListView, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         NotificationCenter.getInstance().addObserver(this, NotificationCenter.didSelectFile);
@@ -213,7 +213,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         NotificationCenter.getInstance().addObserver(this, NotificationCenter.didChangeTheme);
     }
 
-    @Override // in.sketchub.app.ui.components.RecyclerListView, android.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // in.sketchub.app.ui.components.RecyclerListView, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         NotificationCenter.getInstance().removeObserver(this, NotificationCenter.didSelectFile);
@@ -304,7 +304,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.cells.ThemeHorizontalListCell$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$createTheme$7();
+                lambda$createTheme$7();
             }
         }, 500L);
     }
@@ -413,7 +413,7 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
             this.mContext = context;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
             if (i == 1) {
                 return new RecyclerListView.Holder(new InnerThemeView(this.mContext));
@@ -421,19 +421,19 @@ public class ThemeHorizontalListCell extends RecyclerListView implements Notific
             return new RecyclerListView.Holder(ThemeHorizontalListCell.this.new AddView(this.mContext));
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
             if (viewHolder.getItemViewType() == 1) {
                 ((InnerThemeView) viewHolder.itemView).setTheme((Theme.ThemeInfo) ThemeHorizontalListCell.this.themes.get(i));
             }
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemCount() {
             return ThemeHorizontalListCell.this.themes.size() + 1;
         }
 
-        @Override // android.recyclerview.widget.RecyclerView.Adapter
+        @Override // androidx.recyclerview.widget.RecyclerView.Adapter
         public int getItemViewType(int i) {
             return i == ThemeHorizontalListCell.this.themes.size() ? 0 : 1;
         }

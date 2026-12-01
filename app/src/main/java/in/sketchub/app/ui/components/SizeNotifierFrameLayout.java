@@ -118,7 +118,7 @@ public class SizeNotifierFrameLayout extends FrameLayout {
             post(new Runnable() { // from class: in.sketchub.app.ui.components.SizeNotifierFrameLayout$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$notifyHeightChanged$0(z);
+                    lambda$notifyHeightChanged$0(z);
                 }
             });
         }

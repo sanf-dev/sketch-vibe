@@ -76,7 +76,7 @@ public class EllipsizeSpanAnimator {
         valueAnimatorOfInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: in.sketchub.app.ui.components.EllipsizeSpanAnimator$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                this.f$0.lambda$createEllipsizeAnimator$0(textAlphaSpan, valueAnimator);
+                lambda$createEllipsizeAnimator$0(textAlphaSpan, valueAnimator);
             }
         });
         valueAnimatorOfInt.setDuration(i4);

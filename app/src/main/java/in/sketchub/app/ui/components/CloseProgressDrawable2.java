@@ -70,13 +70,6 @@ public class CloseProgressDrawable2 extends Drawable {
     /* JADX WARN: Code duplicated, block: B:80:0x0171  */
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
         long jCurrentTimeMillis = System.currentTimeMillis();
         long j = this.lastFrameTime;
         if (j != 0) {
@@ -97,79 +90,42 @@ public class CloseProgressDrawable2 extends Drawable {
         canvas.translate(getIntrinsicWidth() / 2, getIntrinsicHeight() / 2);
         canvas.rotate(-45.0f);
         float f9 = this.angle;
-        if (f9 < 0.0f || f9 >= 90.0f) {
-            if (f9 < 90.0f || f9 >= 180.0f) {
-                if (f9 < 180.0f || f9 >= 270.0f) {
-                    if (f9 >= 270.0f && f9 < 360.0f) {
-                        f4 = (f9 - 270.0f) / 90.0f;
-                    } else if (f9 < 360.0f || f9 >= 450.0f) {
-                        if (f9 >= 450.0f && f9 < 540.0f) {
-                            f = (f9 - 450.0f) / 90.0f;
-                            f3 = 0.0f;
-                        } else if (f9 >= 540.0f && f9 < 630.0f) {
-                            f3 = (f9 - 540.0f) / 90.0f;
-                            f = 1.0f;
-                        } else if (f9 < 630.0f || f9 >= 720.0f) {
-                            f = 1.0f;
-                        } else {
-                            f2 = (f9 - 630.0f) / 90.0f;
-                            f = 1.0f;
-                            f3 = 1.0f;
-                        }
-                        f2 = 0.0f;
-                    } else {
-                        f4 = 1.0f - ((f9 - 360.0f) / 90.0f);
-                    }
-                    f5 = f4;
-                    f = 0.0f;
-                    f3 = 0.0f;
-                    f2 = 0.0f;
-                } else {
-                    f2 = 1.0f - ((f9 - 180.0f) / 90.0f);
-                    f = 0.0f;
-                    f3 = 0.0f;
-                }
-                f5 = 0.0f;
-            } else {
-                f3 = 1.0f - ((f9 - 90.0f) / 90.0f);
-                f = 0.0f;
-                f2 = 1.0f;
-                f5 = 0.0f;
-            }
-            if (f != 0.0f) {
-                canvas.drawLine(0.0f, 0.0f, 0.0f, this.side * f, this.paint);
-            }
-            if (f3 != 0.0f) {
-                canvas.drawLine((-this.side) * f3, 0.0f, 0.0f, 0.0f, this.paint);
-            }
-            if (f2 != 0.0f) {
-                canvas.drawLine(0.0f, (-this.side) * f2, 0.0f, 0.0f, this.paint);
-            }
-            if (f5 != 1.0f) {
-                int i = this.side;
-                canvas.drawLine(i * f5, 0.0f, i, 0.0f, this.paint);
-            }
-            canvas.restore();
-            int iCenterX = getBounds().centerX();
-            int iCenterY = getBounds().centerY();
-            RectF rectF = this.rect;
-            int i2 = this.side;
-            rectF.set(iCenterX - i2, iCenterY - i2, iCenterX + i2, iCenterY + i2);
-            RectF rectF2 = this.rect;
-            f6 = this.angle;
-            float f10 = (f6 >= 360.0f ? f6 - 360.0f : 0.0f) - 45.0f;
-            if (f6 < 360.0f) {
-                f7 = f6;
-            } else {
-                f7 = 720.0f - f6;
-            }
-            canvas.drawArc(rectF2, f10, f7, false, this.paint);
-            this.lastFrameTime = jCurrentTimeMillis;
+        float f = 1.0f;
+        float f2 = 1.0f;
+        float f3 = 1.0f;
+        float f5 = 0.0f;
+        if (f9 >= 0.0f && f9 < 90.0f) {
+            f = 1.0f - (f9 / 90.0f);
+        } else if (f9 >= 90.0f && f9 < 180.0f) {
+            f = 0.0f;
+            f3 = 1.0f - ((f9 - 90.0f) / 90.0f);
+        } else if (f9 >= 180.0f && f9 < 270.0f) {
+            f = 0.0f;
+            f3 = 0.0f;
+            f2 = 1.0f - ((f9 - 180.0f) / 90.0f);
+        } else if (f9 >= 270.0f && f9 < 360.0f) {
+            f = 0.0f;
+            f3 = 0.0f;
+            f2 = 0.0f;
+            f5 = (f9 - 270.0f) / 90.0f;
+        } else if (f9 >= 360.0f && f9 < 450.0f) {
+            f = 0.0f;
+            f3 = 0.0f;
+            f2 = 0.0f;
+            f5 = 1.0f - ((f9 - 360.0f) / 90.0f);
+        } else if (f9 >= 450.0f && f9 < 540.0f) {
+            f = (f9 - 450.0f) / 90.0f;
+            f3 = 0.0f;
+            f2 = 0.0f;
+        } else if (f9 >= 540.0f && f9 < 630.0f) {
+            f = 1.0f;
+            f3 = (f9 - 540.0f) / 90.0f;
+            f2 = 0.0f;
+        } else if (f9 >= 630.0f && f9 < 720.0f) {
+            f = 1.0f;
+            f3 = 1.0f;
+            f2 = (f9 - 630.0f) / 90.0f;
         }
-        f = 1.0f - (f9 / 90.0f);
-        f3 = 1.0f;
-        f2 = 1.0f;
-        f5 = 0.0f;
         if (f != 0.0f) {
             canvas.drawLine(0.0f, 0.0f, 0.0f, this.side * f, this.paint);
         }
@@ -180,24 +136,19 @@ public class CloseProgressDrawable2 extends Drawable {
             canvas.drawLine(0.0f, (-this.side) * f2, 0.0f, 0.0f, this.paint);
         }
         if (f5 != 1.0f) {
-            int i3 = this.side;
-            canvas.drawLine(i3 * f5, 0.0f, i3, 0.0f, this.paint);
+            int i = this.side;
+            canvas.drawLine(i * f5, 0.0f, i, 0.0f, this.paint);
         }
         canvas.restore();
-        int iCenterX2 = getBounds().centerX();
-        int iCenterY2 = getBounds().centerY();
-        RectF rectF3 = this.rect;
-        int i4 = this.side;
-        rectF3.set(iCenterX2 - i4, iCenterY2 - i4, iCenterX2 + i4, iCenterY2 + i4);
-        RectF rectF4 = this.rect;
-        f6 = this.angle;
-        float f11 = (f6 >= 360.0f ? f6 - 360.0f : 0.0f) - 45.0f;
-        if (f6 < 360.0f) {
-            f7 = f6;
-        } else {
-            f7 = 720.0f - f6;
-        }
-        canvas.drawArc(rectF4, f11, f7, false, this.paint);
+        int iCenterX = getBounds().centerX();
+        int iCenterY = getBounds().centerY();
+        RectF rectF = this.rect;
+        int i2 = this.side;
+        rectF.set(iCenterX - i2, iCenterY - i2, iCenterX + i2, iCenterY + i2);
+        float f6 = this.angle;
+        float f10 = (f6 >= 360.0f ? f6 - 360.0f : 0.0f) - 45.0f;
+        float f7 = f6 < 360.0f ? f6 : 720.0f - f6;
+        canvas.drawArc(rectF, f10, f7, false, this.paint);
         this.lastFrameTime = jCurrentTimeMillis;
     }
 

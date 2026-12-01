@@ -7,8 +7,8 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.recyclerview.widget.LinearLayoutManager;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Property;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -126,7 +126,7 @@ public class SearchActivity extends BaseFragment {
         this.edittext_search = editText;
         editText.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         this.layoutManager = new LinearLayoutManager(context) { // from class: in.sketchub.app.ui.SearchActivity.2
-            @Override // android.recyclerview.widget.LinearLayoutManager, android.recyclerview.widget.RecyclerView.LayoutManager
+            @Override // androidx.recyclerview.widget.LinearLayoutManager, androidx.recyclerview.widget.RecyclerView.LayoutManager
             public boolean supportsPredictiveItemAnimations() {
                 return false;
             }
@@ -139,7 +139,7 @@ public class SearchActivity extends BaseFragment {
         this.img_back.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$0(view);
+                lambda$createView$0(view);
             }
         });
         ImageView imageView2 = (ImageView) this.root.findViewById(R.id.img_search);
@@ -161,11 +161,11 @@ public class SearchActivity extends BaseFragment {
         this.edittext_search.post(new Runnable() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$createView$1();
+                lambda$createView$1();
             }
         });
         this.listView.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: in.sketchub.app.ui.SearchActivity.3
-            @Override // android.recyclerview.widget.RecyclerView.OnScrollListener
+            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 super.onScrolled(recyclerView, i, i2);
                 int itemCount = SearchActivity.this.layoutManager.getItemCount();
@@ -186,7 +186,7 @@ public class SearchActivity extends BaseFragment {
         this.listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda4
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$2(view, i);
+                lambda$createView$2(view, i);
             }
         });
         this.listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() { // from class: in.sketchub.app.ui.SearchActivity.4
@@ -224,7 +224,7 @@ public class SearchActivity extends BaseFragment {
         this.listView_users.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda5
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$3(view, i);
+                lambda$createView$3(view, i);
             }
         });
         this.linear_main.addView(this.listView_users, LayoutHelper.createFrame(-1, -1.0f));
@@ -235,19 +235,19 @@ public class SearchActivity extends BaseFragment {
         this.img_search.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$4(view);
+                lambda$createView$4(view);
             }
         });
         this.img_filter.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda2
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.lambda$createView$5(view);
+                lambda$createView$5(view);
             }
         });
         this.chip_filters.setOnCheckedChangeListener(new ChipGroup.OnCheckedChangeListener() { // from class: in.sketchub.app.ui.SearchActivity$$ExternalSyntheticLambda3
             @Override // com.google.android.material.chip.ChipGroup.OnCheckedChangeListener
             public final void onCheckedChanged(ChipGroup chipGroup2, int i) {
-                this.f$0.lambda$createView$6(chipGroup2, i);
+                lambda$createView$6(chipGroup2, i);
             }
         });
         this.edittext_search.setOnEditorActionListener(new TextView.OnEditorActionListener() { // from class: in.sketchub.app.ui.SearchActivity.5
@@ -346,7 +346,7 @@ public class SearchActivity extends BaseFragment {
         HashMap<String, String> map = new HashMap<>();
         map.put("sha256", Utilities.sha256());
         map.put("search_keywords", this.edittext_search.getText().toString());
-        getConnectionsManager().post("https://sketchub.in/api/v3/search_user.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.SearchActivity.6
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v3/search_user.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.SearchActivity.6
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);
@@ -476,7 +476,7 @@ public class SearchActivity extends BaseFragment {
         map.put("show_apk", String.valueOf(false));
         map.put("page_number", String.valueOf(i));
         map.put("search_keywords", this.edittext_search.getText().toString());
-        SketchubNet.getInstance(getParentActivity()).post("https://sketchub.in/api/v3/get_project_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.SearchActivity.8
+        SketchubNet.getInstance(getParentActivity()).post("http://192.168.43.231:8000/api/v3/get_project_list.php", map, new SketchubNet.RequestListener() { // from class: in.sketchub.app.ui.SearchActivity.8
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
             public /* synthetic */ void onErrorResponse(String str) {
                 SketchubNet.RequestListener.CC.$default$onErrorResponse(this, str);

@@ -86,7 +86,7 @@ public class AboutFragment extends MaterialAboutFragment {
         this.loadingCell.toggle(true);
         HashMap<String, String> map = new HashMap<>();
         map.put("sha256", Utilities.sha256());
-        getConnectionsManager().post("https://sketchub.in/api/v3/get_meta_data.php", map, new AnonymousClass2(), TAG);
+        getConnectionsManager().post("http://192.168.43.231:8000/api/v3/get_meta_data.php", map, new AnonymousClass2(), TAG);
     }
 
     /* JADX INFO: renamed from: in.sketchub.app.ui.AboutFragment$2, reason: invalid class name */
@@ -122,7 +122,7 @@ public class AboutFragment extends MaterialAboutFragment {
                 MaterialAboutCard.Builder builderAddItem = new MaterialAboutCard.Builder().cardColor(Theme.getColor(Theme.key_windowBackgroundWhite)).title("About the app").titleColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText)).addItem(ConvenienceBuilder.createAppTitleItem(parentActivity)).addItem(ConvenienceBuilder.createSimpleDimText(aboutResponse.app_description)).addItem(ConvenienceBuilder.createVersionActionItem(parentActivity, drawable, "Version", true)).addItem(new MaterialAboutActionItem.Builder().icon(drawable4).text("Change log").subText("View change log").setOnClickAction(new MaterialAboutItemOnClickAction() { // from class: in.sketchub.app.ui.AboutFragment$2$$ExternalSyntheticLambda0
                     @Override // in.sketchub.app.ui.fragment.about.items.MaterialAboutItemOnClickAction
                     public final void onClick() {
-                        this.f$0.lambda$onResponse$0(parentActivity, aboutResponse);
+                        lambda$onResponse$0(parentActivity, aboutResponse);
                     }
                 }).build()).addItem(ConvenienceBuilder.createEmailItem(parentActivity, drawable3, "Contact", true, aboutResponse.email_address, "")).addItem(ConvenienceBuilder.createWebsiteActionItem((Context) parentActivity, drawable2, (CharSequence) "Website", true, Uri.parse(aboutResponse.app_website))).addItem(ConvenienceBuilder.createWebsiteActionItem((Context) parentActivity, drawable2, (CharSequence) "Terms & Conditions", false, Uri.parse(aboutResponse.app_tac))).addItem(ConvenienceBuilder.createWebsiteActionItem((Context) parentActivity, drawable2, (CharSequence) "Privacy Policy", false, Uri.parse(aboutResponse.app_privacy))).addItem(ConvenienceBuilder.createWebsiteActionItem((Context) parentActivity, drawable2, (CharSequence) "User Policy", false, Uri.parse(aboutResponse.app_user_policy)));
                 List<HashMap<String, String>> list = aboutResponse.social_links;

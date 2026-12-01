@@ -1,6 +1,6 @@
 package in.sketchub.app.ui.fragment.about.holders;
 
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.View;
 
 /* JADX INFO: loaded from: classes2.dex */

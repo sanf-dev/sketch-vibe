@@ -100,16 +100,16 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                             }
                             break;
                         case 'S':
-                            ruleSelectNumberRule = selectNumberRule(14, length2);
+                            timeZoneNameRule2 = selectNumberRule(14, length2);
                             break;
                         case 'W':
-                            ruleSelectNumberRule = selectNumberRule(4, length2);
+                            timeZoneNameRule2 = selectNumberRule(4, length2);
                             break;
                         case 'Z':
                             if (length2 == 1) {
-                                ruleSelectNumberRule = TimeZoneNumberRule.INSTANCE_NO_COLON;
+                                timeZoneNameRule2 = TimeZoneNumberRule.INSTANCE_NO_COLON;
                             } else {
-                                ruleSelectNumberRule = TimeZoneNumberRule.INSTANCE_COLON;
+                                timeZoneNameRule2 = TimeZoneNumberRule.INSTANCE_COLON;
                             }
                             break;
                         case 'a':
@@ -187,8 +187,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                 } else if (length2 >= 4) {
                     timeZoneNameRule2 = new TimeZoneNameRule(this.mTimeZone, this.mLocale, 1);
                 } else {
-                    timeZoneNameRule = new TimeZoneNameRule(this.mTimeZone, this.mLocale, 0);
-                    ruleSelectNumberRule = timeZoneNameRule;
+                    timeZoneNameRule2 = new TimeZoneNameRule(this.mTimeZone, this.mLocale, 0);
                 }
                 ruleSelectNumberRule = timeZoneNameRule2;
             } else if (length2 == 2) {

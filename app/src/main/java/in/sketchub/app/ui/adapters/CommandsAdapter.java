@@ -1,7 +1,7 @@
 package in.sketchub.app.ui.adapters;
 
 import android.content.Context;
-import android.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -26,7 +26,7 @@ public class CommandsAdapter extends RecyclerListView.SelectionAdapter {
         this.mData = list;
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     @NonNull
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         CommandCell commandCell = new CommandCell(viewGroup.getContext());
@@ -34,12 +34,12 @@ public class CommandsAdapter extends RecyclerListView.SelectionAdapter {
         return new RecyclerListView.Holder(commandCell);
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, int i) {
         ((CommandCell) viewHolder.itemView).setData(this.mData.get(i));
     }
 
-    @Override // android.recyclerview.widget.RecyclerView.Adapter
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         List<String> list = this.mData;
         if (list == null) {

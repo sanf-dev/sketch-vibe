@@ -11,7 +11,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.view.ActionMode;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -103,7 +103,7 @@ public class LaunchActivity extends AppCompatActivity implements ActionBarLayout
     Runnable animationRunnable = new Runnable() { // from class: in.sketchub.app.LaunchActivity$$ExternalSyntheticLambda4
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.lambda$new$0();
+            lambda$new$0();
         }
     };
 
@@ -272,7 +272,7 @@ public class LaunchActivity extends AppCompatActivity implements ActionBarLayout
             this.shadowTablet.setOnTouchListener(new View.OnTouchListener() { // from class: in.sketchub.app.LaunchActivity$$ExternalSyntheticLambda1
                 @Override // android.view.View.OnTouchListener
                 public final boolean onTouch(View view, MotionEvent motionEvent) {
-                    return this.f$0.lambda$onCreate$2(view, motionEvent);
+                    return lambda$onCreate$2(view, motionEvent);
                 }
             });
             this.shadowTablet.setOnClickListener(new View.OnClickListener() { // from class: in.sketchub.app.LaunchActivity$$ExternalSyntheticLambda0
@@ -304,7 +304,7 @@ public class LaunchActivity extends AppCompatActivity implements ActionBarLayout
         this.sideMenu.setOnItemClickListener(new RecyclerListView.OnItemClickListenerExtended() { // from class: in.sketchub.app.LaunchActivity$$ExternalSyntheticLambda3
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListenerExtended
             public final void onItemClick(View view, int i, float f, float f2) {
-                this.f$0.lambda$onCreate$4(view, i, f, f2);
+                lambda$onCreate$4(view, i, f, f2);
             }
         });
         this.drawerLayoutContainer.setDrawerLayout(this.sideMenu);
@@ -863,7 +863,7 @@ public class LaunchActivity extends AppCompatActivity implements ActionBarLayout
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.LaunchActivity$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$setTheme$5();
+                lambda$setTheme$5();
             }
         }, 300L);
         getWindow().setNavigationBarColor(Theme.getColor("navigationBarColor"));

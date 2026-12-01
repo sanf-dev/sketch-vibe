@@ -3,7 +3,7 @@ package in.sketchub.app.ui;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Parcelable;
-import android.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -111,7 +111,7 @@ public class JavaCodesActivity extends BaseFragment {
         this.search_listView.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda0
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$0(view, i);
+                lambda$createView$0(view, i);
             }
         });
         this.search_listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() { // from class: in.sketchub.app.ui.JavaCodesActivity.3
@@ -144,7 +144,7 @@ public class JavaCodesActivity extends BaseFragment {
         recyclerListView2.setOnItemClickListener(new RecyclerListView.OnItemClickListener() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda1
             @Override // in.sketchub.app.ui.components.RecyclerListView.OnItemClickListener
             public final void onItemClick(View view, int i) {
-                this.f$0.lambda$createView$1(view, i);
+                lambda$createView$1(view, i);
             }
         });
         this.listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() { // from class: in.sketchub.app.ui.JavaCodesActivity.4
@@ -203,9 +203,14 @@ public class JavaCodesActivity extends BaseFragment {
         }
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
-            public final void run() throws Throwable {
-                this.f$0.refresh();
+            public final void run() {
+            try {
+                refresh();
+            
+            } catch (Throwable th) {
+                throw new RuntimeException(th);
             }
+        }
         });
     }
 
@@ -225,13 +230,13 @@ public class JavaCodesActivity extends BaseFragment {
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda4
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$refresh$2();
+                    lambda$refresh$2();
                 }
             });
             AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.lambda$refresh$4();
+                    lambda$refresh$4();
                 }
             }, 300L);
             return;
@@ -248,7 +253,8 @@ public class JavaCodesActivity extends BaseFragment {
             }
 
             @Override // in.sketchub.app.net.SketchubNet.RequestListener
-            public void onResponse(Object obj) throws Throwable {
+            public void onResponse(Object obj) {
+            try {
                 JavaCodesActivity.this.listView.setVisibility(0);
                 JavaCodesActivity.this.loadingCell.toggle(false);
                 ((BaseFragment) JavaCodesActivity.this).actionBar.closeSearchField();
@@ -263,7 +269,11 @@ public class JavaCodesActivity extends BaseFragment {
                 } catch (Exception unused) {
                     AlertsCreator.showSimpleAlert(JavaCodesActivity.this, "Unknown response", "" + obj);
                 }
+            
+            } catch (Throwable th) {
+                throw new RuntimeException(th);
             }
+        }
         }, TAG);
     }
 
@@ -280,7 +290,7 @@ public class JavaCodesActivity extends BaseFragment {
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: in.sketchub.app.ui.JavaCodesActivity$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$refresh$3();
+                lambda$refresh$3();
             }
         }, 100L);
     }

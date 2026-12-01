@@ -131,18 +131,21 @@ public class SketchwareUtil {
     public static String copyFromInputStream(InputStream inputStream) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         byte[] bArr = new byte[1024];
-        while (true) {
-            try {
+        try {
+            while (true) {
                 int i = inputStream.read(bArr);
                 if (i == -1) {
                     break;
                 }
                 byteArrayOutputStream.write(bArr, 0, i);
-            } catch (IOException unused) {
             }
+        } catch (IOException unused) {
         }
-        byteArrayOutputStream.close();
-        inputStream.close();
+        try {
+            byteArrayOutputStream.close();
+            inputStream.close();
+        } catch (IOException unused2) {
+        }
         return byteArrayOutputStream.toString();
     }
 
